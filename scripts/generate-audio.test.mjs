@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 
-import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, generateAudio, parseCards } from './generate-audio.mjs';
+import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, generateAudio, parseCards, parseDialogues } from './generate-audio.mjs';
 
 let root;
 let calls;
@@ -172,4 +172,89 @@ test('parseCards ignores unknown fields and keeps the order', () => {
 test('cards.json in the repository is valid', async () => {
   const text = await readFile(new URL('../cards.json', import.meta.url), 'utf8');
   assert.ok(parseCards(text).length > 0);
+});
+
+// ---------- dialogues ----------
+
+const dialogue = (id, lines, extra = {}) => ({ id, title: 'テスト', me: 'me', lines, ...extra });
+const line = (speaker, en) => ({ speaker, en, ja: 'テスト' });
+async function writeDialogues(list) {
+  await writeFile(path.join(root, 'dialogues.json'), JSON.stringify(list, null, 2));
+}
+const dialogueMp3s = async () => (await readdir(path.join(root, 'audio', 'dialogues'))).filter((f) => f.endsWith('.mp3')).sort();
+const readDialogueManifest = async () => JSON.parse(await readFile(path.join(root, 'audio', 'dialogues', 'manifest.json'), 'utf8'));
+
+test('dialogue lines go to audio/dialogues with their own manifest, one voice per speaker', async () => {
+  await writeCards([card('a-1', 'Good morning.')]);
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi.'), line('teacher', 'Hello there.')], { voices: { teacher: 'af_bella' } })]);
+  const voicesUsed = [];
+  const synth = async (text, voice) => {
+    voicesUsed.push(`${voice}:${text}`);
+    return Buffer.from(`mp3:${text}`);
+  };
+  const result = await run({ synthesize: synth });
+  assert.deepEqual(result.created.sort(), ['a-1', 'dialogues/talk-1-1', 'dialogues/talk-1-2']);
+  assert.deepEqual(await dialogueMp3s(), ['talk-1-1.mp3', 'talk-1-2.mp3']);
+  assert.deepEqual(voicesUsed.sort(), ['af_bella:Hello there.', 'af_heart:Good morning.', 'af_heart:Hi.']);
+  const manifest = await readDialogueManifest();
+  assert.equal(manifest['talk-1-2'].hash, audioHash('Hello there.', 'af_bella'));
+  assert.deepEqual(Object.keys(await readManifest()), ['a-1']);
+});
+
+test('card syncing never deletes dialogue audio, and dialogue changes only touch dialogue audio', async () => {
+  await writeCards([card('a-1', 'Good morning.')]);
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi.'), line('teacher', 'Hello.')])]);
+  await run();
+  calls = [];
+  const again = await run();
+  assert.deepEqual(again.created, []);
+  assert.deepEqual(again.deleted, []);
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi there.')])]);
+  const result = await run();
+  assert.deepEqual(calls, ['Hi there.']);
+  assert.deepEqual(result.deleted, ['dialogues/talk-1-2.mp3']);
+  assert.deepEqual(await mp3s(), ['a-1.mp3']);
+  assert.deepEqual(await dialogueMp3s(), ['talk-1-1.mp3']);
+});
+
+test('no dialogues.json means no dialogue audio and no error', async () => {
+  await writeCards([card('a-1', 'Good morning.')]);
+  await run();
+  await assert.rejects(readdir(path.join(root, 'audio', 'dialogues')), { code: 'ENOENT' });
+});
+
+test('every voice is checked before anything is generated', async () => {
+  await writeCards([card('a-1', 'Good morning.')]);
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi.')], { voices: { me: 'zz_nobody' } })]);
+  const synth = async (text) => {
+    calls.push(text);
+    return Buffer.from('x');
+  };
+  synth.checkVoices = async (voices) => {
+    if (voices.includes('zz_nobody')) throw new Error('声「zz_nobody」はありません。');
+  };
+  await assert.rejects(run({ synthesize: synth }), /zz_nobody/);
+  assert.deepEqual(calls, []);
+});
+
+test('parseDialogues rejects broken files with every problem listed', () => {
+  assert.throws(() => parseDialogues('[{"id": "x",}]'), /dialogues\.json が JSON として読めません/);
+  assert.throws(() => parseDialogues('{}'), /配列/);
+  const bad = JSON.stringify([
+    dialogue('t-1', [line('me', 'Hi.')]),
+    dialogue('t-1', [line('me', 'Hi.')]),
+    { id: 'bad id', title: '', me: '', lines: [] },
+    dialogue('t-3', [line('teacher', ''), line('teacher', 'word '.repeat(70))], { voices: { teacher: 'Bad Voice' } }),
+  ]);
+  assert.throws(() => parseDialogues(bad), (err) => {
+    for (const re of [/同じ id の会話/, /半角英数字/, /title がありません/, /me（自分の話者の名前）がありません/, /lines にセリフがありません/, /en が空/, /1文が長すぎます/, /声の名前が正しくありません/, /me の「me」のセリフがありません/]) {
+      assert.match(err.message, re);
+    }
+    return true;
+  });
+});
+
+test('dialogues.json in the repository is valid', async () => {
+  const text = await readFile(new URL('../dialogues.json', import.meta.url), 'utf8');
+  assert.ok(parseDialogues(text).length > 0);
 });

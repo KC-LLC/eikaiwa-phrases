@@ -27,7 +27,7 @@
     streak: 'eikaiwa.streak',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '' };
+  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
   const MAX_NEW_PER_DAY = 200;
   const MAX_RECORD_SECONDS = 30;
 
@@ -165,6 +165,18 @@
   let streak = { last: null, days: 0 };
   let loaded = false;
 
+  // Dialogues (dialogues.json) load on their own: a problem there never stops card practice.
+  let dialogues = [];
+  let dialogueManifest = {};
+  let dialogueError = '';
+  let dialogueWarnings = [];
+  const dlg = {
+    id: null, // open dialogue, or null for the list
+    phase: 'idle', // idle | playing | single | waiting (my hidden line) | revealed (my line just shown)
+    current: -1,
+    revealed: new Set(),
+  };
+
   const state = {
     view: 'practice',
     session: null, // { queue: [id], tally: {good, unsure, again}, date }
@@ -194,6 +206,8 @@
     const n = Math.trunc(Number(s.newPerDay));
     if (Number.isFinite(n) && n >= 0 && n <= MAX_NEW_PER_DAY) out.newPerDay = n;
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
+    if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
+    if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
     return out;
   }
 
@@ -386,6 +400,74 @@
       return out;
     } catch (err) {
       console.warn('audio/manifest.json を読めなかったため、読み上げ機能を使います。', err);
+      return {};
+    }
+  }
+
+  function validateDialogues(data) {
+    if (!Array.isArray(data)) return { list: [], warnings: [], error: 'dialogues.json は [ と ] で囲んだ配列にしてください。' };
+    const list = [];
+    const warnings = [];
+    const seen = new Set();
+    data.forEach((raw, i) => {
+      const where = `${i + 1}つ目の会話`;
+      const id = isPlainObject(raw) ? str(raw.id) : '';
+      if (!id || !ID_RE.test(id) || seen.has(id)) {
+        warnings.push(`${where}：id がないか、使えない文字が入っているか、ほかの会話と同じため、読み飛ばしました。`);
+        return;
+      }
+      const me = str(raw.me);
+      const lines = [];
+      (Array.isArray(raw.lines) ? raw.lines : []).forEach((l, j) => {
+        const speaker = isPlainObject(l) ? str(l.speaker) : '';
+        const en = isPlainObject(l) ? str(l.en) : '';
+        if (!speaker || !en) {
+          warnings.push(`${where}（${id}）の${j + 1}行目：speaker か en が空のため、読み飛ばしました。`);
+          return;
+        }
+        // The key follows the line's position in the file, the same as scripts/generate-audio.mjs.
+        lines.push({ speaker, en, ja: str(l.ja), key: `${id}-${j + 1}` });
+      });
+      if (!lines.length) {
+        warnings.push(`${where}（${id}）：セリフがないため、読み飛ばしました。`);
+        return;
+      }
+      seen.add(id);
+      list.push({ id, title: str(raw.title) || id, me, lines });
+    });
+    return { list, warnings, error: '' };
+  }
+
+  async function loadDialogues() {
+    let res;
+    try {
+      res = await fetch('dialogues.json', { cache: 'no-cache' });
+    } catch {
+      return { list: [], warnings: [], error: '会話の台本（dialogues.json）を読み込めませんでした。' };
+    }
+    if (res.status === 404) return { list: [], warnings: [], error: '' };
+    if (!res.ok) return { list: [], warnings: [], error: `会話の台本（dialogues.json）を読み込めませんでした（サーバーの応答：${res.status}）。` };
+    const text = (await res.text()).replace(/^﻿/, '');
+    try {
+      return validateDialogues(JSON.parse(text));
+    } catch (err) {
+      return { list: [], warnings: [], error: `dialogues.json の書き方に誤りがあります。${jsonLoadError(err, text).detail}` };
+    }
+  }
+
+  async function loadDialogueManifest() {
+    try {
+      const res = await fetch('audio/dialogues/manifest.json', { cache: 'no-cache' });
+      if (!res.ok) return {};
+      const data = await res.json();
+      const out = {};
+      if (isPlainObject(data)) {
+        for (const [key, entry] of Object.entries(data)) {
+          if (ID_RE.test(key) && isPlainObject(entry) && typeof entry.hash === 'string') out[key] = { hash: entry.hash };
+        }
+      }
+      return out;
+    } catch {
       return {};
     }
   }
@@ -1219,6 +1301,238 @@
     );
   }
 
+  // ---------- Dialogues (reading aloud / role-play) ----------
+
+  const currentDialogue = () => dialogues.find((d) => d.id === dlg.id) || null;
+  const isMine = (d, i) => d.lines[i].speaker === d.me;
+  const isHiddenMine = (d, i) => settings.dlgHideMine && isMine(d, i) && !dlg.revealed.has(i);
+
+  // Must be called synchronously from a tap for the first line: play() happens before any await.
+  async function playDialogueLine(d, i) {
+    const line = d.lines[i];
+    const seq = playSeq;
+    if (hasOwn(dialogueManifest, line.key)) {
+      const url = `audio/dialogues/${encodeURIComponent(line.key)}.mp3?v=${encodeURIComponent(dialogueManifest[line.key].hash)}`;
+      const ok = await playMedia(url, settings.speed);
+      if (ok || seq !== playSeq) return ok;
+      toast('音声ファイルを再生できなかったため、ブラウザの読み上げで再生します。');
+    }
+    primePlayer();
+    return speak(line.en, settings.speed);
+  }
+
+  function setDialogueState(phase, current) {
+    dlg.phase = phase;
+    dlg.current = current;
+    for (const li of document.querySelectorAll('#dialogue-body .line')) {
+      const i = Number(li.dataset.index);
+      li.classList.toggle('is-current', i === current);
+    }
+    renderDialogueBar();
+    if (current >= 0) {
+      const el = document.querySelector(`#dialogue-body .line[data-index="${current}"]`);
+      if (el) el.scrollIntoView({ block: 'center', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  // Play from line `from` to the end. With "hide my lines" on, it stops at each of my hidden lines.
+  async function runDialogue(from) {
+    const d = currentDialogue();
+    if (!d) return;
+    stopPlayback();
+    const seq = playSeq;
+    for (let i = from; i < d.lines.length; i++) {
+      if (isHiddenMine(d, i)) {
+        setDialogueState('waiting', i);
+        return;
+      }
+      setDialogueState('playing', i);
+      await playDialogueLine(d, i);
+      if (seq !== playSeq) return;
+      await new Promise((r) => setTimeout(r, 350)); // short pause between speakers
+      if (seq !== playSeq) return;
+    }
+    setDialogueState('idle', -1);
+  }
+
+  function playSingleLine(i) {
+    const d = currentDialogue();
+    if (!d) return;
+    stopPlayback();
+    const seq = playSeq;
+    setDialogueState('single', i);
+    playDialogueLine(d, i).then(() => {
+      if (seq === playSeq) setDialogueState('idle', -1);
+    });
+  }
+
+  function revealMyLine() {
+    const d = currentDialogue();
+    const i = dlg.current;
+    if (!d || i < 0) return;
+    dlg.revealed.add(i);
+    replaceLine(d, i);
+    stopPlayback();
+    const seq = playSeq;
+    setDialogueState('revealed', i);
+    playDialogueLine(d, i).then(() => {
+      if (seq === playSeq) renderDialogueBar();
+    });
+  }
+
+  function stopDialogue() {
+    stopPlayback();
+    setDialogueState('idle', -1);
+  }
+
+  function renderLine(d, i) {
+    const line = d.lines[i];
+    const mine = isMine(d, i);
+    const hidden = isHiddenMine(d, i);
+    const en = hidden
+      ? h('button', { type: 'button', class: 'line-hidden', onclick: () => { dlg.revealed.add(i); replaceLine(d, i); } }, '英語を見る')
+      : h('p', { class: 'line-en', lang: 'en' }, line.en);
+    return h('li', { class: `line ${mine ? 'line-me' : 'line-partner'}${i === dlg.current ? ' is-current' : ''}`, 'data-index': i },
+      h('div', { class: 'line-head' },
+        h('span', { class: 'line-speaker' }, line.speaker),
+        h('button', { type: 'button', class: 'line-play', 'aria-label': `${i + 1}行目を聞く`, onclick: () => playSingleLine(i) }, icon('play')),
+      ),
+      en,
+      settings.dlgShowJa && line.ja ? h('p', { class: 'line-ja' }, line.ja) : null,
+    );
+  }
+
+  function replaceLine(d, i) {
+    const old = document.querySelector(`#dialogue-body .line[data-index="${i}"]`);
+    if (old) old.replaceWith(renderLine(d, i));
+  }
+
+  function toggleOption(label, key) {
+    const input = h('input', { type: 'checkbox' });
+    input.checked = settings[key];
+    input.addEventListener('change', () => {
+      settings[key] = input.checked;
+      saveSettings();
+      if (key === 'dlgHideMine') dlg.revealed.clear();
+      stopDialogue();
+      renderDialogues();
+    });
+    return h('label', { class: 'chip' }, input, label);
+  }
+
+  function renderDialogues() {
+    const notice = $('#dialogue-notice');
+    const messages = [dialogueError, ...dialogueWarnings].filter(Boolean);
+    notice.replaceChildren(...messages.map((m) => h('p', null, m)));
+    notice.hidden = !messages.length;
+
+    const body = $('#dialogue-body');
+    const d = currentDialogue();
+    if (!d) {
+      dlg.id = null;
+      const panel = h('section', { class: 'panel' }, h('h2', null, '会話の台本'));
+      if (!dialogues.length) {
+        panel.append(h('p', null, '台本がありません。dialogues.json に会話を足してください。'));
+      } else {
+        panel.append(h('p', { class: 'hint' }, '選ぶと、1行ずつ聞いたり、通して聞きながら音読したりできます。'));
+        panel.append(
+          h('ul', { class: 'dialogue-list' },
+            dialogues.map((item) =>
+              h('li', null,
+                h('button', { type: 'button', class: 'dialogue-item', onclick: () => openDialogue(item.id) },
+                  h('span', { class: 'dialogue-title' }, item.title),
+                  h('span', { class: 'dialogue-meta' }, `${item.lines.length}行・自分：${item.me || '未設定'}`),
+                ),
+              ),
+            ),
+          ),
+        );
+      }
+      body.replaceChildren(panel);
+      renderDialogueBar();
+      return;
+    }
+
+    body.replaceChildren(
+      h('div', { class: 'dialogue-head' },
+        h('button', { type: 'button', class: 'btn btn-back', onclick: closeDialogue }, '← 一覧'),
+        h('h2', null, d.title),
+      ),
+      h('div', { class: 'dialogue-options' },
+        toggleOption('日本語を表示', 'dlgShowJa'),
+        toggleOption('自分のセリフを隠す', 'dlgHideMine'),
+        speedToggle(),
+      ),
+      h('ol', { class: 'script' }, d.lines.map((_, i) => renderLine(d, i))),
+    );
+    renderDialogueBar();
+  }
+
+  function renderDialogueBar() {
+    const bar = $('#dialogue-bar');
+    const d = currentDialogue();
+    if (!d) {
+      bar.replaceChildren();
+      return;
+    }
+    const items = [];
+    if (dlg.phase === 'waiting') {
+      items.push(
+        h('p', { class: 'status-line' }, 'あなたの番です。英語で言ってから「答えを見る」を押してください'),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn', onclick: stopDialogue }, '止める'),
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: revealMyLine }, '答えを見る'),
+        ),
+      );
+    } else if (dlg.phase === 'revealed') {
+      const last = dlg.current >= d.lines.length - 1;
+      items.push(
+        h('p', { class: 'status-line' }, 'お手本を聞いて、もう一度言ってみましょう'),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn', onclick: () => playSingleLineKeepingTurn(dlg.current) }, icon('play'), 'もう一度'),
+          last
+            ? h('button', { type: 'button', class: 'btn btn-primary', onclick: stopDialogue }, '終わる')
+            : h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(dlg.current + 1) }, '次へ'),
+        ),
+      );
+    } else if (dlg.phase === 'playing' || dlg.phase === 'single') {
+      items.push(h('button', { type: 'button', class: 'btn btn-primary', onclick: stopDialogue }, icon('stop'), '止める'));
+    } else {
+      items.push(
+        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, icon('play'),
+          settings.dlgHideMine ? '最初から始める（自分の番で止まる）' : '最初から通して聞く'),
+      );
+    }
+    bar.replaceChildren(...items);
+  }
+
+  // Replay my revealed line without leaving my turn.
+  function playSingleLineKeepingTurn(i) {
+    const d = currentDialogue();
+    if (!d) return;
+    stopPlayback();
+    playDialogueLine(d, i);
+  }
+
+  function openDialogue(id) {
+    stopPlayback();
+    dlg.id = id;
+    dlg.phase = 'idle';
+    dlg.current = -1;
+    dlg.revealed.clear();
+    renderDialogues();
+    window.scrollTo(0, 0);
+  }
+
+  function closeDialogue() {
+    stopPlayback();
+    dlg.id = null;
+    dlg.phase = 'idle';
+    dlg.current = -1;
+    renderDialogues();
+    window.scrollTo(0, 0);
+  }
+
   // ---------- Rendering: settings ----------
 
   function renderVoiceSelect() {
@@ -1365,10 +1679,13 @@
       if (t.dataset.view === view) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
     }
-    for (const name of ['practice', 'list', 'settings']) $(`#view-${name}`).hidden = name !== view;
+    for (const name of ['practice', 'dialogues', 'list', 'settings']) $(`#view-${name}`).hidden = name !== view;
     stopPlayback();
     cancelRecording();
+    dlg.phase = 'idle';
+    dlg.current = -1;
     if (view === 'practice') renderPractice();
+    if (view === 'dialogues') renderDialogues();
     if (view === 'list') renderList();
     if (view === 'settings') renderSettings();
     window.scrollTo(0, 0);
@@ -1559,6 +1876,11 @@
       if (document.hidden) {
         stopPlayback();
         cancelRecording();
+        if (dlg.phase === 'playing' || dlg.phase === 'single') {
+          dlg.phase = 'idle';
+          dlg.current = -1;
+          if (state.view === 'dialogues') renderDialogues();
+        }
         return;
       }
       // Coming back on another day: start from today's plan.
@@ -1584,6 +1906,15 @@
     initSpeech();
     initMicPermission();
     renderStats();
+
+    // Never rejects; applied whether or not cards.json loads.
+    Promise.all([loadDialogues(), loadDialogueManifest()]).then(([result, m]) => {
+      dialogues = result.list;
+      dialogueWarnings = result.warnings;
+      dialogueError = result.error;
+      dialogueManifest = m;
+      if (state.view === 'dialogues') renderDialogues();
+    });
 
     try {
       const [{ cards: list, warnings }, m] = await Promise.all([loadCards(), loadManifest()]);

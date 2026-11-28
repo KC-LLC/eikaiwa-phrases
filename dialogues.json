@@ -1,0 +1,21 @@
+[
+  {
+    "id": "roleplay-request-20261128",
+    "title": "先生にロールプレイを頼む",
+    "me": "吉本さん",
+    "voices": { "吉本さん": "af_heart", "先生": "am_michael" },
+    "lines": [
+      { "speaker": "吉本さん", "en": "Hi, I'm Yoshimoto. I'm a real estate agent in Takamatsu.", "ja": "こんにちは、吉本です。高松で不動産の仕事をしています。" },
+      { "speaker": "先生", "en": "Nice to meet you, Yoshimoto. Oh, real estate! That sounds interesting.", "ja": "はじめまして、吉本さん。不動産ですか、面白そうですね。" },
+      { "speaker": "吉本さん", "en": "I'd like to work with clients from overseas in the future, so I'm practicing my English.", "ja": "将来は海外のお客さんとも仕事がしたいので、英語を練習しています。" },
+      { "speaker": "先生", "en": "That's great. How can I help you today?", "ja": "いいですね。今日は何をしましょうか？" },
+      { "speaker": "吉本さん", "en": "Could we do a role-play today?", "ja": "今日はロールプレイをしてもいいですか？" },
+      { "speaker": "先生", "en": "Sure! What kind of situation?", "ja": "もちろん。どんな場面ですか？" },
+      { "speaker": "吉本さん", "en": "Could you play a client from overseas who wants to buy a house in Japan?", "ja": "日本で家を買いたい海外のお客さん役をやってもらえますか？" },
+      { "speaker": "先生", "en": "OK, I can do that.", "ja": "わかりました、できますよ。" },
+      { "speaker": "吉本さん", "en": "Let's say it's our first meeting, and I'm the agent.", "ja": "初めての面談で、私が担当者という設定でお願いします。" },
+      { "speaker": "先生", "en": "Got it. Shall we start?", "ja": "了解です。始めましょうか？" },
+      { "speaker": "吉本さん", "en": "Yes, let's start.", "ja": "はい、始めましょう。" }
+    ]
+  }
+]

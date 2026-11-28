@@ -27,6 +27,7 @@
   <header class="appbar">
     <nav class="tabs" aria-label="画面の切り替え">
       <button type="button" class="tab" data-view="practice" aria-current="page">練習</button>
+      <button type="button" class="tab" data-view="dialogues">会話</button>
       <button type="button" class="tab" data-view="list">一覧</button>
       <button type="button" class="tab" data-view="settings">設定</button>
     </nav>
@@ -63,6 +64,12 @@
       </details>
       <div id="practice-body" class="practice-body"></div>
       <div id="practice-bar" class="action-bar"></div>
+    </section>
+
+    <section id="view-dialogues" class="view view-practice" aria-label="会話" hidden>
+      <div id="dialogue-notice" class="notice notice-warn" hidden></div>
+      <div id="dialogue-body" class="practice-body"></div>
+      <div id="dialogue-bar" class="action-bar"></div>
     </section>
 
     <section id="view-list" class="view" aria-label="一覧" hidden>

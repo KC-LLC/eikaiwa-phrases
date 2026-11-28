@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-// cards.json の en を無料の音声合成モデル Kokoro（Apache-2.0）で読み上げ、
-// audio/<id>.mp3 と audio/manifest.json をそろえる。登録もキーも要らない。
+// cards.json と dialogues.json の英文を無料の音声合成モデル Kokoro（Apache-2.0）で読み上げ、
+// mp3 と manifest をそろえる。登録もキーも要らない。
+//   カード: audio/<id>.mp3 と audio/manifest.json
+//   会話:   audio/dialogues/<会話のid>-<行の番号>.mp3 と audio/dialogues/manifest.json
 //
-//   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードの音声を消す
+//   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードや行の音声を消す
 //   node scripts/generate-audio.mjs --dry-run  何をするかを表示するだけ（モデルを読み込まない・ファイルを書かない）
 //
 // 環境変数
-//   TTS_VOICE  声（既定は af_heart。af_ で始まるのが米国英語の女性、am_ が男性）
+//   TTS_VOICE  カードの声（既定は af_heart。af_ で始まるのが米国英語の女性、am_ が男性）
+//   会話の声は dialogues.json の voices で話者ごとに決める。
 
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
@@ -18,6 +21,9 @@ import { Mp3Encoder } from '@breezystack/lamejs';
 export const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
 export const MODEL_DTYPE = 'q8';
 export const DEFAULT_VOICE_ID = 'af_heart';
+// In dialogues, "me" uses the card voice and everyone else a different one, so the two are easy to tell apart.
+export const DEFAULT_ME_VOICE_ID = DEFAULT_VOICE_ID;
+export const DEFAULT_PARTNER_VOICE_ID = 'am_michael';
 const MP3_KBPS = 64;
 const SENTENCE_GAP_SEC = 0.15;
 
@@ -27,10 +33,12 @@ export const MAX_CHUNK_CHARS = 300;
 
 // The id becomes a file name, so keep it to safe characters (same rule as app.js).
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+const VOICE_RE = /^[a-z]{2}_[a-z]+$/;
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
-/** Hash of everything that changes how a card sounds: model, its precision, voice and text. */
+/** Hash of everything that changes how a line sounds: model, its precision, voice and text. */
 export function audioHash(text, voiceId, engine = `${MODEL_ID}@${MODEL_DTYPE}`) {
   return createHash('sha256').update(JSON.stringify([engine, voiceId, text])).digest('hex').slice(0, 16);
 }
@@ -56,14 +64,24 @@ export function chunkText(text) {
   return chunks;
 }
 
+function checkEnglish(en, label, problems) {
+  if (!en) problems.push(`${label}：en が空です。`);
+  else if (splitSentences(en).some((s) => s.length > MAX_CHUNK_CHARS)) {
+    problems.push(`${label}：en の1文が長すぎます（${MAX_CHUNK_CHARS}文字まで）。文を分けてください。`);
+  }
+}
+
+function parseJson(text, file) {
+  try {
+    return JSON.parse(text.replace(/^﻿/, ''));
+  } catch (err) {
+    throw new Error(`${file} が JSON として読めません：${err.message}`);
+  }
+}
+
 /** Parse cards.json and return [{ id, en }]. Throws with every problem listed. */
 export function parseCards(text) {
-  let data;
-  try {
-    data = JSON.parse(text.replace(/^﻿/, ''));
-  } catch (err) {
-    throw new Error(`cards.json が JSON として読めません：${err.message}`);
-  }
+  const data = parseJson(text, 'cards.json');
   if (!Array.isArray(data)) throw new Error('cards.json は配列（[ ... ]）にしてください。');
 
   const problems = [];
@@ -75,21 +93,79 @@ export function parseCards(text) {
       problems.push(`${where}：カードが { } の形になっていません。`);
       return;
     }
-    const id = typeof raw.id === 'string' ? raw.id.trim() : '';
+    const id = str(raw.id);
     const label = id ? `${where}（${id}）` : where;
     if (!id) problems.push(`${label}：id がありません。`);
     else if (!ID_RE.test(id)) problems.push(`${label}：id には半角英数字・ハイフン・アンダースコアだけを使ってください（先頭は英数字）。`);
     else if (seen.has(id)) problems.push(`${label}：同じ id のカードがほかにもあります。`);
-    const en = typeof raw.en === 'string' ? raw.en.trim() : '';
-    if (!en) problems.push(`${label}：en が空です。`);
-    else if (splitSentences(en).some((s) => s.length > MAX_CHUNK_CHARS)) {
-      problems.push(`${label}：en の1文が長すぎます（${MAX_CHUNK_CHARS}文字まで）。文を分けてください。`);
-    }
+    const en = str(raw.en);
+    checkEnglish(en, label, problems);
     if (id && ID_RE.test(id) && !seen.has(id) && en) cards.push({ id, en });
     if (id) seen.add(id);
   });
   if (problems.length) throw new Error(`cards.json に直すところがあります。\n- ${problems.join('\n- ')}`);
   return cards;
+}
+
+/** Parse dialogues.json and return [{ id, lines: [{ en, voice }] }]. Throws with every problem listed. */
+export function parseDialogues(text) {
+  const data = parseJson(text, 'dialogues.json');
+  if (!Array.isArray(data)) throw new Error('dialogues.json は配列（[ ... ]）にしてください。');
+
+  const problems = [];
+  const seen = new Set();
+  const dialogues = [];
+  data.forEach((raw, i) => {
+    const where = `${i + 1}つ目の会話`;
+    if (!isPlainObject(raw)) {
+      problems.push(`${where}：会話が { } の形になっていません。`);
+      return;
+    }
+    const id = str(raw.id);
+    const label = id ? `${where}（${id}）` : where;
+    if (!id) problems.push(`${label}：id がありません。`);
+    else if (!ID_RE.test(id)) problems.push(`${label}：id には半角英数字・ハイフン・アンダースコアだけを使ってください（先頭は英数字）。`);
+    else if (seen.has(id)) problems.push(`${label}：同じ id の会話がほかにもあります。`);
+    if (!str(raw.title)) problems.push(`${label}：title がありません。`);
+    const me = str(raw.me);
+    if (!me) problems.push(`${label}：me（自分の話者の名前）がありません。`);
+
+    const voices = {};
+    if (raw.voices != null) {
+      if (!isPlainObject(raw.voices)) problems.push(`${label}：voices は { "話者": "声" } の形にしてください。`);
+      else {
+        for (const [speaker, voice] of Object.entries(raw.voices)) {
+          if (typeof voice !== 'string' || !VOICE_RE.test(voice)) problems.push(`${label}：voices の「${speaker}」の声の名前が正しくありません（例：af_heart）。`);
+          else voices[speaker] = voice;
+        }
+      }
+    }
+
+    const lines = [];
+    if (!Array.isArray(raw.lines) || raw.lines.length === 0) {
+      problems.push(`${label}：lines にセリフがありません。`);
+    } else {
+      raw.lines.forEach((line, j) => {
+        const lineLabel = `${label}の${j + 1}行目`;
+        if (!isPlainObject(line)) {
+          problems.push(`${lineLabel}：{ } の形になっていません。`);
+          return;
+        }
+        const speaker = str(line.speaker);
+        if (!speaker) problems.push(`${lineLabel}：speaker がありません。`);
+        const en = str(line.en);
+        checkEnglish(en, lineLabel, problems);
+        lines.push({ en, voice: voices[speaker] || (speaker === me ? DEFAULT_ME_VOICE_ID : DEFAULT_PARTNER_VOICE_ID), speaker });
+      });
+      if (me && lines.length && !lines.some((l) => l.speaker === me)) {
+        problems.push(`${label}：me の「${me}」のセリフがありません。speaker と同じ名前にしてください。`);
+      }
+    }
+    if (id) seen.add(id);
+    dialogues.push({ id, lines });
+  });
+  if (problems.length) throw new Error(`dialogues.json に直すところがあります。\n- ${problems.join('\n- ')}`);
+  return dialogues;
 }
 
 /** Float32 PCM (-1..1, mono) -> mp3 bytes. */
@@ -123,32 +199,37 @@ function joinPcm(parts, sampleRate) {
   return out;
 }
 
-/** synthesize(text) -> mp3 Buffer. The model is downloaded and loaded on the first call only. */
+/**
+ * synthesize(text, voice) -> mp3 Buffer. The model is downloaded and loaded on first use only.
+ * synthesize.checkVoices(voices) throws before anything is generated if a voice does not exist.
+ */
 export function createKokoroSynthesizer({ voiceId = DEFAULT_VOICE_ID, log = console.log } = {}) {
   let loading = null;
   const load = () => {
     loading ??= (async () => {
       log(`音声のモデルを読み込みます（${MODEL_ID}）。`);
       const { KokoroTTS } = await import('kokoro-js');
-      const tts = await KokoroTTS.from_pretrained(MODEL_ID, { dtype: MODEL_DTYPE, device: 'cpu' });
-      if (!Object.prototype.hasOwnProperty.call(tts.voices, voiceId)) {
-        throw new Error(`声「${voiceId}」はありません。使える声：${Object.keys(tts.voices).join(', ')}`);
-      }
-      return tts;
+      return KokoroTTS.from_pretrained(MODEL_ID, { dtype: MODEL_DTYPE, device: 'cpu' });
     })();
     return loading;
   };
-  return async (text) => {
+  const synthesize = async (text, voice = voiceId) => {
     const tts = await load();
     const parts = [];
     let sampleRate = 24000;
     for (const chunk of chunkText(text)) {
-      const audio = await tts.generate(chunk, { voice: voiceId });
+      const audio = await tts.generate(chunk, { voice });
       sampleRate = audio.sampling_rate;
       parts.push(audio.audio);
     }
     return encodeMp3(joinPcm(parts, sampleRate), sampleRate);
   };
+  synthesize.checkVoices = async (voices) => {
+    const tts = await load();
+    const missing = voices.filter((v) => !Object.prototype.hasOwnProperty.call(tts.voices, v));
+    if (missing.length) throw new Error(`声「${missing.join('、')}」はありません。使える声：${Object.keys(tts.voices).join(', ')}`);
+  };
+  return synthesize;
 }
 
 async function readTextIfExists(file) {
@@ -169,24 +250,9 @@ async function listMp3(dir) {
   }
 }
 
-/**
- * Bring audio/ in line with cards.json.
- * synthesize(text) -> Buffer of mp3. Not called on a dry run or when nothing needs audio.
- */
-export async function generateAudio({
-  rootDir,
-  voiceId = DEFAULT_VOICE_ID,
-  synthesize = null,
-  dryRun = false,
-  log = console.log,
-  warn = console.warn,
-}) {
-  const audioDir = path.join(rootDir, 'audio');
-  const manifestPath = path.join(audioDir, 'manifest.json');
-
-  const cards = parseCards(await readFile(path.join(rootDir, 'cards.json'), 'utf8'));
-  const ids = new Set(cards.map((c) => c.id));
-
+/** Work out what one audio folder needs. items: [{ key, text, voice }] */
+async function planFolder(dir, items, warn) {
+  const manifestPath = path.join(dir, 'manifest.json');
   const oldManifestText = await readTextIfExists(manifestPath);
   const oldManifest = new Map();
   if (oldManifestText != null) {
@@ -197,71 +263,110 @@ export async function generateAudio({
       // handled below
     }
     if (isPlainObject(parsed)) {
-      for (const [id, entry] of Object.entries(parsed)) {
-        if (isPlainObject(entry) && typeof entry.hash === 'string') oldManifest.set(id, entry.hash);
+      for (const [key, entry] of Object.entries(parsed)) {
+        if (isPlainObject(entry) && typeof entry.hash === 'string') oldManifest.set(key, entry.hash);
       }
     } else {
-      warn('audio/manifest.json が読めないため、作り直します。');
+      warn(`${path.basename(path.dirname(manifestPath))}/manifest.json が読めないため、作り直します。`);
     }
   }
 
-  const files = new Set(await listMp3(audioDir));
-
+  const files = new Set(await listMp3(dir));
+  const keys = new Set(items.map((i) => i.key));
   const toCreate = [];
   const newManifest = new Map();
-  for (const card of cards) {
-    const hash = audioHash(card.en, voiceId);
+  for (const item of items) {
+    const hash = audioHash(item.text, item.voice);
     let reason = null;
-    if (!oldManifest.has(card.id)) reason = '新しいカード';
-    else if (oldManifest.get(card.id) !== hash) reason = '英文か声の設定が変わった';
-    else if (!files.has(`${card.id}.mp3`)) reason = 'mp3 がない';
-    if (reason) toCreate.push({ ...card, hash, reason });
-    else newManifest.set(card.id, hash);
+    if (!oldManifest.has(item.key)) reason = '新しい';
+    else if (oldManifest.get(item.key) !== hash) reason = '英文か声の設定が変わった';
+    else if (!files.has(`${item.key}.mp3`)) reason = 'mp3 がない';
+    if (reason) toCreate.push({ ...item, hash, reason });
+    else newManifest.set(item.key, hash);
   }
-  const toDelete = [...files].filter((f) => !ids.has(f.slice(0, -'.mp3'.length))).sort();
-  const droppedEntries = [...oldManifest.keys()].filter((id) => !ids.has(id) && !files.has(`${id}.mp3`)).sort();
+  const toDelete = [...files].filter((f) => !keys.has(f.slice(0, -'.mp3'.length))).sort();
+  const droppedEntries = [...oldManifest.keys()].filter((k) => !keys.has(k) && !files.has(`${k}.mp3`)).sort();
+  return { dir, manifestPath, oldManifestText, toCreate, toDelete, droppedEntries, newManifest, empty: items.length === 0 };
+}
 
-  if (toCreate.length && !dryRun && !synthesize) throw new Error('音声を作る関数（synthesize）が渡されていません。');
-
+async function applyFolder(plan, { label, synthesize, dryRun, log }) {
   const created = [];
-  if (toCreate.length && !dryRun) await mkdir(audioDir, { recursive: true });
-  for (const item of toCreate) {
-    log(`${dryRun ? '作成予定' : '作成'}: ${item.id}（${item.reason}）"${item.en}"`);
+  if (plan.toCreate.length && !dryRun) await mkdir(plan.dir, { recursive: true });
+  for (const item of plan.toCreate) {
+    log(`${dryRun ? '作成予定' : '作成'}: ${label}${item.key}（${item.reason}、${item.voice}）"${item.text}"`);
     if (!dryRun) {
-      const audio = await synthesize(item.en);
-      if (!audio || !audio.length) throw new Error(`${item.id} の音声が空でした。`);
-      await writeFile(path.join(audioDir, `${item.id}.mp3`), audio);
+      const audio = await synthesize(item.text, item.voice);
+      if (!audio || !audio.length) throw new Error(`${label}${item.key} の音声が空でした。`);
+      await writeFile(path.join(plan.dir, `${item.key}.mp3`), audio);
     }
-    newManifest.set(item.id, item.hash);
-    created.push(item.id);
+    plan.newManifest.set(item.key, item.hash);
+    created.push(item.key);
   }
-
-  for (const file of toDelete) {
-    log(`${dryRun ? '削除予定' : '削除'}: ${file}（cards.json にないカード）`);
-    if (!dryRun) await unlink(path.join(audioDir, file));
+  for (const file of plan.toDelete) {
+    log(`${dryRun ? '削除予定' : '削除'}: ${label}${file}（もう使われていない）`);
+    if (!dryRun) await unlink(path.join(plan.dir, file));
   }
-  for (const id of droppedEntries) log(`${dryRun ? '削除予定' : '削除'}: manifest の ${id}（cards.json にないカード）`);
+  for (const key of plan.droppedEntries) log(`${dryRun ? '削除予定' : '削除'}: ${label}manifest の ${key}（もう使われていない）`);
 
-  const sorted = Object.fromEntries([...newManifest.keys()].sort().map((id) => [id, { hash: newManifest.get(id) }]));
+  const sorted = Object.fromEntries([...plan.newManifest.keys()].sort().map((k) => [k, { hash: plan.newManifest.get(k) }]));
   const newManifestText = `${JSON.stringify(sorted, null, 2)}\n`;
-  const manifestChanged = newManifestText !== oldManifestText;
+  // A folder that never had audio and still has none gets no manifest.
+  const manifestChanged = newManifestText !== plan.oldManifestText && !(plan.empty && plan.oldManifestText == null);
   if (manifestChanged && !dryRun) {
-    await mkdir(audioDir, { recursive: true });
-    await writeFile(manifestPath, newManifestText);
+    await mkdir(plan.dir, { recursive: true });
+    await writeFile(plan.manifestPath, newManifestText);
+  }
+  return { created, deleted: plan.toDelete, manifestChanged };
+}
+
+/**
+ * Bring audio/ (cards) and audio/dialogues/ (dialogue lines) in line with the JSON files.
+ * synthesize(text, voice) -> Buffer of mp3. Not called on a dry run or when nothing needs audio.
+ */
+export async function generateAudio({
+  rootDir,
+  voiceId = DEFAULT_VOICE_ID,
+  synthesize = null,
+  dryRun = false,
+  log = console.log,
+  warn = console.warn,
+}) {
+  const cards = parseCards(await readFile(path.join(rootDir, 'cards.json'), 'utf8'));
+  const dialoguesText = await readTextIfExists(path.join(rootDir, 'dialogues.json'));
+  const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText);
+
+  const cardItems = cards.map((c) => ({ key: c.id, text: c.en, voice: voiceId }));
+  const lineItems = dialogues.flatMap((d) => d.lines.map((l, i) => ({ key: `${d.id}-${i + 1}`, text: l.en, voice: l.voice })));
+
+  const cardPlan = await planFolder(path.join(rootDir, 'audio'), cardItems, warn);
+  const linePlan = await planFolder(path.join(rootDir, 'audio', 'dialogues'), lineItems, warn);
+
+  const needed = [...cardPlan.toCreate, ...linePlan.toCreate];
+  if (needed.length && !dryRun) {
+    if (!synthesize) throw new Error('音声を作る関数（synthesize）が渡されていません。');
+    if (typeof synthesize.checkVoices === 'function') await synthesize.checkVoices([...new Set(needed.map((i) => i.voice))]);
   }
 
-  if (!created.length && !toDelete.length && !manifestChanged) {
+  const options = { synthesize, dryRun, log };
+  const cardResult = await applyFolder(cardPlan, { ...options, label: '' });
+  const lineResult = await applyFolder(linePlan, { ...options, label: 'dialogues/' });
+
+  const created = [...cardResult.created, ...lineResult.created.map((k) => `dialogues/${k}`)];
+  const deleted = [...cardResult.deleted, ...lineResult.deleted.map((f) => `dialogues/${f}`)];
+  const manifestChanged = cardResult.manifestChanged || lineResult.manifestChanged;
+
+  if (!created.length && !deleted.length && !manifestChanged) {
     log('変更はありません。');
   } else {
-    log(`${dryRun ? '予定' : '結果'}: 作成 ${created.length}件・削除 ${toDelete.length}件`);
+    log(`${dryRun ? '予定' : '結果'}: 作成 ${created.length}件・削除 ${deleted.length}件`);
   }
-  return { created, deleted: toDelete, manifestChanged };
+  return { created, deleted, manifestChanged };
 }
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const voiceId = process.env.TTS_VOICE || DEFAULT_VOICE_ID;
-  console.log(`声: ${voiceId}（${MODEL_ID}）${dryRun ? '／確認だけ（--dry-run）' : ''}`);
+  console.log(`カードの声: ${voiceId}（${MODEL_ID}）${dryRun ? '／確認だけ（--dry-run）' : ''}`);
 
   const synthesize = dryRun ? null : createKokoroSynthesizer({ voiceId });
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');

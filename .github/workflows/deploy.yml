@@ -66,6 +66,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html style.css app.js cards.json _site/
+          if [ -f dialogues.json ]; then cp dialogues.json _site/; fi
           cp -R audio _site/audio
           node scripts/make-auth.mjs _site/auth.json
 
