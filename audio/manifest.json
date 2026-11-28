@@ -1,17 +1,110 @@
 {
+  "closing-20261128-01": {
+    "hash": "82562bcfbb9f5f78"
+  },
+  "closing-20261128-02": {
+    "hash": "e4a5353c10e9906f"
+  },
+  "closing-20261128-03": {
+    "hash": "a06f6c9b60a5324b"
+  },
+  "closing-20261128-04": {
+    "hash": "1fb8259343f820c4"
+  },
+  "closing-20261128-05": {
+    "hash": "3c62732f5f668b54"
+  },
+  "closing-20261128-06": {
+    "hash": "d397931ec059bed2"
+  },
+  "closing-20261128-07": {
+    "hash": "3c4c0247b8c07c09"
+  },
   "costs-20261128-01": {
     "hash": "4355e9e7b49ebf39"
+  },
+  "costs-20261128-02": {
+    "hash": "99dac2b14b035b6a"
+  },
+  "flow-20261128-01": {
+    "hash": "a347db3ed174bd15"
+  },
+  "flow-20261128-02": {
+    "hash": "a32fa1810c32b06d"
+  },
+  "flow-20261128-03": {
+    "hash": "363bf9407cdd4764"
+  },
+  "flow-20261128-04": {
+    "hash": "5b3a7567f5b33d7e"
+  },
+  "flow-20261128-05": {
+    "hash": "281919d4e49f99c9"
+  },
+  "flow-20261128-06": {
+    "hash": "64f8f00ebb984513"
   },
   "hearing-20261128-01": {
     "hash": "c0319fe2d9ac55f2"
   },
+  "hearing-20261128-02": {
+    "hash": "c757eb1e41e12d6c"
+  },
+  "hearing-20261128-03": {
+    "hash": "c0d323b71efc8761"
+  },
+  "hearing-20261128-04": {
+    "hash": "49a9b8290325f62c"
+  },
+  "hearing-20261128-05": {
+    "hash": "c6ea203f34eade68"
+  },
+  "hearing-20261128-06": {
+    "hash": "d827f8d481f298d8"
+  },
+  "hearing-20261128-07": {
+    "hash": "746262f6eb5e191f"
+  },
+  "hearing-20261128-08": {
+    "hash": "d96c7098e3bed56c"
+  },
   "intro-20261128-01": {
     "hash": "ba349ca5e17a2146"
+  },
+  "intro-20261128-02": {
+    "hash": "36bd6a6091966305"
+  },
+  "repair-20261128-01": {
+    "hash": "42bc7374bf7e4bef"
+  },
+  "repair-20261128-02": {
+    "hash": "8dcef873ef79e09c"
+  },
+  "repair-20261128-03": {
+    "hash": "13c4abe36952b2bc"
+  },
+  "repair-20261128-04": {
+    "hash": "8f3bb50feb49fc8d"
+  },
+  "repair-20261128-05": {
+    "hash": "3d4f191e21edb5d8"
+  },
+  "repair-20261128-06": {
+    "hash": "a92b8a1366952557"
   },
   "risks-20261128-01": {
     "hash": "ca58f854f5404499"
   },
+  "risks-20261128-02": {
+    "hash": "e42cf3dd1d867634"
+  },
   "smalltalk-20261128-01": {
     "hash": "b080ab9e21ca03ec"
+  },
+  "smalltalk-20261128-02": {
+    "hash": "66003bac0e6fe37d"
+  },
+  "smalltalk-20261128-03": {
+    "hash": "20789d12998b2c56"
   }
 }
