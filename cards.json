@@ -112,12 +112,12 @@
     "scene": "hearing",
     "type": "speak",
     "ja": "お住まい用ですか、それとも投資用ですか？",
-    "en": "Are you looking for a place to live, or as an investment?",
-    "alt": "Will you live there yourself, or is it an investment?",
+    "en": "Are you looking for a place to live, or an investment property?",
+    "alt": "Will you be living there yourself, or is it more of an investment?",
     "chunks": ["Are you looking for ..., or ...?"],
-    "stress": "Are you looking for a place to LIVE, or as an inVESTment?",
+    "stress": "Are you looking for a place to LIVE, or an inVESTment property?",
     "term": { "ja": "投資用物件", "en": "investment property" },
-    "notes": "investment は in-VEST-ment と真ん中を強く読む。"
+    "notes": "or の前後は同じ形でそろえる（a place to live／an investment property）。investment は in-VEST-ment と真ん中を強く読む。"
   },
   {
     "id": "hearing-20261128-05",
@@ -139,7 +139,7 @@
     "en": "Which area are you interested in?",
     "alt": "Do you have a particular area in mind?",
     "chunks": ["Which ... are you interested in?", "have ... in mind"],
-    "stress": "WHICH AREa are you INterested in?",
+    "stress": "WHICH ARea are you INterested in?",
     "term": null,
     "notes": "interested は IN-ter-est-ed と頭を強く読む。"
   },
@@ -148,12 +148,12 @@
     "scene": "flow",
     "type": "speak",
     "ja": "外国人の方も日本で不動産を買えます。届出のルールがいくつかありますが、ご案内します。",
-    "en": "Foreigners can buy property in Japan. There are a few reporting rules, but I'll guide you through them.",
-    "alt": "You don't need to be a resident to buy property in Japan. I'll walk you through the paperwork.",
-    "chunks": ["I'll guide you through ...", "I'll walk you through ..."],
-    "stress": "FOReigners CAN buy property in jaPAN. There are a FEW rePORTing rules, but I'll GUIDE you through them.",
-    "term": { "ja": "届出", "en": "reporting" },
-    "notes": "届出の制度は変わることがあるので、案内の前に最新のルールを確認する。"
+    "en": "Foreign buyers can purchase property in Japan. There are a few reporting requirements, but I'll walk you through them.",
+    "alt": "You don't need to be a resident to buy property in Japan. I'll guide you through the paperwork.",
+    "chunks": ["There are a few ..., but ...", "I'll walk you through ..."],
+    "stress": "FOReign BUYers can PURchase property in jaPAN. There are a FEW rePORTing reQUIREments, but I'll WALK you through them.",
+    "term": { "ja": "届出の義務", "en": "reporting requirement" },
+    "notes": "本人に向かって foreigners と言うと、よそ者扱いに聞こえることがある。foreign buyers が業界の言い方。届出の制度は変わるので、案内の前に最新のルールを確認する。"
   },
   {
     "id": "flow-20261128-02",
@@ -305,11 +305,11 @@
     "type": "speak",
     "ja": "すみません、その言葉はどういう意味ですか？",
     "en": "Sorry, what does that word mean?",
-    "alt": "What do you mean by that?",
-    "chunks": ["What does ... mean?"],
+    "alt": "Sorry, I don't know that word. Could you explain it?",
+    "chunks": ["What does ... mean?", "Could you explain ...?"],
     "stress": "SORry, what does that WORD MEAN?",
     "term": null,
-    "notes": "What do you mean? だけだと「何が言いたいの？」と強く聞こえることがある。word を入れるか、by that を付ける。"
+    "notes": "What do you mean? や What do you mean by that? は、言い方によって「どういうつもり？」と強く聞こえる。Sorry を付けて、分からないのは言葉だと伝える。"
   },
   {
     "id": "repair-20261128-04",
@@ -357,7 +357,7 @@
     "chunks": ["I'll send you ... by email", "by the end of the week"],
     "stress": "I'll SEND you a LIST of houses by Email this WEEK.",
     "term": null,
-    "notes": "いつまでに何をするかを言い切る。期限は by、「〜までずっと」は until。"
+    "notes": "いつまでに何をするかを言い切る。by email の by は手段、by the end of the week の by は期限。"
   },
   {
     "id": "closing-20261128-02",

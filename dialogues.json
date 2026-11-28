@@ -45,7 +45,7 @@
     "lines": [
       { "speaker": "吉本さん", "en": "Could you tell me a little about what you're looking for?", "ja": "どんな家をお探しか、少し教えていただけますか？" },
       { "speaker": "お客さん", "en": "We're looking for an old Japanese house, something with a garden.", "ja": "古い日本家屋を探しています。庭があるといいですね。" },
-      { "speaker": "吉本さん", "en": "I see. Are you looking for a place to live, or as an investment?", "ja": "なるほど。お住まい用ですか、それとも投資用ですか？" },
+      { "speaker": "吉本さん", "en": "I see. Are you looking for a place to live, or an investment property?", "ja": "なるほど。お住まい用ですか、それとも投資用ですか？" },
       { "speaker": "お客さん", "en": "Mostly a vacation home. We'd stay here a few months a year.", "ja": "主に別荘ですね。年に数か月、こちらで過ごすつもりです。" },
       { "speaker": "吉本さん", "en": "That sounds nice. Which area are you interested in?", "ja": "いいですね。どのエリアに興味がありますか？" },
       { "speaker": "お客さん", "en": "Somewhere near the sea, but not too far from the city.", "ja": "海の近くで、街からあまり離れていないところがいいです。" },
@@ -64,9 +64,9 @@
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
       { "speaker": "お客さん", "en": "By the way, can foreigners buy property in Japan?", "ja": "ところで、外国人でも日本で不動産を買えますか？" },
-      { "speaker": "吉本さん", "en": "Yes, foreigners can buy property in Japan. There are a few reporting rules, but I'll guide you through them.", "ja": "はい、外国人の方も日本で不動産を買えます。届出のルールがいくつかありますが、ご案内します。" },
+      { "speaker": "吉本さん", "en": "Yes, you can. There are a few reporting requirements, but I'll walk you through them.", "ja": "はい、買えます。届出の義務がいくつかありますが、ご案内します。" },
       { "speaker": "お客さん", "en": "That's good to know. How does the process work?", "ja": "それはよかった。どういう流れで進むんですか？" },
-      { "speaker": "吉本さん", "en": "First, we visit some houses. When you find one you like, you submit a purchase application.", "ja": "まず、いくつか家を見に行きます。気に入った家が見つかったら、購入申込書を出していただきます。" },
+      { "speaker": "吉本さん", "en": "First, we'll visit some houses. When you find one you like, you submit a purchase application.", "ja": "まず、いくつか家を見に行きます。気に入った家が見つかったら、購入申込書を出していただきます。" },
       { "speaker": "お客さん", "en": "And after that?", "ja": "そのあとは？" },
       { "speaker": "吉本さん", "en": "After that, you sign the contract and pay a deposit. Usually about a month later, you pay the rest and get the keys.", "ja": "そのあと、契約を結んで手付金を支払います。ふつうは1か月ほどあとに残りを支払って、鍵を受け取ります。" },
       { "speaker": "お客さん", "en": "Can we get a loan from a Japanese bank?", "ja": "日本の銀行でローンを組めますか？" },
@@ -75,7 +75,7 @@
       { "speaker": "吉本さん", "en": "Great. I'll send you a list of houses by email this week.", "ja": "ありがとうございます。今週中に、物件のリストをメールでお送りします。" },
       { "speaker": "お客さん", "en": "Thank you. We're here until next Friday.", "ja": "ありがとう。来週の金曜日までこちらにいます。" },
       { "speaker": "吉本さん", "en": "Then let's visit a few houses before you leave. Is there anything else you'd like to ask?", "ja": "では、お帰りになる前にいくつか見に行きましょう。ほかにご質問はありますか？" },
-      { "speaker": "お客さん", "en": "No, I think that covers everything. Thank you for today.", "ja": "いえ、これで全部だと思います。今日はありがとうございました。" },
+      { "speaker": "お客さん", "en": "No, I think that covers everything. Thanks so much for your help today.", "ja": "いえ、これで全部だと思います。今日はいろいろとありがとうございました。" },
       { "speaker": "吉本さん", "en": "Thank you for your time today. It was very nice meeting you.", "ja": "本日はありがとうございました。お会いできてよかったです。" }
     ]
   }
