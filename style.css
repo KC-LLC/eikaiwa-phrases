@@ -1,53 +1,68 @@
+/*
+  見た目の考え方
+  - 練習のカードは、リングで束ねた単語カード。左上に穴とリングがある。
+  - 色は瀬戸内から。海の青＝操作、オリーブ＝言えた、レモン＝あやしい、柿色＝言えなかった。
+  - 英語は必ずセリフ体、日本語は必ずゴシック体。字の形で言語が分かる。
+  - レモン色のマーカーは「強く読むところ」だけに使う。
+*/
+
 :root {
   color-scheme: light dark;
 
-  --bg: #f5f4ef;
-  --surface: #ffffff;
-  --surface-2: #eceae3;
-  --text: #1c2024;
-  --muted: #5d646d;
-  --line: #dedbd2;
-  --accent: #1d5c86;
+  --bg: #e7eeed;
+  --surface: #fcfcfa;
+  --surface-2: #d9e3e2;
+  --text: #11303a;
+  --muted: #4e6168;
+  --line: #c9d5d4;
+  --accent: #0e6377;
   --accent-text: #ffffff;
-  --accent-soft: #e2edf5;
-  --good: #23704a;
-  --good-soft: #e1f1e8;
-  --unsure: #8a5a00;
-  --unsure-soft: #f7ecd5;
-  --again: #a63a33;
-  --again-soft: #f7e3e1;
-  --rec: #c0362c;
-  --focus: #1d5c86;
-  --shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 4px 16px rgb(0 0 0 / 0.05);
+  --accent-soft: #d5e7ea;
+  --marker: #f6dc55;
+  --good: #46600f;
+  --good-soft: #e4eccb;
+  --unsure: #775300;
+  --unsure-soft: #faefc0;
+  --again: #a23825;
+  --again-soft: #f6e0d9;
+  --rec: #c23a2b;
+  --ring: #8c9a9e;
+  --hole-shade: rgb(17 48 58 / 0.28);
+  --focus: #0e6377;
+  --paper-shadow: 0 1px 0 rgb(17 48 58 / 0.05), 0 10px 24px -12px rgb(17 48 58 / 0.28);
 
-  --radius: 14px;
+  --radius: 12px;
+  --radius-card: 18px;
   --target: 44px;
   --big-target: 56px;
   --appbar-h: 52px;
   --font: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
-  --font-en: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-en: ui-serif, "New York", Charter, "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif", serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #131518;
-    --surface: #1c1f23;
-    --surface-2: #262a2f;
-    --text: #e8eaec;
-    --muted: #a3aab3;
-    --line: #30353b;
-    --accent: #7db6dd;
-    --accent-text: #0c1923;
-    --accent-soft: #1d2c38;
-    --good: #74c79a;
-    --good-soft: #1b2f24;
-    --unsure: #e2b55a;
-    --unsure-soft: #33291a;
-    --again: #ef8f88;
-    --again-soft: #3a2220;
-    --rec: #ff6f63;
-    --focus: #7db6dd;
-    --shadow: none;
+    --bg: #0b181d;
+    --surface: #13262d;
+    --surface-2: #1c343c;
+    --text: #e4eded;
+    --muted: #9db0b5;
+    --line: #284048;
+    --accent: #72c4d6;
+    --accent-text: #06202a;
+    --accent-soft: #173640;
+    --marker: rgb(246 220 85 / 0.34);
+    --good: #b5cf74;
+    --good-soft: #232e12;
+    --unsure: #ebcb62;
+    --unsure-soft: #33290e;
+    --again: #f0907e;
+    --again-soft: #3a1f19;
+    --rec: #ff7262;
+    --ring: #6e8086;
+    --hole-shade: rgb(0 0 0 / 0.6);
+    --focus: #72c4d6;
+    --paper-shadow: none;
   }
 }
 
@@ -119,7 +134,7 @@ body.locked main { display: none; }
   min-height: var(--big-target);
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--bg);
   color: var(--text);
   font-size: 1.0625rem;
@@ -134,7 +149,7 @@ body.locked main { display: none; }
   top: 0;
   z-index: 10;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 8px;
   min-height: calc(var(--appbar-h) + env(safe-area-inset-top, 0px));
@@ -146,24 +161,37 @@ body.locked main { display: none; }
 
 .tabs { display: flex; gap: 2px; }
 
+/* 選んでいる画面は、バーの下の線に重ねた海色の線で示す。 */
 .tab {
+  position: relative;
   min-height: var(--target);
   min-width: var(--target);
   padding: 0 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 8px 8px 0 0;
   background: transparent;
   color: var(--muted);
   font-weight: 600;
+  white-space: nowrap;
 }
 
-.tab[aria-current="page"] {
-  background: var(--surface-2);
-  color: var(--text);
+.tab::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: transparent;
 }
+
+.tab[aria-current="page"] { color: var(--text); font-weight: 700; }
+.tab[aria-current="page"]::after { background: var(--accent); }
 
 .stats {
   display: flex;
+  align-items: center;
   gap: 12px;
   margin: 0;
   font-size: 0.8125rem;
@@ -177,10 +205,9 @@ body.locked main { display: none; }
   font-variant-numeric: tabular-nums;
 }
 
-.tab { white-space: nowrap; }
-
 @media (max-width: 400px) {
   .tab { padding: 0 8px; }
+  .tab::after { left: 6px; right: 6px; }
   .stats { gap: 8px; }
   .stats .wide { display: none; }
 }
@@ -254,11 +281,14 @@ main {
 
 /* ---------- Filter ---------- */
 
+/* 絞り込みはカードより一段引いた存在にする。開くまでは枠だけ。 */
 .filter {
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: transparent;
 }
+
+.filter[open] { background: var(--surface); }
 
 .filter summary {
   display: flex;
@@ -285,7 +315,7 @@ main {
 
 .filter[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
 
-.filter-title { font-weight: 600; flex: none; }
+.filter-title { font-weight: 600; font-size: 0.9375rem; flex: none; }
 
 .filter-summary {
   min-width: 0;
@@ -349,7 +379,7 @@ legend {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   padding: 3px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface-2);
 }
 
@@ -369,19 +399,48 @@ legend {
 .segmented label:has(input:checked) {
   background: var(--surface);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  box-shadow: 0 1px 2px rgb(17 48 58 / 0.16);
 }
 
 .segmented label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
 
-/* ---------- Card ---------- */
+/* ---------- Card（リングで束ねた単語カード） ---------- */
 
 .card {
-  padding: 18px 18px 20px;
-  border-radius: var(--radius);
+  position: relative;
+  margin-top: 4px;
+  padding: 14px 18px 22px;
+  border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  box-shadow: var(--paper-shadow);
+}
+
+/* 穴。中心はカードの左上から (24px, 24px)。 */
+.card::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: inset 0 1.5px 2px var(--hole-shade);
+}
+
+/* リング。穴から手前を回って外へ出て、カードの上の縁で裏に隠れる。 */
+.card::after {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 44px;
+  height: 44px;
+  background: var(--ring);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M36 36A19.8 19.8 0 1 1 39.09 12.01' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M36 36A19.8 19.8 0 1 1 39.09 12.01' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
 }
 
 .card-meta {
@@ -389,7 +448,10 @@ legend {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  margin-bottom: 14px;
+  min-height: 40px;
+  margin-bottom: 16px;
+  /* 穴とリングのぶん、右へ寄せる。 */
+  padding-left: 26px;
 }
 
 .badge {
@@ -397,7 +459,7 @@ legend {
   align-items: center;
   min-height: 24px;
   padding: 0 9px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--surface-2);
   color: var(--muted);
   font-size: 0.75rem;
@@ -417,6 +479,7 @@ legend {
 }
 
 .speed button {
+  position: relative;
   min-height: 36px;
   min-width: 52px;
   padding: 0 8px;
@@ -429,26 +492,26 @@ legend {
 }
 
 /* Expand the speed buttons' hit area to 44px without growing the row. */
-.speed button { position: relative; }
 .speed button::after { content: ""; position: absolute; inset: -4px 0; }
 
 .speed button[aria-pressed="true"] {
   background: var(--surface);
   color: var(--text);
   font-weight: 700;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  box-shadow: 0 1px 2px rgb(17 48 58 / 0.16);
 }
 
 .prompt-ja {
   margin: 0;
   font-size: clamp(1.375rem, 5.4vw, 1.75rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.5;
+  letter-spacing: 0.01em;
   text-wrap: pretty;
 }
 
 .prompt-hint {
-  margin: 10px 0 0;
+  margin: 12px 0 0;
   color: var(--muted);
   font-size: 0.875rem;
 }
@@ -483,33 +546,46 @@ legend {
 .listen-play svg { width: 26px; height: 26px; }
 
 .answer {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px dashed var(--line);
 }
 
+/* 答えの英語が、このカードでいちばん大きい。 */
 .answer-en {
   margin: 0;
-  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-size: clamp(1.4375rem, 5.8vw, 1.875rem);
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
 }
 
 .answer-ja { margin: 8px 0 0; color: var(--muted); }
 
-.answer dl { margin: 14px 0 0; display: grid; gap: 12px; }
+.answer dl { margin: 18px 0 0; display: grid; gap: 14px; }
 .answer dt { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
-.answer dd { margin: 2px 0 0; }
+.answer dd { margin: 3px 0 0; }
+.answer dd :lang(en), .answer dd:lang(en) { font-size: 1.0625rem; line-height: 1.5; }
 
-.stress strong { color: var(--accent); font-weight: 800; }
+/* 強く読むところは、レモン色のマーカーで下半分をなぞる。 */
+.stress strong {
+  font-weight: 700;
+  color: inherit;
+  background: linear-gradient(transparent 52%, var(--marker) 52%, var(--marker) 94%, transparent 94%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 1px;
+}
 
 .chunk-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 
 .chunk-list li {
   padding: 3px 10px;
-  border-radius: 8px;
-  background: var(--surface-2);
-  font-size: 0.9375rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 1rem;
 }
 
 .term-en { font-weight: 600; }
@@ -528,14 +604,20 @@ legend {
 .panel p { margin: 6px 0; }
 
 .big-number {
-  margin: 4px 0;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.2;
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 3.5rem;
+  font-weight: 600;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
 
-.big-number small { font-size: 1rem; font-weight: 600; margin-left: 4px; }
+.big-number small {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-left: 6px;
+}
 
 .breakdown { color: var(--muted); }
 
@@ -550,7 +632,7 @@ legend {
 }
 
 .tally li { padding: 8px 4px; border-radius: 10px; background: var(--surface-2); font-size: 0.8125rem; }
-.tally b { display: block; font-size: 1.375rem; font-variant-numeric: tabular-nums; }
+.tally b { display: block; font-family: var(--font-en); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
 
 /* ---------- Action bar (thumb zone) ---------- */
 
@@ -586,7 +668,7 @@ legend {
   min-height: var(--big-target);
   padding: 0 14px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   font-size: 1rem;
@@ -604,6 +686,7 @@ legend {
   background: var(--accent);
   color: var(--accent-text);
   font-size: 1.0625rem;
+  font-weight: 700;
 }
 
 .btn-again { border-color: transparent; background: var(--again-soft); color: var(--again); }
@@ -618,6 +701,7 @@ legend {
   min-height: 64px;
   padding: 0 4px;
   font-size: 0.9375rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -629,7 +713,13 @@ legend {
 
 .btn-rec[data-state="recording"] .rec-time { font-variant-numeric: tabular-nums; }
 
-.btn .sub { display: block; font-size: 0.6875rem; font-weight: 500; opacity: 0.8; }
+.btn .sub { display: block; font-size: 0.6875rem; font-weight: 500; opacity: 0.85; }
+
+/* 押した手ごたえ。動きを減らす設定のときは付けない。 */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .listen-play, .dialogue-item { transition: transform 80ms ease-out; }
+  .btn:not(:disabled):active, .listen-play:active, .dialogue-item:active { transform: scale(0.98); }
+}
 
 .keys-hint {
   margin: 0;
@@ -647,7 +737,7 @@ legend {
 
 /* ---------- Dialogues ---------- */
 
-.dialogue-list { margin: 8px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.dialogue-list { margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 
 .dialogue-item {
   width: 100%;
@@ -658,12 +748,12 @@ legend {
   min-height: var(--big-target);
   padding: 12px 14px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--bg);
   text-align: left;
 }
 
-.dialogue-title { font-weight: 600; }
+.dialogue-title { font-weight: 700; }
 .dialogue-meta { font-size: 0.8125rem; color: var(--muted); }
 
 .dialogue-head { display: flex; align-items: center; gap: 10px; }
@@ -675,10 +765,11 @@ legend {
 
 .script { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
+/* 相手のセリフは左、自分のセリフは右。話し手の側の角だけ小さくして、吹き出しの向きにする。 */
 .line {
   max-width: 88%;
   padding: 10px 14px 12px;
-  border-radius: 16px;
+  border-radius: 4px 16px 16px 16px;
   border: 1px solid var(--line);
   background: var(--surface);
   scroll-margin-block: 80px 200px;
@@ -686,6 +777,7 @@ legend {
 
 .line-me {
   align-self: flex-end;
+  border-radius: 16px 4px 16px 16px;
   border-color: transparent;
   background: var(--accent-soft);
 }
@@ -713,8 +805,8 @@ legend {
 .line-play::after { content: ""; position: absolute; inset: -6px; }
 .line-play svg { width: 20px; height: 20px; }
 
-.line-en { margin: 2px 0 0; font-size: 1.125rem; font-weight: 600; line-height: 1.45; }
-.line-ja { margin: 4px 0 0; font-size: 0.875rem; color: var(--muted); }
+.line-en { margin: 2px 0 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+.line-ja { margin: 5px 0 0; font-size: 0.875rem; color: var(--muted); }
 
 .line-hidden {
   margin-top: 4px;
@@ -742,14 +834,14 @@ legend {
   min-height: var(--big-target);
   padding: 0 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--surface);
   font-size: 1rem;
 }
 
 .box-summary { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 
-.scene-group { margin: 0 0 20px; }
+.scene-group { margin: 0 0 22px; }
 
 .scene-group h2 {
   display: flex;
@@ -764,7 +856,7 @@ legend {
 .card-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 
 .card-row {
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--line);
 }
@@ -782,7 +874,7 @@ legend {
 .card-row summary::-webkit-details-marker { display: none; }
 
 .card-row .row-ja { font-weight: 600; }
-.card-row .row-en { grid-column: 1; color: var(--muted); font-size: 0.9375rem; }
+.card-row .row-en { grid-column: 1; color: var(--muted); font-size: 1rem; line-height: 1.45; }
 .card-row .row-badges { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
 
 .card-row .row-detail { padding: 0 14px 14px; }
@@ -823,7 +915,7 @@ legend {
   min-height: var(--big-target);
   padding: 0 12px;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--bg);
   font-size: 1rem;
 }
@@ -842,7 +934,7 @@ legend {
   width: min(560px, calc(100% - 24px));
   transform: translateX(-50%);
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--text);
   color: var(--bg);
   font-size: 0.9375rem;
