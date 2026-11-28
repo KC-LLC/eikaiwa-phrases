@@ -60,11 +60,15 @@ jobs:
           git pull --rebase origin main
           git push origin HEAD:main
 
+      # Secrets に APP_PASSWORD があれば、画面に鍵をかける auth.json を作る（パスワードそのものは書かない）。
       - name: 公開するファイルをまとめる
+        env:
+          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}
         run: |
           mkdir _site
           cp index.html style.css app.js cards.json _site/
           cp -R audio _site/audio
+          node scripts/make-auth.mjs _site/auth.json
 
       - uses: actions/upload-pages-artifact@v5
         with:

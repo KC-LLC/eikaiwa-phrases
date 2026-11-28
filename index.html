@@ -12,6 +12,18 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <section id="gate" class="gate" aria-labelledby="gate-title" hidden>
+    <form id="gate-form" class="panel gate-panel">
+      <h1 id="gate-title">英会話フレーズ練習</h1>
+      <label class="gate-field">
+        <span>パスワード</span>
+        <input type="password" id="gate-input" name="password" autocomplete="current-password" required>
+      </label>
+      <p id="gate-msg" class="gate-msg" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="gate-btn">開く</button>
+    </form>
+  </section>
+
   <header class="appbar">
     <nav class="tabs" aria-label="画面の切り替え">
       <button type="button" class="tab" data-view="practice" aria-current="page">練習</button>
@@ -69,6 +81,18 @@
           <input type="number" id="new-per-day" inputmode="numeric" min="0" max="200" step="1">
         </label>
         <p class="hint">復習のカードは、この枚数に含みません。</p>
+      </section>
+
+      <section class="panel">
+        <h2>読み上げの声</h2>
+        <p class="hint">お手本の mp3 がまだないカードで使う、ブラウザの読み上げの声です。mp3 があるカードでは使いません。</p>
+        <label class="field field-stack">
+          <span>声</span>
+          <select id="voice-select"></select>
+        </label>
+        <div class="button-row">
+          <button type="button" class="btn" id="btn-voice-test">試しに聞く</button>
+        </div>
       </section>
 
       <section class="panel">

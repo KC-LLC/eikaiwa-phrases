@@ -25,8 +25,9 @@
     settings: 'eikaiwa.settings',
     daily: 'eikaiwa.daily',
     streak: 'eikaiwa.streak',
+    unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10 };
+  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '' };
   const MAX_NEW_PER_DAY = 200;
   const MAX_RECORD_SECONDS = 30;
 
@@ -192,6 +193,7 @@
     if (s.speed === 0.75 || s.speed === 1) out.speed = s.speed;
     const n = Math.trunc(Number(s.newPerDay));
     if (Number.isFinite(n) && n >= 0 && n <= MAX_NEW_PER_DAY) out.newPerDay = n;
+    if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     return out;
   }
 
@@ -613,15 +615,50 @@
     if (p && typeof p.then === 'function') p.then(() => { primed = true; }, () => {});
   }
 
+  // Apple ships joke voices and old robotic ones under en-US; they sound terrible for practice.
+  const NOVELTY_VOICES = new Set([
+    'Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos', 'Good News', 'Jester', 'Organ',
+    'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox', 'Fred', 'Junior', 'Kathy', 'Ralph',
+    'Eddy', 'Flo', 'Grandma', 'Grandpa', 'Reed', 'Rocko', 'Sandy', 'Shelley',
+    'ささやき声', 'オルガン', 'スーパースター', 'トリノイド', 'ベル', '道化', '震え', 'バッドニュース', 'グッドニュース', 'バブル', 'チェロ',
+  ]);
+  const GOOD_VOICES = {
+    Ava: 20, Aria: 20, Jenny: 20, Zoe: 18, Allison: 16, Evan: 16, Samantha: 15, Michelle: 15, Guy: 15,
+    Susan: 14, Nathan: 14, Tom: 14, Nicky: 12, Aaron: 12, Joelle: 12, Noelle: 12,
+  };
+
+  const baseVoiceName = (v) => v.name.replace(/\s*[(（].*$/, '').replace(/^(Microsoft|Google)\s+/, '').trim();
+
+  function isUsableVoice(v) {
+    if (!/^en[-_]US$/i.test(v.lang)) return false;
+    if (/eloquence/i.test(v.voiceURI || '')) return false;
+    return !NOVELTY_VOICES.has(baseVoiceName(v));
+  }
+
+  function voiceScore(v) {
+    const label = `${v.name} ${v.voiceURI || ''}`;
+    let score = 0;
+    if (/premium|プレミアム/i.test(label)) score += 40;
+    if (/natural|neural|online/i.test(label)) score += 35;
+    if (/enhanced|拡張/i.test(label)) score += 30;
+    if (/google/i.test(label)) score += 25;
+    const base = baseVoiceName(v).split(/\s+/)[0];
+    score += GOOD_VOICES[base] || 5;
+    return score;
+  }
+
+  function usableVoices() {
+    if (!('speechSynthesis' in window)) return [];
+    return speechSynthesis.getVoices().filter(isUsableVoice).sort((a, b) => voiceScore(b) - voiceScore(a));
+  }
+
   function pickVoice() {
-    if (!('speechSynthesis' in window)) return null;
-    const voices = speechSynthesis.getVoices().filter((v) => /^en[-_]US$/i.test(v.lang));
-    const preferred = ['Samantha', 'Ava', 'Google US English', 'Microsoft Aria', 'Microsoft Jenny', 'Allison', 'Alex'];
-    for (const name of preferred) {
-      const found = voices.find((v) => v.name.includes(name));
-      if (found) return found;
+    const voices = usableVoices();
+    if (settings.voiceURI) {
+      const chosen = voices.find((v) => v.voiceURI === settings.voiceURI);
+      if (chosen) return chosen;
     }
-    return voices.find((v) => v.default) || voices[0] || null;
+    return voices[0] || null;
   }
 
   function speak(text, rate) {
@@ -1184,8 +1221,38 @@
 
   // ---------- Rendering: settings ----------
 
+  function renderVoiceSelect() {
+    const select = $('#voice-select');
+    const voices = usableVoices();
+    if (!voices.length) {
+      select.replaceChildren(h('option', { value: '' }, '使える英語の声がありません'));
+      select.disabled = true;
+      $('#btn-voice-test').disabled = true;
+      return;
+    }
+    select.disabled = false;
+    $('#btn-voice-test').disabled = false;
+    const options = [h('option', { value: '' }, `自動（${voices[0].name}）`)];
+    for (const v of voices) options.push(h('option', { value: v.voiceURI }, v.name));
+    select.replaceChildren(...options);
+    select.value = voices.some((v) => v.voiceURI === settings.voiceURI) ? settings.voiceURI : '';
+  }
+
+  function onVoiceChange(e) {
+    settings.voiceURI = e.target.value;
+    saveSettings();
+    voice = pickVoice();
+    renderSettings();
+  }
+
+  function testVoice() {
+    stopPlayback();
+    speak("What's your budget for this purchase?", settings.speed);
+  }
+
   function renderSettings() {
     $('#new-per-day').value = String(settings.newPerDay);
+    renderVoiceSelect();
     const withAudio = cards.filter((c) => hasOwn(manifest, c.id)).length;
     let recText = '使えます';
     if (!window.isSecureContext) recText = '使えません（https か localhost で開いてください）';
@@ -1371,6 +1438,79 @@
     }
   }
 
+  // ---------- Password gate ----------
+  // A lock on the screen only: cards.json and the mp3 files stay readable by URL.
+  // auth.json is written at deploy time from the APP_PASSWORD secret (scripts/make-auth.mjs).
+
+  async function loadAuth() {
+    try {
+      const res = await fetch('auth.json', { cache: 'no-cache' });
+      if (!res.ok) return null;
+      const a = await res.json();
+      if (isPlainObject(a) && typeof a.hash === 'string' && typeof a.salt === 'string' && Number.isInteger(a.iterations) && a.iterations > 0) return a;
+    } catch {
+      // no auth.json: no password
+    }
+    return null;
+  }
+
+  async function passwordHash(password, salt, iterations) {
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey('raw', enc.encode(password.trim().normalize('NFC')), 'PBKDF2', false, ['deriveBits']);
+    const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: enc.encode(salt), iterations }, key, 256);
+    return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function ensureUnlocked() {
+    const auth = await loadAuth();
+    if (!auth) return;
+    try {
+      if (localStorage.getItem(KEYS.unlock) === auth.hash) return;
+    } catch {
+      // storage unavailable: ask every time
+    }
+
+    const gate = $('#gate');
+    const form = $('#gate-form');
+    const input = $('#gate-input');
+    const msg = $('#gate-msg');
+    const btn = $('#gate-btn');
+    document.body.classList.add('locked');
+    gate.hidden = false;
+    input.focus();
+
+    if (!(window.crypto && crypto.subtle)) {
+      msg.textContent = 'このブラウザでは確かめられません。https のページを開いてください。';
+      btn.disabled = true;
+      return new Promise(() => {});
+    }
+
+    await new Promise((resolve) => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        msg.textContent = '';
+        let hash = null;
+        try {
+          hash = await passwordHash(input.value, auth.salt, auth.iterations);
+        } catch {
+          // treated as a wrong password below
+        }
+        btn.disabled = false;
+        if (hash !== auth.hash) {
+          msg.textContent = 'パスワードが違います。';
+          input.select();
+          return;
+        }
+        try { localStorage.setItem(KEYS.unlock, hash); } catch { /* ask again next time */ }
+        input.value = '';
+        gate.hidden = true;
+        document.body.classList.remove('locked');
+        resolve();
+      });
+    });
+  }
+
   // ---------- Start-up ----------
 
   async function initMicPermission() {
@@ -1405,6 +1545,8 @@
     for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => showView(t.dataset.view));
     $('#search').addEventListener('input', renderList);
     $('#new-per-day').addEventListener('change', onNewPerDayChange);
+    $('#voice-select').addEventListener('change', onVoiceChange);
+    $('#btn-voice-test').addEventListener('click', testVoice);
     $('#btn-export').addEventListener('click', exportRecords);
     $('#btn-import').addEventListener('click', () => $('#import-file').click());
     $('#import-file').addEventListener('change', (e) => {
@@ -1430,6 +1572,7 @@
   }
 
   async function init() {
+    await ensureUnlocked();
     checkStorage();
     const storedRecords = loadJSON(KEYS.records, {});
     records = isPlainObject(storedRecords) ? storedRecords : {};

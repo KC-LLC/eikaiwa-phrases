@@ -91,6 +91,42 @@ button { cursor: pointer; touch-action: manipulation; }
   white-space: nowrap;
 }
 
+/* ---------- Password gate ---------- */
+
+body.locked .appbar,
+body.locked main { display: none; }
+
+.gate {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+
+.gate-panel {
+  width: min(400px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gate-panel h1 { margin: 0 0 4px; font-size: 1.25rem; }
+
+.gate-field { display: flex; flex-direction: column; gap: 6px; font-size: 0.875rem; color: var(--muted); }
+
+.gate-field input {
+  min-height: var(--big-target);
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.0625rem;
+}
+
+.gate-msg { min-height: 1.4em; margin: 0; font-size: 0.875rem; color: var(--again); }
+
 /* ---------- App bar ---------- */
 
 .appbar {
@@ -691,6 +727,18 @@ legend {
 }
 
 .hint { color: var(--muted); font-size: 0.875rem; }
+
+.field-stack { flex-direction: column; align-items: stretch; gap: 6px; }
+
+.field-stack select {
+  width: 100%;
+  min-height: var(--big-target);
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 1rem;
+}
 
 .env { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 0.9375rem; }
 .env dt { color: var(--muted); }
