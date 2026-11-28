@@ -1,0 +1,18 @@
+{
+  "name": "eikaiwa-phrases",
+  "private": true,
+  "description": "英会話フレーズ練習アプリ（静的サイト）。npm はお手本の音声を作るスクリプトにだけ使う。",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "audio": "node scripts/generate-audio.mjs",
+    "audio:check": "node scripts/generate-audio.mjs --dry-run",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "serve": "python3 -m http.server 8000"
+  },
+  "dependencies": {
+    "@aws-sdk/client-polly": "^3.1179.0"
+  }
+}

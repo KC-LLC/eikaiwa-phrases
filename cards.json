@@ -1,0 +1,62 @@
+[
+  {
+    "id": "intro-20261128-01",
+    "scene": "intro",
+    "type": "speak",
+    "ja": "本日はお時間をいただき、ありがとうございます。香川を拠点に不動産エージェントをしています。",
+    "en": "Thank you for taking the time to meet today. I'm a real estate agent based in Kagawa.",
+    "alt": "Thanks for meeting with me today. I work as a real estate agent here in Kagawa.",
+    "chunks": ["Thank you for taking the time to ...", "I'm a ... based in ..."],
+    "stress": "THANK you for taking the TIME to meet today. I'm a real estate AGENT based in kaGAwa.",
+    "term": null,
+    "notes": "based in は「〜を拠点にしている」。agent は A-gent と前を強く読む。"
+  },
+  {
+    "id": "smalltalk-20261128-01",
+    "scene": "smalltalk",
+    "type": "listen",
+    "ja": "日本に来るのは今回で3回目です。前回は京都に行きました。",
+    "en": "This is our third time in Japan. Last time we went to Kyoto.",
+    "alt": null,
+    "chunks": [],
+    "stress": null,
+    "term": null,
+    "notes": null
+  },
+  {
+    "id": "hearing-20261128-01",
+    "scene": "hearing",
+    "type": "speak",
+    "ja": "ご予算はどのくらいをお考えですか？",
+    "en": "What's your budget for this purchase?",
+    "alt": "How much are you planning to spend?",
+    "chunks": ["What's your budget for ...?"],
+    "stress": "What's your BUDGET for this PURCHASE?",
+    "term": null,
+    "notes": "budget は BUD-get と前を強く読む。"
+  },
+  {
+    "id": "costs-20261128-01",
+    "scene": "costs",
+    "type": "speak",
+    "ja": "固定資産税は、毎年1月1日の時点の所有者にかかります。",
+    "en": "Property tax is charged to whoever owns the property on January 1st each year.",
+    "alt": "Whoever owns the property as of January 1st pays that year's property tax.",
+    "chunks": ["... is charged to whoever ...", "as of January 1st"],
+    "stress": "PROPerty tax is CHARGED to whoever OWNS the property on JANuary FIRST each year.",
+    "term": { "ja": "固定資産税", "en": "property tax" },
+    "notes": "売買では、引き渡しの日で日割りして精算するのが一般的、と続けると親切。"
+  },
+  {
+    "id": "risks-20261128-01",
+    "scene": "risks",
+    "type": "listen",
+    "ja": "この辺りは、大雨のときに浸水する心配はありますか？",
+    "en": "Is there any risk of flooding around here when it rains heavily?",
+    "alt": null,
+    "chunks": [],
+    "stress": null,
+    "term": null,
+    "notes": null
+  }
+]
