@@ -1,31 +1,59 @@
 #!/usr/bin/env node
-// cards.json の en を Amazon Polly で読み上げ、audio/<id>.mp3 と audio/manifest.json をそろえる。
+// cards.json の en を無料の音声合成モデル Kokoro（Apache-2.0）で読み上げ、
+// audio/<id>.mp3 と audio/manifest.json をそろえる。登録もキーも要らない。
 //
 //   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードの音声を消す
-//   node scripts/generate-audio.mjs --dry-run  何をするかを表示するだけ（AWS を呼ばない・ファイルを書かない）
+//   node scripts/generate-audio.mjs --dry-run  何をするかを表示するだけ（モデルを読み込まない・ファイルを書かない）
 //
 // 環境変数
-//   AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY  Polly を呼ぶキー（必要な権限は polly:SynthesizeSpeech だけ）
-//   POLLY_VOICE_ID  声（既定は Joanna。neural に対応した声を選ぶ）
-//   POLLY_REGION    リージョン（既定は AWS_REGION、なければ us-east-1）
+//   TTS_VOICE  声（既定は af_heart。af_ で始まるのが米国英語の女性、am_ が男性）
 
 import { createHash } from 'node:crypto';
 import { mkdir, readdir, readFile, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-export const ENGINE = 'neural';
-export const DEFAULT_VOICE_ID = 'Joanna';
-export const DEFAULT_REGION = 'us-east-1';
+import { Mp3Encoder } from '@breezystack/lamejs';
+
+export const MODEL_ID = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+export const MODEL_DTYPE = 'q8';
+export const DEFAULT_VOICE_ID = 'af_heart';
+const MP3_KBPS = 64;
+const SENTENCE_GAP_SEC = 0.15;
+
+// Kokoro cuts off text past roughly 400 characters without an error, so longer
+// text is read in pieces of at most this many characters and joined.
+export const MAX_CHUNK_CHARS = 300;
 
 // The id becomes a file name, so keep it to safe characters (same rule as app.js).
 const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
 
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 
-/** Hash of everything that changes how a card sounds. The region does not. */
-export function audioHash(text, voiceId, engine = ENGINE) {
+/** Hash of everything that changes how a card sounds: model, its precision, voice and text. */
+export function audioHash(text, voiceId, engine = `${MODEL_ID}@${MODEL_DTYPE}`) {
   return createHash('sha256').update(JSON.stringify([engine, voiceId, text])).digest('hex').slice(0, 16);
+}
+
+export function splitSentences(text) {
+  return text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+}
+
+/** Pieces to read one at a time. Short text (almost every card) stays in one piece. */
+export function chunkText(text) {
+  if (text.length <= MAX_CHUNK_CHARS) return [text];
+  const chunks = [];
+  let current = '';
+  for (const sentence of splitSentences(text)) {
+    if (current && current.length + 1 + sentence.length > MAX_CHUNK_CHARS) {
+      chunks.push(current);
+      current = sentence;
+    } else {
+      current = current ? `${current} ${sentence}` : sentence;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
 }
 
 /** Parse cards.json and return [{ id, en }]. Throws with every problem listed. */
@@ -54,11 +82,73 @@ export function parseCards(text) {
     else if (seen.has(id)) problems.push(`${label}：同じ id のカードがほかにもあります。`);
     const en = typeof raw.en === 'string' ? raw.en.trim() : '';
     if (!en) problems.push(`${label}：en が空です。`);
+    else if (splitSentences(en).some((s) => s.length > MAX_CHUNK_CHARS)) {
+      problems.push(`${label}：en の1文が長すぎます（${MAX_CHUNK_CHARS}文字まで）。文を分けてください。`);
+    }
     if (id && ID_RE.test(id) && !seen.has(id) && en) cards.push({ id, en });
     if (id) seen.add(id);
   });
   if (problems.length) throw new Error(`cards.json に直すところがあります。\n- ${problems.join('\n- ')}`);
   return cards;
+}
+
+/** Float32 PCM (-1..1, mono) -> mp3 bytes. */
+export function encodeMp3(samples, sampleRate) {
+  const pcm = new Int16Array(samples.length);
+  for (let i = 0; i < samples.length; i++) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  const encoder = new Mp3Encoder(1, sampleRate, MP3_KBPS);
+  const parts = [];
+  const block = 1152;
+  for (let i = 0; i < pcm.length; i += block) {
+    const out = encoder.encodeBuffer(pcm.subarray(i, i + block));
+    if (out.length) parts.push(Buffer.from(out));
+  }
+  const end = encoder.flush();
+  if (end.length) parts.push(Buffer.from(end));
+  return Buffer.concat(parts);
+}
+
+function joinPcm(parts, sampleRate) {
+  if (parts.length === 1) return parts[0];
+  const gap = Math.round(sampleRate * SENTENCE_GAP_SEC);
+  const out = new Float32Array(parts.reduce((n, p) => n + p.length, 0) + gap * (parts.length - 1));
+  let offset = 0;
+  parts.forEach((p, i) => {
+    out.set(p, offset);
+    offset += p.length + (i < parts.length - 1 ? gap : 0);
+  });
+  return out;
+}
+
+/** synthesize(text) -> mp3 Buffer. The model is downloaded and loaded on the first call only. */
+export function createKokoroSynthesizer({ voiceId = DEFAULT_VOICE_ID, log = console.log } = {}) {
+  let loading = null;
+  const load = () => {
+    loading ??= (async () => {
+      log(`音声のモデルを読み込みます（${MODEL_ID}）。`);
+      const { KokoroTTS } = await import('kokoro-js');
+      const tts = await KokoroTTS.from_pretrained(MODEL_ID, { dtype: MODEL_DTYPE, device: 'cpu' });
+      if (!Object.prototype.hasOwnProperty.call(tts.voices, voiceId)) {
+        throw new Error(`声「${voiceId}」はありません。使える声：${Object.keys(tts.voices).join(', ')}`);
+      }
+      return tts;
+    })();
+    return loading;
+  };
+  return async (text) => {
+    const tts = await load();
+    const parts = [];
+    let sampleRate = 24000;
+    for (const chunk of chunkText(text)) {
+      const audio = await tts.generate(chunk, { voice: voiceId });
+      sampleRate = audio.sampling_rate;
+      parts.push(audio.audio);
+    }
+    return encodeMp3(joinPcm(parts, sampleRate), sampleRate);
+  };
 }
 
 async function readTextIfExists(file) {
@@ -81,13 +171,11 @@ async function listMp3(dir) {
 
 /**
  * Bring audio/ in line with cards.json.
- * synthesize(text) -> Buffer of mp3. Pass null when there are no AWS credentials:
- * cards that need audio are then left out of the manifest, so the app falls back to speech synthesis.
+ * synthesize(text) -> Buffer of mp3. Not called on a dry run or when nothing needs audio.
  */
 export async function generateAudio({
   rootDir,
   voiceId = DEFAULT_VOICE_ID,
-  engine = ENGINE,
   synthesize = null,
   dryRun = false,
   log = console.log,
@@ -122,7 +210,7 @@ export async function generateAudio({
   const toCreate = [];
   const newManifest = new Map();
   for (const card of cards) {
-    const hash = audioHash(card.en, voiceId, engine);
+    const hash = audioHash(card.en, voiceId);
     let reason = null;
     if (!oldManifest.has(card.id)) reason = '新しいカード';
     else if (oldManifest.get(card.id) !== hash) reason = '英文か声の設定が変わった';
@@ -133,26 +221,19 @@ export async function generateAudio({
   const toDelete = [...files].filter((f) => !ids.has(f.slice(0, -'.mp3'.length))).sort();
   const droppedEntries = [...oldManifest.keys()].filter((id) => !ids.has(id) && !files.has(`${id}.mp3`)).sort();
 
+  if (toCreate.length && !dryRun && !synthesize) throw new Error('音声を作る関数（synthesize）が渡されていません。');
+
   const created = [];
-  const skipped = [];
-  if (toCreate.length && !synthesize && !dryRun) {
-    warn(`AWS の認証情報がないため、${toCreate.length}枚の音声を作りませんでした。これらのカードはブラウザの読み上げ機能で再生されます。`);
-    for (const item of toCreate) {
-      log(`保留: ${item.id}（${item.reason}）`);
-      skipped.push(item.id);
+  if (toCreate.length && !dryRun) await mkdir(audioDir, { recursive: true });
+  for (const item of toCreate) {
+    log(`${dryRun ? '作成予定' : '作成'}: ${item.id}（${item.reason}）"${item.en}"`);
+    if (!dryRun) {
+      const audio = await synthesize(item.en);
+      if (!audio || !audio.length) throw new Error(`${item.id} の音声が空でした。`);
+      await writeFile(path.join(audioDir, `${item.id}.mp3`), audio);
     }
-  } else {
-    if (toCreate.length && !dryRun) await mkdir(audioDir, { recursive: true });
-    for (const item of toCreate) {
-      log(`${dryRun ? '作成予定' : '作成'}: ${item.id}（${item.reason}）"${item.en}"`);
-      if (!dryRun) {
-        const audio = await synthesize(item.en);
-        if (!audio || !audio.length) throw new Error(`${item.id} の音声が空でした。`);
-        await writeFile(path.join(audioDir, `${item.id}.mp3`), audio);
-      }
-      newManifest.set(item.id, item.hash);
-      created.push(item.id);
-    }
+    newManifest.set(item.id, item.hash);
+    created.push(item.id);
   }
 
   for (const file of toDelete) {
@@ -172,60 +253,24 @@ export async function generateAudio({
   if (!created.length && !toDelete.length && !manifestChanged) {
     log('変更はありません。');
   } else {
-    log(`${dryRun ? '予定' : '結果'}: 作成 ${created.length}件・削除 ${toDelete.length}件${skipped.length ? `・保留 ${skipped.length}件` : ''}`);
+    log(`${dryRun ? '予定' : '結果'}: 作成 ${created.length}件・削除 ${toDelete.length}件`);
   }
-  return { created, deleted: toDelete, skipped, manifestChanged };
-}
-
-export async function createPollySynthesizer({ region, voiceId, engine = ENGINE }) {
-  const { PollyClient, SynthesizeSpeechCommand } = await import('@aws-sdk/client-polly');
-  const client = new PollyClient({ region });
-  return async (text) => {
-    const res = await client.send(
-      new SynthesizeSpeechCommand({ Engine: engine, VoiceId: voiceId, OutputFormat: 'mp3', Text: text, TextType: 'text' }),
-    );
-    if (!res.AudioStream) throw new Error('Polly から音声が返ってきませんでした。');
-    return Buffer.from(await res.AudioStream.transformToByteArray());
-  };
-}
-
-function hintFor(err) {
-  switch (err && err.name) {
-    case 'UnrecognizedClientException':
-    case 'InvalidSignatureException':
-    case 'AccessDeniedException':
-    case 'CredentialsProviderError':
-      return 'AWS のキーと権限を確かめてください（必要な権限は polly:SynthesizeSpeech だけです）。';
-    case 'ValidationException':
-    case 'InvalidParameterValueException':
-    case 'EngineNotSupportedException':
-      return '声の名前（POLLY_VOICE_ID）が neural に対応しているか、リージョン（POLLY_REGION）で neural が使えるかを確かめてください。';
-    case 'TextLengthExceededException':
-      return 'en が長すぎます。カードを短い文に分けてください。';
-    default:
-      return '';
-  }
+  return { created, deleted: toDelete, manifestChanged };
 }
 
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
-  const inActions = process.env.GITHUB_ACTIONS === 'true';
-  const warn = (msg) => console.warn(inActions ? `::warning::${msg}` : `注意: ${msg}`);
+  const voiceId = process.env.TTS_VOICE || DEFAULT_VOICE_ID;
+  console.log(`声: ${voiceId}（${MODEL_ID}）${dryRun ? '／確認だけ（--dry-run）' : ''}`);
 
-  const voiceId = process.env.POLLY_VOICE_ID || DEFAULT_VOICE_ID;
-  const region = process.env.POLLY_REGION || process.env.AWS_REGION || DEFAULT_REGION;
-  const hasCredentials = Boolean(process.env.AWS_ACCESS_KEY_ID && process.env.AWS_SECRET_ACCESS_KEY) || Boolean(process.env.AWS_PROFILE);
-  console.log(`声: ${voiceId}（${ENGINE}）／リージョン: ${region}${dryRun ? '／確認だけ（--dry-run）' : ''}`);
-
-  const synthesize = !dryRun && hasCredentials ? await createPollySynthesizer({ region, voiceId }) : null;
+  const synthesize = dryRun ? null : createKokoroSynthesizer({ voiceId });
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  await generateAudio({ rootDir, voiceId, synthesize, dryRun, warn });
+  await generateAudio({ rootDir, voiceId, synthesize, dryRun });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main().catch((err) => {
-    const hint = hintFor(err);
-    const message = `${err && err.message ? err.message : err}${hint ? `\n${hint}` : ''}`;
+    const message = String(err && err.message ? err.message : err);
     console.error(process.env.GITHUB_ACTIONS === 'true' ? `::error::${message.replace(/\n/g, '%0A')}` : `エラー: ${message}`);
     process.exitCode = 1;
   });

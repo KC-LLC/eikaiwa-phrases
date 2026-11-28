@@ -34,16 +34,15 @@ jobs:
         with:
           node-version: 24
 
-      - run: npm ci
+      # 依存のインストールスクリプトは動かさない（音声合成に要るファイルは、どれもパッケージに入っている）。
+      - run: npm ci --ignore-scripts
 
       - run: npm test
 
+      # 無料の音声合成モデル Kokoro で mp3 を作る。作るカードがあるときだけ、モデル（約90MB）を取ってくる。
       - name: 音声を作る
         env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          POLLY_VOICE_ID: ${{ vars.POLLY_VOICE_ID }}
-          POLLY_REGION: ${{ vars.POLLY_REGION }}
+          TTS_VOICE: ${{ vars.TTS_VOICE }}
         run: node scripts/generate-audio.mjs
 
       - name: 音声の変更をコミットする
