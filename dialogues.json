@@ -3,7 +3,10 @@
     "id": "roleplay-request-20261128",
     "title": "先生にロールプレイを頼む",
     "me": "吉本さん",
-    "voices": { "吉本さん": "af_heart", "先生": "am_michael" },
+    "voices": {
+      "吉本さん": "af_heart",
+      "先生": "am_michael"
+    },
     "lines": [
       {
         "speaker": "吉本さん",
@@ -17,28 +20,47 @@
       },
       {
         "speaker": "先生",
-        "en": "Nice to meet you, Yoshimoto. Oh, real estate! That sounds interesting.",
-        "ja": "はじめまして、吉本さん。不動産ですか、面白そうですね。",
+        "en": "Nice to meet you, Yoshimoto. Oh, real estate? That sounds interesting. What kind of properties do you handle?",
+        "ja": "はじめまして、吉本さん。へえ、不動産ですか。面白そうですね。どんな物件を扱っているんですか？",
         "sounds": [
           "meet you → ミーチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）",
           "That sounds：that の t は止めるだけにして、すぐ sounds を言う（脱落）",
-          "interesting → イントレスティング：t のあとの e の音が落ち、3つの音節で言うことが多い（脱落）"
+          "What kind of → ワッカインダヴ：What の t は止めるだけ。kind の d と of がつながる（脱落・連結）"
         ]
       },
       {
         "speaker": "吉本さん",
-        "en": "I'd like to work with clients from overseas in the future, so I'm practicing my English.",
-        "ja": "将来は海外のお客さんとも仕事がしたいので、英語を練習しています。",
+        "en": "Mostly old houses and vacant homes. A lot of them are inherited.",
+        "ja": "ほとんどが古い家と空き家です。相続した家が多いですね。",
         "sounds": [
+          "houses and → ハウズィズン：houses の最後の音（z）と and がつながる。and は弱く「ン」に近い（連結・弱形）",
+          "A lot of → アラッタヴ：lot の t が軽いラ行のような音になり、of とつながる（フラップT・連結）",
+          "them are → ゼマー：m と are がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "I see. That must keep you busy.",
+        "ja": "なるほど。それは忙しいでしょうね。",
+        "sounds": [
+          "must keep：must の t は言わずに keep を言う（脱落）",
+          "keep you → キーピュー：p と you がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yeah, it does. I'd like to work with clients from overseas in the future, so I'm practicing my English.",
+        "ja": "ええ、忙しいです。将来は海外のお客さんとも仕事がしたいので、英語を練習しています。",
+        "sounds": [
+          "it does：it の t は止めるだけにして、すぐ does を言う（脱落）",
           "I'd like to：I'd の d は止めるだけにして、to は弱く短く言う（脱落・弱形）",
-          "work with：work の k は止めるだけにして、すぐ with を言う（脱落）",
           "overseas in → オウヴァスィーズィン：overseas の最後の音（z）と in がつながる（連結）"
         ]
       },
       {
         "speaker": "先生",
-        "en": "That's great. How can I help you today?",
-        "ja": "いいですね。今日は何をしましょうか？",
+        "en": "That's great. So, how can I help you today?",
+        "ja": "いいですね。では、今日は何をしましょうか？",
         "sounds": [
           "That's great：great の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）",
           "can I → キャナイ：n と I がつながる。速く話すと can が弱くなり、「クナイ」に近く聞こえる（連結・弱形）",
@@ -56,11 +78,11 @@
       },
       {
         "speaker": "先生",
-        "en": "Sure! What kind of situation?",
-        "ja": "もちろん。どんな場面ですか？",
+        "en": "Sure, I'd love to. What kind of situation?",
+        "ja": "もちろん、喜んで。どんな場面ですか？",
         "sounds": [
-          "What kind：What の t は止めるだけにして、すぐ kind を言う（脱落）",
-          "kind of → カインダヴ：d と of がつながる。速く話すと「カインダ」になる（連結・弱形）"
+          "I'd love to：I'd の d は止めるだけにして、すぐ love を言う。to は弱く短く言う（脱落・弱形）",
+          "What kind of → ワッカインダヴ：What の t は止めるだけ。kind の d と of がつながる（脱落・連結）"
         ]
       },
       {
@@ -76,11 +98,28 @@
       },
       {
         "speaker": "先生",
-        "en": "OK, I can do that.",
-        "ja": "わかりました、できますよ。",
+        "en": "OK, I can do that. Where should I be from?",
+        "ja": "わかりました、できますよ。私はどこの国から来た設定にしますか？",
         "sounds": [
-          "I can do：ふだんの会話では、肯定文の can は弱く「クン」と言うことが多い。否定の can't は強く言うので、聞き分けの手がかりになる（弱形）",
-          "do that：that の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）"
+          "I can do：ふだんの会話では、肯定文の can は弱く「クン」と言うことが多い（弱形）",
+          "should I → シュダイ：d と I がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Hmm, how about Australia?",
+        "ja": "うーん、オーストラリアはどうですか？",
+        "sounds": [
+          "how about → ハウワバウト：how と about の間に軽い「ワ」の音が入って、つながる。最後の t は止めるだけ（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Sounds good. And what's the setting?",
+        "ja": "いいですね。で、どういう状況にしますか？",
+        "sounds": [
+          "Sounds good：good の d は止めるだけで、はっきり言わないことが多い（脱落）",
+          "And what's：And は弱く「ン」に近い（弱形）"
         ]
       },
       {
@@ -96,17 +135,36 @@
       },
       {
         "speaker": "先生",
-        "en": "Got it. Shall we start?",
-        "ja": "了解です。始めましょうか？",
+        "en": "Got it. Should I ask you lots of questions, like a real client?",
+        "ja": "了解です。本物のお客さんみたいに、たくさん質問したほうがいいですか？",
         "sounds": [
-          "Got it → ガリッ：速く話すと、t と it がつながって t が軽いラ行のような音になる。最後の t は止めるだけ（フラップT・脱落）",
-          "start：最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）"
+          "Got it → ガリッ：t と it がつながって、t が軽いラ行のような音になる。最後の t は止めるだけ（フラップT・脱落）",
+          "ask you → アスキュー：k と you がつながる（連結）",
+          "lots of → ロッツァヴ：ts と of がつながる（連結）"
         ]
       },
       {
         "speaker": "吉本さん",
-        "en": "Yes, let's start.",
-        "ja": "はい、始めましょう。",
+        "en": "Yes, please. And if my English sounds unnatural, could you tell me at the end?",
+        "ja": "はい、お願いします。それと、私の英語が不自然だったら、最後に教えてもらえますか？",
+        "sounds": [
+          "sounds unnatural → サウンズァンナチュラル：sounds の最後の音（z）と unnatural がつながる（連結）",
+          "tell me at the end → テルミーアッジエンド：at の t は止めるだけ。母音で始まる語の前の the は「ジ」と読む（脱落）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Of course. Ready when you are.",
+        "ja": "もちろんです。いつでもどうぞ。",
+        "sounds": [
+          "Of course → アフコース：of は弱く短く言う（弱形）",
+          "when you are → ウェンニュアー：n と you がつながり、are は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "OK, let's start.",
+        "ja": "では、始めましょう。",
         "sounds": [
           "let's start → レッスタート：let's の s と start の s が続くので、s は1回だけ言う（脱落）"
         ]
