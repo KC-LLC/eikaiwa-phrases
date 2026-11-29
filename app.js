@@ -24,6 +24,12 @@
   };
   const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
 
+  // Shown above the list of conversations. Change the two sentences here.
+  const GOAL = {
+    ja: '海外投資家向けに、岡山や香川の土地を販売できるようになる英語力を身につける。',
+    en: 'My goal is to build the English skills I need to sell land in Okayama and Kagawa to overseas investors.',
+  };
+
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
   // A key in an audio manifest: a card id or dialogue line key, or <key>.s<n> for its n-th sentence.
@@ -1134,7 +1140,12 @@
           panel.append(box);
         }
       }
-      body.replaceChildren(panel);
+      const goal = h('section', { class: 'goal', 'aria-label': '目標' },
+        h('h2', null, '目標'),
+        h('p', { class: 'goal-ja' }, GOAL.ja),
+        h('p', { class: 'goal-en', lang: 'en' }, GOAL.en),
+      );
+      body.replaceChildren(goal, panel);
       renderDialogueBar();
       return;
     }

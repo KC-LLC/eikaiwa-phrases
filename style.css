@@ -193,6 +193,20 @@ main {
 
 .practice-body { display: flex; flex-direction: column; gap: 12px; }
 
+/* ---------- Goal ---------- */
+
+/* Sits on the page itself, not in a box: it is a reminder, not something to press. */
+.goal {
+  margin: 6px 2px 4px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--accent);
+}
+
+.goal h2 { margin: 0 0 4px; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
+.goal p { margin: 0; }
+.goal-ja { font-weight: 600; line-height: 1.6; }
+.goal-en { margin-top: 4px; font-size: 1.0625rem; line-height: 1.5; }
+
 /* ---------- Notices ---------- */
 
 .notice {
