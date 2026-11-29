@@ -33,7 +33,7 @@
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
-  // A key in audio/manifest.json: a card id, or <id>.s<n> for the n-th sentence of a card.
+  // A key in an audio manifest: a card id or dialogue line key, or <key>.s<n> for its n-th sentence.
   const AUDIO_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.s[1-9][0-9]*)?$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -507,7 +507,7 @@
       const out = {};
       if (isPlainObject(data)) {
         for (const [key, entry] of Object.entries(data)) {
-          if (ID_RE.test(key) && isPlainObject(entry) && typeof entry.hash === 'string') out[key] = { hash: entry.hash };
+          if (AUDIO_KEY_RE.test(key) && isPlainObject(entry) && typeof entry.hash === 'string') out[key] = { hash: entry.hash };
         }
       }
       return out;
@@ -841,17 +841,19 @@
     });
   }
 
-  // Sentences of a card that can be heard one at a time. A one-sentence card has none.
-  function cardSentences(card) {
-    const list = splitSentences(card.en);
+  // Sentences that can be heard one at a time. Text with a single sentence has none.
+  function sentencesOf(text) {
+    const list = splitSentences(text);
     return list.length >= 2 ? list : [];
   }
 
+  const cardSentences = (card) => sentencesOf(card.en);
+
   // The per-sentence mp3s are used only when the manifest has exactly one for each sentence found here.
   // Otherwise the two sides disagree about where the sentences end, and the browser's voice reads the text.
-  function hasSentenceAudio(card, count) {
-    for (let n = 1; n <= count; n++) if (!hasOwn(manifest, sentenceKey(card.id, n))) return false;
-    return !hasOwn(manifest, sentenceKey(card.id, count + 1));
+  function hasSentenceAudio(list, key, count) {
+    for (let n = 1; n <= count; n++) if (!hasOwn(list, sentenceKey(key, n))) return false;
+    return !hasOwn(list, sentenceKey(key, count + 1));
   }
 
   // Must be called synchronously from a tap, like playModel. index starts at 0.
@@ -860,7 +862,7 @@
     const text = sentences[index];
     if (!text) return false;
     const seq = playSeq;
-    if (hasSentenceAudio(card, sentences.length)) {
+    if (hasSentenceAudio(manifest, card.id, sentences.length)) {
       const ok = await playMedia(audioUrl(sentenceKey(card.id, index + 1)), settings.speed);
       if (ok || seq !== playSeq) return ok;
     }
@@ -1451,6 +1453,23 @@
     return speak(line.en, settings.speed);
   }
 
+  // One sentence of a line. Must be called synchronously from a tap. index starts at 0.
+  async function playDialogueSentence(d, i, index) {
+    const line = d.lines[i];
+    const sentences = sentencesOf(line.en);
+    const text = sentences[index];
+    if (!text) return false;
+    const seq = playSeq;
+    if (hasSentenceAudio(dialogueManifest, line.key, sentences.length)) {
+      const key = sentenceKey(line.key, index + 1);
+      const url = `audio/dialogues/${encodeURIComponent(key)}.mp3?v=${encodeURIComponent(dialogueManifest[key].hash)}`;
+      const ok = await playMedia(url, settings.speed);
+      if (ok || seq !== playSeq) return ok;
+    }
+    primePlayer();
+    return speak(text, settings.speed);
+  }
+
   function setDialogueState(phase, current) {
     dlg.phase = phase;
     dlg.current = current;
@@ -1496,6 +1515,17 @@
     });
   }
 
+  function playSingleSentence(i, index) {
+    const d = currentDialogue();
+    if (!d) return;
+    stopPlayback();
+    const seq = playSeq;
+    setDialogueState('single', i);
+    playDialogueSentence(d, i, index).then(() => {
+      if (seq === playSeq) setDialogueState('idle', -1);
+    });
+  }
+
   function revealMyLine() {
     const d = currentDialogue();
     const i = dlg.current;
@@ -1519,9 +1549,23 @@
     const line = d.lines[i];
     const mine = isMine(d, i);
     const hidden = isHiddenMine(d, i);
-    const en = hidden
-      ? h('button', { type: 'button', class: 'line-hidden', onclick: () => { dlg.revealed.add(i); replaceLine(d, i); } }, '英語を見る')
-      : h('p', { class: 'line-en', lang: 'en' }, line.en);
+    const sentences = hidden ? [] : sentencesOf(line.en);
+    let en;
+    if (hidden) {
+      en = h('button', { type: 'button', class: 'line-hidden', onclick: () => { dlg.revealed.add(i); replaceLine(d, i); } }, '英語を見る');
+    } else if (sentences.length) {
+      // Two or more sentences: one row each, with a button that plays just that sentence.
+      en = h('div', { class: 'line-en line-sentences' },
+        sentences.map((text, n) =>
+          h('div', { class: 'sentence' },
+            h('button', { type: 'button', class: 'sentence-play', 'aria-label': `${i + 1}行目の${n + 1}文目を聞く`, onclick: () => playSingleSentence(i, n) }, icon('play')),
+            h('span', { lang: 'en' }, text),
+          ),
+        ),
+      );
+    } else {
+      en = h('p', { class: 'line-en', lang: 'en' }, line.en);
+    }
     return h('li', { class: `line ${mine ? 'line-me' : 'line-partner'}${i === dlg.current ? ' is-current' : ''}`, 'data-index': i },
       h('div', { class: 'line-head' },
         h('span', { class: 'line-speaker' }, line.speaker),

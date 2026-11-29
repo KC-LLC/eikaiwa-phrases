@@ -256,6 +256,27 @@ async function writeDialogues(list) {
 const dialogueMp3s = async () => (await readdir(path.join(root, 'audio', 'dialogues'))).filter((f) => f.endsWith('.mp3')).sort();
 const readDialogueManifest = async () => JSON.parse(await readFile(path.join(root, 'audio', 'dialogues', 'manifest.json'), 'utf8'));
 
+test('a dialogue line with two or more sentences also gets one mp3 per sentence, in the speaker\'s voice', async () => {
+  await writeCards([card('a-1', 'Good morning.')]);
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi.'), line('teacher', 'Hello there. How are you?')], { voices: { teacher: 'af_bella' } })]);
+  const voicesUsed = {};
+  const synth = async (text, voice) => {
+    voicesUsed[text] = voice;
+    return Buffer.from(`mp3:${text}`);
+  };
+  const result = await run({ synthesize: synth });
+  assert.deepEqual(result.created.sort(), ['a-1', 'dialogues/talk-1-1', 'dialogues/talk-1-2', 'dialogues/talk-1-2.s1', 'dialogues/talk-1-2.s2']);
+  assert.deepEqual(await dialogueMp3s(), ['talk-1-1.mp3', 'talk-1-2.mp3', 'talk-1-2.s1.mp3', 'talk-1-2.s2.mp3']);
+  assert.equal(voicesUsed['How are you?'], 'af_bella');
+  assert.equal((await readDialogueManifest())['talk-1-2.s2'].hash, audioHash('How are you?', 'af_bella'));
+  assert.deepEqual(await mp3s(), ['a-1.mp3']);
+
+  await writeDialogues([dialogue('talk-1', [line('me', 'Hi.'), line('teacher', 'Hello there.')], { voices: { teacher: 'af_bella' } })]);
+  const second = await run({ synthesize: synth });
+  assert.deepEqual(second.deleted, ['dialogues/talk-1-2.s1.mp3', 'dialogues/talk-1-2.s2.mp3']);
+  assert.deepEqual(await dialogueMp3s(), ['talk-1-1.mp3', 'talk-1-2.mp3']);
+});
+
 test('dialogue lines go to audio/dialogues with their own manifest, one voice per speaker', async () => {
   await writeCards([card('a-1', 'Good morning.')]);
   await writeDialogues([dialogue('talk-1', [line('me', 'Hi.'), line('teacher', 'Hello there.')], { voices: { teacher: 'af_bella' } })]);

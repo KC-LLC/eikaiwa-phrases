@@ -863,6 +863,14 @@ legend {
 .line-play svg { width: 20px; height: 20px; }
 
 .line-en { margin: 2px 0 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+/* 2文以上のセリフは1文ずつ行を分ける。ボタンは吹き出しに合わせて小さくする。 */
+.line-sentences { display: grid; gap: 4px; margin-top: 4px; }
+.line-sentences .sentence { gap: 6px; }
+.line-sentences .sentence-play { width: 26px; height: 26px; margin-top: calc((1.4em - 26px) / 2); }
+.line-sentences .sentence-play::after { inset: -9px; }
+.line-sentences .sentence-play svg { width: 15px; height: 15px; }
+.line-me .sentence-play { background: var(--surface); }
+
 .line-ja { margin: 5px 0 0; font-size: 0.875rem; color: var(--muted); }
 
 .line-sounds { margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 0.875rem; }

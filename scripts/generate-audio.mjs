@@ -4,6 +4,7 @@
 //   カード: audio/<id>.mp3 と audio/manifest.json
 //           英文が2文以上のカードは、1文ずつの audio/<id>.s<文の番号>.mp3 も作る
 //   会話:   audio/dialogues/<会話のid>-<行の番号>.mp3 と audio/dialogues/manifest.json
+//           2文以上のセリフは、1文ずつの audio/dialogues/<会話のid>-<行の番号>.s<文の番号>.mp3 も作る
 //
 //   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードや行の音声を消す
 //   node scripts/generate-audio.mjs --dry-run  何をするかを表示するだけ（モデルを読み込まない・ファイルを書かない）
@@ -66,15 +67,15 @@ export function splitSentences(text) {
   return out;
 }
 
-/** Key (and file name without .mp3) of the n-th sentence of a card, n from 1. "." cannot appear in an id, so it never collides with one. */
-export const sentenceKey = (id, n) => `${id}.s${n}`;
+/** Key (and file name without .mp3) of the n-th sentence of a card or dialogue line, n from 1. "." cannot appear in an id, so it never collides with one. */
+export const sentenceKey = (key, n) => `${key}.s${n}`;
 
-/** A card with two or more sentences also gets one mp3 per sentence, so each can be heard alone. */
-export function cardAudioItems(card, voice) {
-  const whole = { key: card.id, text: card.en, voice };
-  const sentences = splitSentences(card.en);
+/** Text with two or more sentences also gets one mp3 per sentence, so each can be heard alone. */
+export function audioItems(key, text, voice) {
+  const whole = { key, text, voice };
+  const sentences = splitSentences(text);
   if (sentences.length < 2) return [whole];
-  return [whole, ...sentences.map((text, i) => ({ key: sentenceKey(card.id, i + 1), text, voice }))];
+  return [whole, ...sentences.map((sentence, i) => ({ key: sentenceKey(key, i + 1), text: sentence, voice }))];
 }
 
 /** Pieces to read one at a time. Short text (almost every card) stays in one piece. */
@@ -384,8 +385,8 @@ export async function generateAudio({
   const dialoguesText = await readTextIfExists(path.join(rootDir, 'dialogues.json'));
   const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText, { warn });
 
-  const cardItems = cards.flatMap((c) => cardAudioItems(c, voiceId));
-  const lineItems = dialogues.flatMap((d) => d.lines.map((l, i) => ({ key: `${d.id}-${i + 1}`, text: l.en, voice: l.voice })));
+  const cardItems = cards.flatMap((c) => audioItems(c.id, c.en, voiceId));
+  const lineItems = dialogues.flatMap((d) => d.lines.flatMap((l, i) => audioItems(`${d.id}-${i + 1}`, l.en, l.voice)));
 
   const cardPlan = await planFolder(path.join(rootDir, 'audio'), cardItems, warn);
   const linePlan = await planFolder(path.join(rootDir, 'audio', 'dialogues'), lineItems, warn);
