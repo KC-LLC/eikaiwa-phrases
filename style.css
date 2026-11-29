@@ -650,7 +650,41 @@ legend {
 
 .line-ja { margin: 5px 0 0; font-size: 0.875rem; color: var(--muted); }
 
-.line-sounds { margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 0.875rem; }
+/* 解説（文法・言い回しと英音法）。ふだんは閉じておき、押したセリフだけ開く。 */
+.line-notes { margin-top: 4px; }
+
+.line-notes summary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.line-notes summary::-webkit-details-marker { display: none; }
+
+/* 44px hit area around the small label. */
+.line-notes summary::after { content: ""; position: absolute; inset: -8px -12px; }
+
+.line-notes summary::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-left: 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.line-notes[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+
+.line-sounds { margin: 6px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 0.875rem; }
 .line-sounds-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
 .line-sounds .sound-list { margin-top: 2px; gap: 2px; }
 

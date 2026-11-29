@@ -22,7 +22,7 @@
     settings: 'eikaiwa.settings',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true, dlgShowGrammar: true };
+  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
@@ -170,8 +170,6 @@
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
-    if (typeof s.dlgShowSounds === 'boolean') out.dlgShowSounds = s.dlgShowSounds;
-    if (typeof s.dlgShowGrammar === 'boolean') out.dlgShowGrammar = s.dlgShowGrammar;
     return out;
   }
 
@@ -947,14 +945,19 @@
       ),
       en,
       settings.dlgShowJa && line.ja ? h('p', { class: 'line-ja' }, line.ja) : null,
-      // Hidden lines keep their notes hidden too: the notes give the English away.
-      settings.dlgShowGrammar && !hidden && line.grammar.length
-        ? h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '文法・言い回し'), soundList(line.grammar))
-        : null,
-      settings.dlgShowSounds && !hidden && line.sounds.length
-        ? h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '英音法'), soundList(line.sounds))
-        : null,
+      lineNotes(line, hidden),
     );
+  }
+
+  // Notes on grammar and on sounds, folded away under the line until asked for, so the script stays easy to read.
+  // Hidden lines get none: the notes give the English away.
+  function lineNotes(line, hidden) {
+    if (hidden) return null;
+    const blocks = [];
+    if (line.grammar.length) blocks.push(h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '文法・言い回し'), soundList(line.grammar)));
+    if (line.sounds.length) blocks.push(h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '英音法'), soundList(line.sounds)));
+    if (!blocks.length) return null;
+    return h('details', { class: 'line-notes' }, h('summary', null, '解説'), blocks);
   }
 
   function replaceLine(d, i) {
@@ -1143,8 +1146,6 @@
       ),
       h('div', { class: 'dialogue-options' },
         toggleOption('日本語を表示', 'dlgShowJa'),
-        toggleOption('文法を表示', 'dlgShowGrammar'),
-        toggleOption('英音法を表示', 'dlgShowSounds'),
         toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
       ),
