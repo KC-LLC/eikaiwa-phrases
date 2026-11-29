@@ -3,8 +3,10 @@
 // mp3 と manifest をそろえる。登録もキーも要らない。
 //   カード: audio/<id>.mp3 と audio/manifest.json
 //           英文が2文以上のカードは、1文ずつの audio/<id>.s<文の番号>.mp3 も作る
+//           使える型（chunks）の例文は audio/<id>.c<型の番号>.mp3
 //   会話:   audio/dialogues/<会話のid>-<行の番号>.mp3 と audio/dialogues/manifest.json
 //           2文以上のセリフは、1文ずつの audio/dialogues/<会話のid>-<行の番号>.s<文の番号>.mp3 も作る
+//           単語（words）は audio/dialogues/<会話のid>.w<単語の番号>.mp3、その例文は .x<単語の番号>.mp3
 //
 //   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードや行の音声を消す
 //   node scripts/generate-audio.mjs --dry-run  何をするかを表示するだけ（モデルを読み込まない・ファイルを書かない）
@@ -70,6 +72,21 @@ export function splitSentences(text) {
 /** Key (and file name without .mp3) of the n-th sentence of a card or dialogue line, n from 1. "." cannot appear in an id, so it never collides with one. */
 export const sentenceKey = (key, n) => `${key}.s${n}`;
 
+/**
+ * Key of the audio that belongs to the n-th entry (from 1, counted in the JSON file) of a card's chunks
+ * or a dialogue's words. kind: 'c' = example of a chunk, 'w' = a word, 'x' = example of a word.
+ * app.js builds the same keys (extraKey).
+ */
+export const extraKey = (id, kind, n) => `${id}.${kind}${n}`;
+
+/**
+ * What is read aloud for a word or an example: the placeholders "~" and "..." are left out,
+ * so "go easy on ~" is read as "go easy on". app.js has the same function.
+ */
+export function speechText(text) {
+  return text.replace(/[~〜～…]|\.{3}/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 /** Text with two or more sentences also gets one mp3 per sentence, so each can be heard alone. */
 export function audioItems(key, text, voice) {
   const whole = { key, text, voice };
@@ -122,7 +139,7 @@ function parseJson(text, file) {
   }
 }
 
-/** Parse cards.json and return [{ id, en }]. Throws with every problem listed; a missing sounds only goes to warn. */
+/** Parse cards.json and return [{ id, en, examples: [{ n, text }] }]. Throws with every problem listed; a missing sounds only goes to warn. */
 export function parseCards(text, { warn = () => {} } = {}) {
   const data = parseJson(text, 'cards.json');
   if (!Array.isArray(data)) throw new Error('cards.json は配列（[ ... ]）にしてください。');
@@ -143,7 +160,13 @@ export function parseCards(text, { warn = () => {} } = {}) {
     else if (seen.has(id)) problems.push(`${label}：同じ id のカードがほかにもあります。`);
     const en = str(raw.en);
     checkEnglish(en, label, problems);
-    if (id && ID_RE.test(id) && !seen.has(id) && en) cards.push({ id, en });
+    // The example sentence of each chunk is read aloud too. n is its place in the file, as in app.js.
+    const examples = [];
+    (Array.isArray(raw.chunks) ? raw.chunks : []).forEach((chunk, k) => {
+      const text = isPlainObject(chunk) && str(chunk.en) ? speechText(str(chunk.ex)) : '';
+      if (text) examples.push({ n: k + 1, text });
+    });
+    if (id && ID_RE.test(id) && !seen.has(id) && en) cards.push({ id, en, examples });
     if (id) seen.add(id);
     const sp = soundsProblem(raw.sounds);
     if (sp) warn(`cards.json の${label}：${sp === 'bad' ? SOUNDS_BAD : SOUNDS_MISSING}`);
@@ -152,7 +175,7 @@ export function parseCards(text, { warn = () => {} } = {}) {
   return cards;
 }
 
-/** Parse dialogues.json and return [{ id, lines: [{ en, voice }] }]. Throws with every problem listed; a missing sounds only goes to warn. */
+/** Parse dialogues.json and return [{ id, lines: [{ en, voice }], words: [{ n, en, ex }] }]. Throws with every problem listed; a missing sounds only goes to warn. */
 export function parseDialogues(text, { warn = () => {} } = {}) {
   const data = parseJson(text, 'dialogues.json');
   if (!Array.isArray(data)) throw new Error('dialogues.json は配列（[ ... ]）にしてください。');
@@ -211,8 +234,14 @@ export function parseDialogues(text, { warn = () => {} } = {}) {
         problems.push(`${label}：me の「${me}」のセリフがありません。speaker と同じ名前にしてください。`);
       }
     }
+    // Words to learn: the word and its example sentence are read aloud. A word without en or ja is skipped, as in app.js.
+    const words = [];
+    (Array.isArray(raw.words) ? raw.words : []).forEach((w, k) => {
+      if (!isPlainObject(w) || !str(w.en) || !str(w.ja)) return;
+      words.push({ n: k + 1, en: speechText(str(w.en)), ex: speechText(str(w.ex)) });
+    });
     if (id) seen.add(id);
-    dialogues.push({ id, lines });
+    dialogues.push({ id, lines, words });
   });
   if (problems.length) throw new Error(`dialogues.json に直すところがあります。\n- ${problems.join('\n- ')}`);
   return dialogues;
@@ -385,8 +414,18 @@ export async function generateAudio({
   const dialoguesText = await readTextIfExists(path.join(rootDir, 'dialogues.json'));
   const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText, { warn });
 
-  const cardItems = cards.flatMap((c) => audioItems(c.id, c.en, voiceId));
-  const lineItems = dialogues.flatMap((d) => d.lines.flatMap((l, i) => audioItems(`${d.id}-${i + 1}`, l.en, l.voice)));
+  const cardItems = cards.flatMap((c) => [
+    ...audioItems(c.id, c.en, voiceId),
+    ...c.examples.map((e) => ({ key: extraKey(c.id, 'c', e.n), text: e.text, voice: voiceId })),
+  ]);
+  // Words and their examples are read in the card voice, whoever said them in the dialogue.
+  const lineItems = dialogues.flatMap((d) => [
+    ...d.lines.flatMap((l, i) => audioItems(`${d.id}-${i + 1}`, l.en, l.voice)),
+    ...d.words.flatMap((w) => [
+      w.en ? { key: extraKey(d.id, 'w', w.n), text: w.en, voice: voiceId } : null,
+      w.ex ? { key: extraKey(d.id, 'x', w.n), text: w.ex, voice: voiceId } : null,
+    ].filter(Boolean)),
+  ]);
 
   const cardPlan = await planFolder(path.join(rootDir, 'audio'), cardItems, warn);
   const linePlan = await planFolder(path.join(rootDir, 'audio', 'dialogues'), lineItems, warn);

@@ -33,8 +33,9 @@
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
-  // A key in an audio manifest: a card id or dialogue line key, or <key>.s<n> for its n-th sentence.
-  const AUDIO_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.s[1-9][0-9]*)?$/;
+  // A key in an audio manifest: a card id or dialogue line key, or <key>.s<n> for its n-th sentence,
+  // <card id>.c<n> for the example of its n-th chunk, <dialogue id>.w<n> / .x<n> for its n-th word / that word's example.
+  const AUDIO_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.[scwx][1-9][0-9]*)?$/;
 
   // Same function as splitSentences in scripts/generate-audio.mjs. Keep the two in step:
   // the n-th sentence found here is played from audio/<id>.s<n>.mp3.
@@ -96,6 +97,13 @@
     span.style.display = 'contents';
     span.innerHTML = ICONS[name];
     return span;
+  }
+
+  // Same two functions as in scripts/generate-audio.mjs. n is the entry's place in the JSON file, from 1.
+  const extraKey = (id, kind, n) => `${id}.${kind}${n}`;
+  // What is read aloud for a word or an example: the placeholders "~" and "..." are left out.
+  function speechText(text) {
+    return text.replace(/[~〜～…]|\.{3}/g, ' ').replace(/\s+/g, ' ').trim();
   }
 
   function norm(s) {
@@ -269,7 +277,12 @@
         ja,
         en,
         alt: str(raw.alt),
-        chunks: Array.isArray(raw.chunks) ? raw.chunks.map(cleanChunk).filter(Boolean) : [],
+        chunks: Array.isArray(raw.chunks)
+          ? raw.chunks.map((c, k) => {
+            const chunk = cleanChunk(c);
+            return chunk && { ...chunk, exKey: extraKey(id, 'c', k + 1) };
+          }).filter(Boolean)
+          : [],
         stress: str(raw.stress),
         term: cleanTerm(raw.term),
         notes: str(raw.notes),
@@ -403,7 +416,7 @@
           warnings.push(`${where}（${id}）の単語${k + 1}つ目：en か ja が空のため、読み飛ばしました。`);
           return;
         }
-        words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `w:${norm(wen)}` });
+        words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `w:${norm(wen)}`, enKey: extraKey(id, 'w', k + 1), exKey: extraKey(id, 'x', k + 1) });
       });
       seen.add(id);
       list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines, words });
@@ -642,6 +655,19 @@
     });
   }
 
+  // A word, or an example sentence: its mp3 when the manifest (list) has one, the browser's voice otherwise.
+  // Must be called synchronously from a tap.
+  async function playExtra(list, folder, key, text) {
+    stopPlayback();
+    const seq = playSeq;
+    if (hasOwn(list, key)) {
+      const ok = await playMedia(`${folder}${encodeURIComponent(key)}.mp3?v=${encodeURIComponent(list[key].hash)}`, settings.speed);
+      if (ok || seq !== playSeq) return ok;
+    }
+    primePlayer();
+    return speak(speechText(text), settings.speed);
+  }
+
   // Sentences that can be heard one at a time. Text with a single sentence has none.
   function sentencesOf(text) {
     const list = splitSentences(text);
@@ -694,7 +720,7 @@
         c.ja ? h('span', { class: 'chunk-ja' }, c.ja) : null,
         c.ex
           ? h('span', { class: 'chunk-ex' },
-            h('span', { class: 'chunk-ex-label' }, '例'),
+            h('button', { type: 'button', class: 'sentence-play', 'aria-label': '例文を聞く', onclick: () => playExtra(manifest, 'audio/', c.exKey, c.ex) }, icon('play')),
             h('span', { class: 'chunk-ex-body' },
               h('span', { lang: 'en' }, c.ex),
               c.exJa ? h('span', { class: 'chunk-ex-ja' }, c.exJa) : null,
@@ -1112,15 +1138,12 @@
       stopPlayback();
       playModel(it.card);
     } else {
-      playWord(it.en);
+      playWord(it.word);
     }
   }
 
-  function playWord(text) {
-    stopPlayback();
-    primePlayer();
-    speak(text, settings.speed);
-  }
+  const playWord = (w) => playExtra(dialogueManifest, 'audio/dialogues/', w.enKey, w.en);
+  const playWordExample = (w) => playExtra(dialogueManifest, 'audio/dialogues/', w.exKey, w.ex);
 
   function startReview() {
     rv.queue = buildQueue();
@@ -1220,7 +1243,7 @@
           it.kind === 'phrase' && it.card.notes ? h('p', { class: 'review-note' }, it.card.notes) : null,
           h('div', { class: 'row' },
             h('button', { type: 'button', class: 'btn', onclick: () => playItem(it) }, icon('play'), '聞く'),
-            it.kind === 'word' && it.word.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWord(it.word.ex) }, icon('play'), '例文を聞く') : null,
+            it.kind === 'word' && it.word.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWordExample(it.word) }, icon('play'), '例文を聞く') : null,
           ),
         )
       : null;
@@ -1270,8 +1293,8 @@
                   w.ex ? h('p', { class: 'review-ex' }, h('span', { lang: 'en' }, w.ex), w.exJa ? h('span', { class: 'review-ex-ja' }, w.exJa) : null) : null,
                   h('p', { class: 'hint' }, statusLabel(w.key)),
                   h('div', { class: 'row' },
-                    h('button', { type: 'button', class: 'btn', onclick: () => playWord(w.en) }, icon('play'), '単語を聞く'),
-                    w.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWord(w.ex) }, icon('play'), '例文を聞く') : null,
+                    h('button', { type: 'button', class: 'btn', onclick: () => playWord(w) }, icon('play'), '単語を聞く'),
+                    w.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWordExample(w) }, icon('play'), '例文を聞く') : null,
                   ),
                 ),
               ),

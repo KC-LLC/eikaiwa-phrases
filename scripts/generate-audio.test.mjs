@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 
-import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, generateAudio, parseCards, parseDialogues, sentenceKey, splitSentences } from './generate-audio.mjs';
+import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, extraKey, generateAudio, parseCards, parseDialogues, sentenceKey, speechText, splitSentences } from './generate-audio.mjs';
 
 let root;
 let calls;
@@ -213,7 +213,7 @@ test('parseCards rejects broken JSON, duplicate ids, unsafe ids, empty en and ov
 
 test('parseCards ignores unknown fields and keeps the order', () => {
   const cards = parseCards(JSON.stringify([{ ...card('b-1', 'Hi.'), extra: 1 }, card('a-1', 'Yo.')]));
-  assert.deepEqual(cards, [{ id: 'b-1', en: 'Hi.' }, { id: 'a-1', en: 'Yo.' }]);
+  assert.deepEqual(cards, [{ id: 'b-1', en: 'Hi.', examples: [] }, { id: 'a-1', en: 'Yo.', examples: [] }]);
 });
 
 test('a missing or malformed sounds only warns and the card still gets audio', async () => {
@@ -360,4 +360,56 @@ test('dialogue lines without sounds are listed in one warning per dialogue', () 
 test('dialogues.json in the repository is valid', async () => {
   const text = await readFile(new URL('../dialogues.json', import.meta.url), 'utf8');
   assert.ok(parseDialogues(text).length > 0);
+});
+
+test('speechText leaves out the placeholders and extraKey never looks like an id', () => {
+  assert.equal(speechText('go easy on ~'), 'go easy on');
+  assert.equal(speechText('〜 on the side…'), 'on the side');
+  assert.equal(speechText('What does "escrow" mean?'), 'What does "escrow" mean?');
+  assert.equal(speechText(' ~ '), '');
+  assert.equal(extraKey('a-1', 'w', 3), 'a-1.w3');
+});
+
+test('the example of each chunk gets its own mp3, numbered by its place in chunks', async () => {
+  await writeCards([{
+    ...card('a-1', 'Could you say that again?'),
+    chunks: ['Could you ...?', { en: 'say ... again', ja: 'もう一度言う', ex: 'Please say it again. Slowly.' }, { en: 'no example' }, { ex: 'A chunk without en is not shown.' }],
+  }]);
+  const result = await run();
+  // One mp3 for the whole example even when it has two sentences.
+  assert.deepEqual(result.created.sort(), ['a-1', 'a-1.c2']);
+  assert.deepEqual(await mp3s(), ['a-1.c2.mp3', 'a-1.mp3']);
+  assert.deepEqual(calls.sort(), ['Could you say that again?', 'Please say it again. Slowly.']);
+  assert.equal((await readManifest())['a-1.c2'].hash, audioHash('Please say it again. Slowly.', 'af_heart'));
+
+  // Taking the example away deletes its mp3.
+  await writeCards([card('a-1', 'Could you say that again?')]);
+  const again = await run();
+  assert.deepEqual(again.deleted, ['a-1.c2.mp3']);
+  assert.deepEqual(await mp3s(), ['a-1.mp3']);
+});
+
+test('the words of a dialogue and their examples get mp3s in the card voice', async () => {
+  await writeCards([card('a-1', 'Hello.')]);
+  await writeFile(path.join(root, 'dialogues.json'), JSON.stringify([{
+    id: 'talk-1',
+    title: 'テスト',
+    me: '自分',
+    lines: [{ speaker: '相手', en: 'Hi.', ja: 'やあ', sounds: ['x'] }, { speaker: '自分', en: 'Hello.', ja: 'こんにちは', sounds: ['x'] }],
+    words: [
+      { en: 'go easy on ~', ja: '手加減する', ex: 'Please go easy on me.', exJa: 'お手柔らかに' },
+      { en: 'skipped', ex: 'No ja, so the app does not show it.' },
+      { en: 'picky', ja: '好みにうるさい' },
+    ],
+  }]));
+  const seen = [];
+  const result = await run({ synthesize: async (text, voice) => { seen.push([text, voice]); return Buffer.from(text); } });
+  assert.deepEqual(result.created.filter((k) => k.includes('.')).sort(), ['dialogues/talk-1.w1', 'dialogues/talk-1.w3', 'dialogues/talk-1.x1']);
+  assert.deepEqual(seen.filter(([t]) => !['Hi.', 'Hello.'].includes(t)).sort(), [['Please go easy on me.', 'af_heart'], ['go easy on', 'af_heart'], ['picky', 'af_heart']]);
+  const files = (await readdir(path.join(root, 'audio', 'dialogues'))).filter((f) => f.endsWith('.mp3')).sort();
+  assert.deepEqual(files, ['talk-1-1.mp3', 'talk-1-2.mp3', 'talk-1.w1.mp3', 'talk-1.w3.mp3', 'talk-1.x1.mp3']);
+
+  // Nothing to do on the second run.
+  const again = await run();
+  assert.deepEqual([again.created, again.deleted, again.manifestChanged], [[], [], false]);
 });

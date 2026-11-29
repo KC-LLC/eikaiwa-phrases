@@ -389,20 +389,12 @@ legend {
 
 .chunk-ja { font-size: 0.9375rem; }
 
+/* 例文。頭の再生ボタンで、その例文だけ聞ける。 */
 .chunk-ex {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-items: baseline;
+  align-items: start;
   column-gap: 8px;
-}
-
-.chunk-ex-label {
-  padding: 0 6px;
-  border-radius: 4px;
-  background: var(--surface-2);
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 600;
 }
 
 .chunk-ex-body { display: grid; gap: 1px; }
