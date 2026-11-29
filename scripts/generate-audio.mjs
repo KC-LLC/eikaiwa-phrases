@@ -2,6 +2,7 @@
 // cards.json と dialogues.json の英文を無料の音声合成モデル Kokoro（Apache-2.0）で読み上げ、
 // mp3 と manifest をそろえる。登録もキーも要らない。
 //   カード: audio/<id>.mp3 と audio/manifest.json
+//           英文が2文以上のカードは、1文ずつの audio/<id>.s<文の番号>.mp3 も作る
 //   会話:   audio/dialogues/<会話のid>-<行の番号>.mp3 と audio/dialogues/manifest.json
 //
 //   node scripts/generate-audio.mjs            足りない音声を作り、消えたカードや行の音声を消す
@@ -43,8 +44,37 @@ export function audioHash(text, voiceId, engine = `${MODEL_ID}@${MODEL_DTYPE}`) 
   return createHash('sha256').update(JSON.stringify([engine, voiceId, text])).digest('hex').slice(0, 16);
 }
 
+// A sentence ends at ., ! or ? (plus a closing quote or bracket) followed by a space.
+// A period after one of these abbreviations does not end a sentence.
+// app.js has the same function (splitSentences); keep the two in step, because the app
+// plays audio/<id>.s<n>.mp3 for the n-th sentence it finds.
+const SENTENCE_END_RE = /[.!?]+["')\]]*\s+/g;
+const ABBREVIATION_RE = /(?:^|\s)(?:Mr|Mrs|Ms|Dr|vs|e\.g|i\.e|a\.m|p\.m|U\.S)\.\s*$/i;
+
 export function splitSentences(text) {
-  return text.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter(Boolean);
+  const out = [];
+  let start = 0;
+  for (const m of text.matchAll(SENTENCE_END_RE)) {
+    const end = m.index + m[0].length;
+    const sentence = text.slice(start, end).trim();
+    if (!sentence || ABBREVIATION_RE.test(sentence)) continue;
+    out.push(sentence);
+    start = end;
+  }
+  const rest = text.slice(start).trim();
+  if (rest) out.push(rest);
+  return out;
+}
+
+/** Key (and file name without .mp3) of the n-th sentence of a card, n from 1. "." cannot appear in an id, so it never collides with one. */
+export const sentenceKey = (id, n) => `${id}.s${n}`;
+
+/** A card with two or more sentences also gets one mp3 per sentence, so each can be heard alone. */
+export function cardAudioItems(card, voice) {
+  const whole = { key: card.id, text: card.en, voice };
+  const sentences = splitSentences(card.en);
+  if (sentences.length < 2) return [whole];
+  return [whole, ...sentences.map((text, i) => ({ key: sentenceKey(card.id, i + 1), text, voice }))];
 }
 
 /** Pieces to read one at a time. Short text (almost every card) stays in one piece. */
@@ -354,7 +384,7 @@ export async function generateAudio({
   const dialoguesText = await readTextIfExists(path.join(rootDir, 'dialogues.json'));
   const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText, { warn });
 
-  const cardItems = cards.map((c) => ({ key: c.id, text: c.en, voice: voiceId }));
+  const cardItems = cards.flatMap((c) => cardAudioItems(c, voiceId));
   const lineItems = dialogues.flatMap((d) => d.lines.map((l, i) => ({ key: `${d.id}-${i + 1}`, text: l.en, voice: l.voice })));
 
   const cardPlan = await planFolder(path.join(rootDir, 'audio'), cardItems, warn);

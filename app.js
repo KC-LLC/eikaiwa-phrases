@@ -33,7 +33,32 @@
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
+  // A key in audio/manifest.json: a card id, or <id>.s<n> for the n-th sentence of a card.
+  const AUDIO_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.s[1-9][0-9]*)?$/;
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+  // Same function as splitSentences in scripts/generate-audio.mjs. Keep the two in step:
+  // the n-th sentence found here is played from audio/<id>.s<n>.mp3.
+  const ABBREVIATION_RE = /(?:^|\s)(?:Mr|Mrs|Ms|Dr|vs|e\.g|i\.e|a\.m|p\.m|U\.S)\.\s*$/i;
+
+  function splitSentences(text) {
+    const out = [];
+    const re = /[.!?]+["')\]]*\s+/g;
+    let start = 0;
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const end = m.index + m[0].length;
+      const sentence = text.slice(start, end).trim();
+      if (!sentence || ABBREVIATION_RE.test(sentence)) continue;
+      out.push(sentence);
+      start = end;
+    }
+    const rest = text.slice(start).trim();
+    if (rest) out.push(rest);
+    return out;
+  }
+
+  const sentenceKey = (id, n) => `${id}.s${n}`;
 
   // ---------- Small helpers ----------
 
@@ -407,7 +432,7 @@
       if (!isPlainObject(data)) return {};
       const out = {};
       for (const [id, entry] of Object.entries(data)) {
-        if (ID_RE.test(id) && isPlainObject(entry) && typeof entry.hash === 'string' && entry.hash) out[id] = { hash: entry.hash };
+        if (AUDIO_KEY_RE.test(id) && isPlainObject(entry) && typeof entry.hash === 'string' && entry.hash) out[id] = { hash: entry.hash };
       }
       return out;
     } catch (err) {
@@ -816,6 +841,42 @@
     });
   }
 
+  // Sentences of a card that can be heard one at a time. A one-sentence card has none.
+  function cardSentences(card) {
+    const list = splitSentences(card.en);
+    return list.length >= 2 ? list : [];
+  }
+
+  // The per-sentence mp3s are used only when the manifest has exactly one for each sentence found here.
+  // Otherwise the two sides disagree about where the sentences end, and the browser's voice reads the text.
+  function hasSentenceAudio(card, count) {
+    for (let n = 1; n <= count; n++) if (!hasOwn(manifest, sentenceKey(card.id, n))) return false;
+    return !hasOwn(manifest, sentenceKey(card.id, count + 1));
+  }
+
+  // Must be called synchronously from a tap, like playModel. index starts at 0.
+  async function playSentence(card, index) {
+    const sentences = cardSentences(card);
+    const text = sentences[index];
+    if (!text) return false;
+    const seq = playSeq;
+    if (hasSentenceAudio(card, sentences.length)) {
+      const ok = await playMedia(audioUrl(sentenceKey(card.id, index + 1)), settings.speed);
+      if (ok || seq !== playSeq) return ok;
+    }
+    primePlayer();
+    return speak(text, settings.speed);
+  }
+
+  function playCardSentence(card, index) {
+    stopPlayback();
+    const seq = playSeq;
+    setStatus(`${index + 1}文目を再生しています`);
+    playSentence(card, index).then((ok) => {
+      if (seq === playSeq) setStatus(ok ? '' : '音声を再生できませんでした');
+    });
+  }
+
   async function playCompare() {
     const card = currentCard();
     if (!card) return;
@@ -1096,8 +1157,22 @@
     return h('dl', null, items.map(([dt, dd]) => h('div', null, h('dt', null, dt), h('dd', null, dd))));
   }
 
+  // The answer in English. With two or more sentences, each gets its own line and a button that plays just that sentence.
+  function renderAnswerEnglish(card) {
+    const sentences = cardSentences(card);
+    if (!sentences.length) return h('p', { class: 'answer-en', lang: 'en' }, card.en);
+    return h('div', { class: 'answer-en answer-sentences' },
+      sentences.map((text, i) =>
+        h('div', { class: 'sentence' },
+          h('button', { type: 'button', class: 'sentence-play', 'aria-label': `${i + 1}文目を聞く`, onclick: () => playCardSentence(card, i) }, icon('play')),
+          h('span', { lang: 'en' }, text),
+        ),
+      ),
+    );
+  }
+
   function renderAnswer(card) {
-    const wrap = h('div', { class: 'answer' }, h('p', { class: 'answer-en', lang: 'en' }, card.en));
+    const wrap = h('div', { class: 'answer' }, renderAnswerEnglish(card));
     if (card.type === 'listen') {
       wrap.append(h('p', { class: 'answer-ja' }, card.ja));
       if (card.sounds.length) wrap.append(dlOf([['英音法', soundList(card.sounds)]]));
@@ -1197,10 +1272,18 @@
       article.append(h('p', { class: 'prompt-ja' }, card.ja));
       if (!state.revealed) article.append(h('p', { class: 'prompt-hint' }, '英語で声に出して言ってから、答えを見てください。'));
     } else if (!state.revealed) {
+      const sentences = cardSentences(card);
       article.append(
         h('div', { class: 'listen-prompt' },
           h('p', null, 'お客さんの言葉を聞き取ってください。'),
-          h('button', { type: 'button', class: 'listen-play', onclick: () => playCardModel(card) }, icon('play'), '聞く'),
+          h('button', { type: 'button', class: 'listen-play', onclick: () => playCardModel(card) }, icon('play'), sentences.length ? 'まとめて聞く' : '聞く'),
+          sentences.length
+            ? h('div', { class: 'sentence-buttons', role: 'group', 'aria-label': '1文ずつ聞く' },
+              sentences.map((_, i) =>
+                h('button', { type: 'button', onclick: () => playCardSentence(card, i) }, icon('play'), `${i + 1}文目`),
+              ),
+            )
+            : null,
         ),
       );
     }

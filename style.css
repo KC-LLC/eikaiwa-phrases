@@ -545,6 +545,30 @@ legend {
 
 .listen-play svg { width: 26px; height: 26px; }
 
+/* 2文以上のカードは、1文ずつでも聞ける。 */
+.sentence-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.sentence-buttons button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--target);
+  padding: 0 16px 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.sentence-buttons svg { width: 20px; height: 20px; }
+
 .answer {
   margin-top: 20px;
   padding-top: 18px;
@@ -560,6 +584,35 @@ legend {
   letter-spacing: -0.005em;
   text-wrap: pretty;
 }
+
+/* 2文以上の答えは1文ずつ行を分け、行の頭のボタンでその文だけ聞ける。 */
+.answer-sentences { display: grid; gap: 10px; }
+
+.sentence {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+.sentence-play {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  /* 文の1行目の高さの中央にそろえる。 */
+  margin-top: calc((1.35em - 32px) / 2);
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* 44px hit area around the small play icon. */
+.sentence-play::after { content: ""; position: absolute; inset: -6px; }
+.sentence-play svg { width: 18px; height: 18px; }
 
 .answer-ja { margin: 8px 0 0; color: var(--muted); }
 

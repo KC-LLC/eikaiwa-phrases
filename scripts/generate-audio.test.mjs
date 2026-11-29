@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
 
-import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, generateAudio, parseCards, parseDialogues } from './generate-audio.mjs';
+import { MAX_CHUNK_CHARS, audioHash, chunkText, encodeMp3, generateAudio, parseCards, parseDialogues, sentenceKey, splitSentences } from './generate-audio.mjs';
 
 let root;
 let calls;
@@ -140,6 +140,53 @@ test('short text is read in one piece; long text is split at sentence ends', () 
   assert.ok(chunks.length > 1);
   assert.ok(chunks.every((c) => c.length <= MAX_CHUNK_CHARS));
   assert.equal(chunks.join(' '), long);
+});
+
+test('splitSentences breaks at sentence ends but not at abbreviations or decimals', () => {
+  assert.deepEqual(splitSentences('This is our third time in Japan. Last time we went to Kyoto.'), [
+    'This is our third time in Japan.',
+    'Last time we went to Kyoto.',
+  ]);
+  assert.deepEqual(splitSentences('Great! Shall we start? Yes.'), ['Great!', 'Shall we start?', 'Yes.']);
+  assert.deepEqual(splitSentences('Which area are you interested in?'), ['Which area are you interested in?']);
+  assert.deepEqual(splitSentences('This is Mr. Sato. He is the owner.'), ['This is Mr. Sato.', 'He is the owner.']);
+  assert.deepEqual(splitSentences('It costs 3.5 million yen. Is that OK?'), ['It costs 3.5 million yen.', 'Is that OK?']);
+  assert.deepEqual(splitSentences('We open at 9 a.m. on weekdays.'), ['We open at 9 a.m. on weekdays.']);
+  assert.deepEqual(splitSentences('She said "No." Then she left.'), ['She said "No."', 'Then she left.']);
+  assert.deepEqual(splitSentences('  Hello.   Goodbye.  '), ['Hello.', 'Goodbye.']);
+  assert.deepEqual(splitSentences(''), []);
+});
+
+test('a card with two or more sentences also gets one mp3 per sentence', async () => {
+  await writeCards([card('a-1', 'Good morning.'), card('b-1', 'Hello there. How are you? Fine.')]);
+  const result = await run();
+  assert.deepEqual(result.created.sort(), ['a-1', 'b-1', 'b-1.s1', 'b-1.s2', 'b-1.s3']);
+  assert.deepEqual(await mp3s(), ['a-1.mp3', 'b-1.mp3', 'b-1.s1.mp3', 'b-1.s2.mp3', 'b-1.s3.mp3']);
+  assert.equal(await readFile(path.join(root, 'audio', 'b-1.mp3'), 'utf8'), 'mp3:Hello there. How are you? Fine.');
+  assert.equal(await readFile(path.join(root, 'audio', `${sentenceKey('b-1', 2)}.mp3`), 'utf8'), 'mp3:How are you?');
+  const manifest = await readManifest();
+  assert.equal(manifest['b-1.s2'].hash, audioHash('How are you?', 'af_heart'));
+  assert.equal(manifest['a-1.s1'], undefined);
+
+  calls = [];
+  assert.deepEqual(await run(), { created: [], deleted: [], manifestChanged: false });
+  assert.deepEqual(calls, []);
+});
+
+test('editing one sentence regenerates the whole card and that sentence only; dropping to one sentence deletes the per-sentence mp3s', async () => {
+  await writeCards([card('b-1', 'Hello there. How are you?')]);
+  await run();
+  calls = [];
+  await writeCards([card('b-1', 'Hello there. How have you been?')]);
+  let result = await run();
+  assert.deepEqual(result.created.sort(), ['b-1', 'b-1.s2']);
+  assert.deepEqual(calls.sort(), ['Hello there. How have you been?', 'How have you been?']);
+
+  await writeCards([card('b-1', 'Hello there.')]);
+  result = await run();
+  assert.deepEqual(result.deleted, ['b-1.s1.mp3', 'b-1.s2.mp3']);
+  assert.deepEqual(await mp3s(), ['b-1.mp3']);
+  assert.deepEqual(Object.keys(await readManifest()), ['b-1']);
 });
 
 test('encodeMp3 produces mp3 frames', () => {
