@@ -1,7 +1,7 @@
 [
   {
     "id": "roleplay-request-20261128",
-    "title": "先生にロールプレイを頼む",
+    "title": "先生にロールプレイを頼む①：設定を伝える",
     "me": "吉本さん",
     "voices": {
       "吉本さん": "af_heart",
@@ -159,6 +159,247 @@
         "sounds": [
           "Of course → アフコース：of は弱く短く言う（弱形）",
           "when you are → ウェンニュアー：n と you がつながり、are は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "OK, let's start.",
+        "ja": "では、始めましょう。",
+        "sounds": [
+          "let's start → レッスタート：let's の s と start の s が続くので、s は1回だけ言う（脱落）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "roleplay-request-2-20261129",
+    "title": "先生にロールプレイを頼む②：仕事のことを聞かれる",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "先生": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "先生",
+        "en": "Hi there, welcome to today's lesson! It's nice to meet you. Could you tell me a little about yourself?",
+        "ja": "こんにちは、今日のレッスンへようこそ。はじめまして。あなたのことを少し教えてもらえますか？",
+        "sounds": [
+          "meet you → ミーチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）",
+          "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "little about → リルアバウト：little の t が軽いラ行のような音になる。about の最後の t は止めるだけ（フラップT・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Hi, my name is Yoshimoto. I work in real estate in Kagawa, Japan.",
+        "ja": "こんにちは、吉本といいます。日本の香川県で不動産の仕事をしています。",
+        "sounds": [
+          "name is → ネイミズ：m と is がつながる（連結）",
+          "work in → ワーキン：k と in がつながる（連結）",
+          "real estate in → リアレステイティン：real の l と estate、estate の t と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Nice to meet you, Yoshimoto. Kagawa, that's on Shikoku, right? So what does a typical day look like for you in real estate?",
+        "ja": "はじめまして、吉本さん。香川は四国ですよね？ それで、不動産の仕事では、ふだんの1日はどんな感じですか？",
+        "sounds": [
+          "that's on → ザッツォン：ts と on がつながる（連結）",
+          "what does a → ワッダザ：what の t は止めるだけ。does と a がつながる（脱落・連結）",
+          "look like：look の k は止めるだけにして、すぐ like を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sorry, could you put it another way?",
+        "ja": "すみません、別の言い方で言っていただけますか？",
+        "sounds": [
+          "could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "put it another → プリラナザー：put の t が軽いラ行のような音になり、it と another がつながる（フラップT・連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Sure, no problem. What do you usually do at work every day?",
+        "ja": "もちろん、いいですよ。ふだん、仕事で毎日何をしていますか？",
+        "sounds": [
+          "What do you → ワドゥユ：What の t は止めるだけ。do と you は弱く短く言う（脱落・弱形）",
+          "at work：at の t は止めるだけにして、すぐ work を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I usually visit vacant homes and talk with the owners.",
+        "ja": "ふだんは空き家を回って、所有者さんと話をしています。",
+        "sounds": [
+          "visit vacant：visit の t は止めるだけにして、すぐ vacant を言う（脱落）",
+          "homes and → ホウムズン：homes の最後の音（z）と and がつながる。and は弱く「ン」に近い（連結・弱形）",
+          "the owners → ジオウナーズ：母音で始まる語の前の the は「ジ」と読む"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Oh, interesting! So you talk with the owners directly. Are they usually happy to see you, or is it sometimes difficult?",
+        "ja": "へえ、面白いですね。所有者さんと直接話すんですね。たいてい歓迎してくれますか？ それとも、難しいときもありますか？",
+        "sounds": [
+          "interesting → イントレスティング：t のあとの e の音が落ち、3つの音節で言うことが多い（脱落）",
+          "happy to：to は弱く短く言う（弱形）",
+          "is it → イズィッ：is と it がつながり、it の t は止めるだけ（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "The owners who talk with me are nice, but the ones who aren't interested are a little cold.",
+        "ja": "話をしてくれる所有者さんは感じがいいですが、興味のない方は少しそっけないです。",
+        "sounds": [
+          "The owners → ジオウナーズ：母音で始まる語の前の the は「ジ」と読む",
+          "aren't interested：aren't の t は止めるだけにして、すぐ interested を言う（脱落）",
+          "a little → アリル：little の t が軽いラ行のような音になる（フラップT）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Ah, I see. That sounds like it can be tough. So, why are you studying English?",
+        "ja": "なるほど。大変なこともありそうですね。それで、どうして英語を勉強しているんですか？",
+        "sounds": [
+          "That sounds：that の t は止めるだけにして、すぐ sounds を言う（脱落）",
+          "like it can → ライキッキャン：like と it がつながり、it の t は止めるだけ。can は弱く短く言う（連結・脱落・弱形）",
+          "why are you → ワイアユ：are と you は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I'd like to work with clients from overseas in the future, so I'm practicing my English.",
+        "ja": "将来は海外のお客さんとも仕事がしたいので、英語を練習しています。",
+        "sounds": [
+          "I'd like to：I'd の d は止めるだけにして、to は弱く短く言う（脱落・弱形）",
+          "work with：work の k は止めるだけにして、すぐ with を言う（脱落）",
+          "overseas in → オウヴァスィーズィン：overseas の最後の音（z）と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "That's a wonderful goal. Do you already get any inquiries from overseas buyers?",
+        "ja": "すばらしい目標ですね。海外の買主さんからの問い合わせは、もう来ていますか？",
+        "sounds": [
+          "That's a → ザッツァ：ts と a がつながる（連結）",
+          "get any → ゲレニ：get の t が軽いラ行のような音になり、any とつながる（フラップT・連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sorry, what does \"inquiries\" mean?",
+        "ja": "すみません、「inquiries」はどういう意味ですか？",
+        "sounds": [
+          "what does：what の t は止めるだけにして、すぐ does を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Oh, sorry. Inquiries are questions from people who are interested. Do overseas buyers ever contact you?",
+        "ja": "ああ、すみません。inquiries は、興味のある人からの問い合わせのことです。海外の買主さんから連絡が来ることはありますか？",
+        "sounds": [
+          "questions from：from は弱く短く言う（弱形）",
+          "who are：are は弱く短く言う（弱形）",
+          "contact you → コンタクチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Not yet. But I hope overseas investors will buy property around the Seto Inland Sea, in places like Kagawa and Okayama. That would bring foreign money into the area.",
+        "ja": "まだです。でも、海外の投資家さんが、香川や岡山のような瀬戸内海の周りの不動産を買ってくれるといいなと思っています。そうなれば、海外のお金がこの地域に入ってきます。",
+        "sounds": [
+          "Not yet → ナッチェッ：速く話すと、t と yet が混ざって「チェ」に近い音になりやすい。最後の t は止めるだけ（同化・脱落）",
+          "Inland Sea → インランドスィー：Inland は「イン」を強く読む。island（アイランド）と聞き間違えやすい",
+          "That would：That の t は止めるだけにして、すぐ would を言う（脱落）",
+          "into the area → イントゥジエリア：母音で始まる語の前の the は「ジ」と読む"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "That's a great vision. So, what would you like to practice with me today?",
+        "ja": "すばらしい構想ですね。では、今日は私と何を練習したいですか？",
+        "sounds": [
+          "what would you → ワッウッジュー：what の t は止めるだけ。would と you が混ざって「ジュ」の音になりやすい（脱落・同化）",
+          "like to：like の k は止めるだけにして、to は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Could you play a client from overseas who wants to buy a house in Japan?",
+        "ja": "日本で家を買いたい海外のお客さん役をやってもらえますか？",
+        "sounds": [
+          "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "buy a house → バイヤハウス：a はごく短く弱く言う。伸ばすと your に聞こえやすい（連結・弱形）",
+          "wants to：to は弱く短く言う（弱形）",
+          "house in → ハウスィン：s と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Sure, I can do that. What kind of client should I be? A retiree, maybe, or an investor?",
+        "ja": "もちろん、できますよ。どんなお客さんの役にしましょうか？ 定年退職した人とか、それとも投資家ですか？",
+        "sounds": [
+          "I can do：ふだんの会話では、肯定文の can は弱く「クン」と言うことが多い（弱形）",
+          "What kind of → ワッカインダヴ：What の t は止めるだけ。kind の d と of がつながる（脱落・連結）",
+          "should I → シュダイ：d と I がつながる（連結）",
+          "an investor → アニンヴェスター：an の n と investor がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Someone who wants to live in Japan, please.",
+        "ja": "日本に住みたい人でお願いします。",
+        "sounds": [
+          "wants to：to は弱く短く言う（弱形）",
+          "live in → リヴィン：v と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Got it. So I'm planning to move to Japan, and I'm looking for a home. Is this our first time meeting?",
+        "ja": "了解です。では、私は日本への移住を考えていて、家を探している設定ですね。会うのは今回が初めてですか？",
+        "sounds": [
+          "Got it → ガリッ：t と it がつながって、t が軽いラ行のような音になる。最後の t は止めるだけ（フラップT・脱落）",
+          "looking for a → ルッキンフォラ：for と a がつながる（連結）",
+          "first time：first の t は言わずに time を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, it's our first meeting.",
+        "ja": "はい、初めての面談です。",
+        "sounds": [
+          "it's our → イッツァウア：ts と our がつながる（連結）",
+          "first meeting：first の t は言わずに meeting を言う（脱落）。meeting の t は軽いラ行のような音になり、「ミーリング」と聞こえる（フラップT）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Perfect. And would you like me to point out any mistakes at the end?",
+        "ja": "いいですね。それと、最後に間違いを指摘したほうがいいですか？",
+        "sounds": [
+          "would you → ウッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "point out any → ポインタウレニ：point の t と out がつながる。out の t が軽いラ行のような音になり、any とつながる（連結・フラップT）",
+          "at the end → アッジエンド：at の t は止めるだけ。母音で始まる語の前の the は「ジ」と読む（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, please.",
+        "ja": "はい、お願いします。",
+        "sounds": [
+          "please → プリーズ：最後の s は「ズ」の音になる"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Great, then we're all set.",
+        "ja": "よし、これで準備ができましたね。",
+        "sounds": [
+          "we're all → ウィアロール：we're と all がつながる（連結）",
+          "all set：set の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）"
         ]
       },
       {

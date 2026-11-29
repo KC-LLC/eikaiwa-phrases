@@ -77,7 +77,7 @@ GitHub Pages で公開する静的サイトです。ビルドもデータベー�
 ```json
   {
     "id": "roleplay-request-20261128",
-    "title": "先生にロールプレイを頼む",
+    "title": "先生にロールプレイを頼む①：設定を伝える",
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "先生": "am_michael" },
     "lines": [
