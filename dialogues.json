@@ -8,6 +8,62 @@
       "吉本さん": "af_heart",
       "先生": "am_michael"
     },
+    "words": [
+      {
+        "en": "vacant home",
+        "ja": "空き家",
+        "ex": "There are a lot of vacant homes in this area.",
+        "exJa": "この地域には空き家がたくさんあります。"
+      },
+      {
+        "en": "inherited",
+        "ja": "相続した",
+        "ex": "Many of the houses are inherited.",
+        "exJa": "その家の多くは相続されたものです。"
+      },
+      {
+        "en": "handle",
+        "ja": "（物件・仕事を）扱う",
+        "ex": "What kind of properties do you handle?",
+        "exJa": "どんな物件を扱っていますか？"
+      },
+      {
+        "en": "bread and butter",
+        "ja": "本業・主な収入源",
+        "ex": "Real estate is my bread and butter.",
+        "exJa": "不動産が私の本業です。"
+      },
+      {
+        "en": "on the side",
+        "ja": "副業で",
+        "ex": "I also do some web design on the side.",
+        "exJa": "副業でWebデザインも少しやっています。"
+      },
+      {
+        "en": "booming",
+        "ja": "好景気で活気がある",
+        "ex": "The market is booming right now.",
+        "exJa": "いま市場は活気があります。"
+      },
+      {
+        "en": "go easy on ~",
+        "ja": "〜に手加減する",
+        "ex": "Please go easy on me.",
+        "exJa": "お手柔らかにお願いします。"
+      },
+      {
+        "en": "picky",
+        "ja": "好みにうるさい",
+        "ex": "Some clients are very picky about the view.",
+        "exJa": "眺めにとてもこだわるお客さんもいます。"
+      },
+      {
+        "en": "population decline",
+        "ja": "人口減少",
+        "ex": "Population decline is a big problem in rural Japan.",
+        "exJa": "日本の地方では人口減少が大きな問題です。"
+      }
+    ],
     "lines": [
       {
         "speaker": "吉本さん",
@@ -249,6 +305,50 @@
       "吉本さん": "af_heart",
       "先生": "am_michael"
     },
+    "words": [
+      {
+        "en": "a typical day",
+        "ja": "ふだんの1日",
+        "ex": "What does a typical day look like for you?",
+        "exJa": "あなたのふだんの1日はどんな感じですか？"
+      },
+      {
+        "en": "inquiry",
+        "ja": "問い合わせ（複数形は inquiries）",
+        "ex": "We got three inquiries this week.",
+        "exJa": "今週は問い合わせが3件ありました。"
+      },
+      {
+        "en": "put it another way",
+        "ja": "別の言い方をする",
+        "ex": "Sorry, could you put it another way?",
+        "exJa": "すみません、別の言い方で言っていただけますか？"
+      },
+      {
+        "en": "retiree",
+        "ja": "定年退職した人",
+        "ex": "Many retirees want to live by the sea.",
+        "exJa": "海の近くに住みたい退職者は多いです。"
+      },
+      {
+        "en": "investor",
+        "ja": "投資家",
+        "ex": "The investor wants to buy land near the station.",
+        "exJa": "その投資家は駅の近くの土地を買いたがっています。"
+      },
+      {
+        "en": "point out",
+        "ja": "指摘する",
+        "ex": "Could you point out my mistakes at the end?",
+        "exJa": "最後に間違いを指摘してもらえますか？"
+      },
+      {
+        "en": "all set",
+        "ja": "準備ができた",
+        "ex": "Great, then we're all set.",
+        "exJa": "よし、それでは準備完了です。"
+      }
+    ],
     "lines": [
       {
         "speaker": "先生",

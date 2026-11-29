@@ -21,6 +21,7 @@
   const KEYS = {
     settings: 'eikaiwa.settings',
     unlock: 'eikaiwa.unlock',
+    knownWords: 'eikaiwa.knownWords',
   };
   const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
 
@@ -161,6 +162,7 @@
     phase: 'idle', // idle | playing | single | waiting (my hidden line) | revealed (my line just shown)
     current: -1,
     revealed: new Set(),
+    wordsShown: new Set(), // words whose English is shown, for the open dialogue
     closedGroups: new Set(), // names of groups folded in the list, for this visit only
   };
 
@@ -392,8 +394,20 @@
         warnings.push(`${where}（${id}）：セリフがないため、読み飛ばしました。`);
         return;
       }
+      // words: words from this dialogue to learn by heart. Optional.
+      const words = [];
+      if (raw.words != null && !Array.isArray(raw.words)) warnings.push(`${where}（${id}）：words は [ ] の配列にしてください。`);
+      (Array.isArray(raw.words) ? raw.words : []).forEach((w, k) => {
+        const wen = isPlainObject(w) ? str(w.en) : '';
+        const wja = isPlainObject(w) ? str(w.ja) : '';
+        if (!wen || !wja) {
+          warnings.push(`${where}（${id}）の単語${k + 1}つ目：en か ja が空のため、読み飛ばしました。`);
+          return;
+        }
+        words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `${id}:${norm(wen)}` });
+      });
       seen.add(id);
-      list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines });
+      list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines, words });
     });
     return { list, warnings, error: '' };
   }
@@ -966,6 +980,67 @@
     return h('details', { class: 'line-notes' }, h('summary', null, '解説'), blocks);
   }
 
+  // ---------- Words to learn by heart ----------
+
+  // Known words are kept on this device only, by "<dialogue id>:<word>".
+  let knownWords = new Set();
+
+  function loadKnownWords() {
+    const list = loadJSON(KEYS.knownWords, []);
+    knownWords = new Set(Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
+  }
+
+  function setKnown(word, known) {
+    if (known) knownWords.add(word.key);
+    else knownWords.delete(word.key);
+    saveJSON(KEYS.knownWords, [...knownWords]);
+  }
+
+  function playWord(text) {
+    stopPlayback();
+    primePlayer();
+    speak(text, settings.speed);
+  }
+
+  // Japanese first; tap to see the English. Words marked as known are dimmed.
+  function renderWords(d) {
+    if (!d.words.length) return null;
+    const known = d.words.filter((w) => knownWords.has(w.key)).length;
+    const box = h('section', { class: 'words', 'aria-label': '単語' },
+      h('h3', null, '単語', h('small', null, `覚えた ${known} / ${d.words.length}`)),
+      h('p', { class: 'hint' }, '日本語を見て英語を言ってから、押して確かめます。'),
+      h('ul', { class: 'word-list' }, d.words.map((w) => wordItem(d, w))),
+    );
+    return box;
+  }
+
+  function wordItem(d, w) {
+    const shown = dlg.wordsShown.has(w.key);
+    const isKnown = knownWords.has(w.key);
+    const redraw = () => {
+      const old = document.querySelector('#dialogue-body .words');
+      if (old) old.replaceWith(renderWords(d));
+    };
+    const check = h('input', { type: 'checkbox' });
+    check.checked = isKnown;
+    check.addEventListener('change', () => { setKnown(w, check.checked); redraw(); });
+    return h('li', { class: `word${isKnown ? ' is-known' : ''}` },
+      h('button', { type: 'button', class: 'word-face', 'aria-expanded': String(shown), onclick: () => {
+        if (shown) dlg.wordsShown.delete(w.key);
+        else { dlg.wordsShown.add(w.key); playWord(w.en); }
+        redraw();
+      } },
+        h('span', { class: 'word-ja' }, w.ja),
+        shown ? h('span', { class: 'word-en', lang: 'en' }, w.en) : h('span', { class: 'word-tap' }, '英語を見る'),
+      ),
+      shown && w.ex ? h('p', { class: 'word-ex' },
+        h('button', { type: 'button', class: 'sentence-play', 'aria-label': '例文を聞く', onclick: () => playWord(w.ex) }, icon('play')),
+        h('span', null, h('span', { lang: 'en' }, w.ex), w.exJa ? h('span', { class: 'word-ex-ja' }, w.exJa) : null),
+      ) : null,
+      h('label', { class: 'chip word-known' }, check, '覚えた'),
+    );
+  }
+
   function replaceLine(d, i) {
     const old = document.querySelector(`#dialogue-body .line[data-index="${i}"]`);
     if (old) old.replaceWith(renderLine(d, i));
@@ -1162,6 +1237,7 @@
       ),
       promptBox(d),
       h('ol', { class: 'script' }, d.lines.map((_, i) => renderLine(d, i))),
+      renderWords(d),
     );
     renderDialogueBar();
   }
@@ -1218,6 +1294,7 @@
     dlg.phase = 'idle';
     dlg.current = -1;
     dlg.revealed.clear();
+    dlg.wordsShown.clear();
     renderDialogues();
     window.scrollTo(0, 0);
   }
@@ -1428,6 +1505,7 @@
     await ensureUnlocked();
     checkStorage();
     settings = cleanSettings(loadJSON(KEYS.settings, null));
+    loadKnownWords();
 
     bindUI();
     initSpeech();

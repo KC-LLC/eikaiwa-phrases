@@ -841,3 +841,25 @@ legend {
     to { opacity: 1; transform: translate(-50%, 0); }
   }
 }
+
+/* 単語：日本語を見て英語を思い出し、押して確かめる */
+.words { margin-top: 20px; }
+.words h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: 1.05rem; }
+.words h3 small { color: var(--muted); font-weight: normal; font-variant-numeric: tabular-nums; }
+.word-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.word {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px;
+  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.word.is-known { opacity: 0.6; }
+.word-face {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: var(--target);
+  padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.word-ja { font-size: 0.95rem; }
+.word-en { font-family: var(--font-en); font-size: 1.15rem; color: var(--accent); }
+.word-tap { font-size: 0.8rem; color: var(--muted); }
+.word-ex { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.9rem; }
+.word-ex [lang="en"] { font-family: var(--font-en); }
+.word-ex-ja { display: block; color: var(--muted); font-size: 0.8rem; }
+.word-known { grid-column: 2; grid-row: 1; }
