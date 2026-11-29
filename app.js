@@ -654,6 +654,21 @@
     if (next && next.type === 'listen') playCardModel(next);
   }
 
+  // From the list: make a card come up in today's practice. The box stays as it is.
+  // A card never practised gets a box 1 record due today, so it is not held back by the daily limit for new cards.
+  function addToToday(card) {
+    const today = todayStr();
+    const prev = getRecord(card.id);
+    records[card.id] = prev ? { ...prev, due: today } : { box: 1, due: today, count: 0, last: null };
+    saveJSON(KEYS.records, records);
+    const s = state.session;
+    if (s && s.date === today && !s.queue.includes(card.id)) s.queue.push(card.id);
+    const shown = filteredCards().some((c) => c.id === card.id);
+    toast(shown ? '今日の練習に入れました。' : '今日の練習に入れました。練習の絞り込みに合わないので、絞り込みを外すと出ます。');
+    renderStats();
+    if (state.session) renderPractice();
+  }
+
   function reveal() {
     if (!currentCard() || state.revealed) return;
     state.revealed = true;
@@ -1455,6 +1470,15 @@
         h('div', { class: 'row-detail' },
           dlOf(items),
           h('button', { type: 'button', class: 'btn', onclick: () => playCardModel(card) }, icon('play'), 'お手本を聞く'),
+          r && r.due <= todayStr()
+            ? h('button', { type: 'button', class: 'btn', disabled: true }, '今日の練習に入っています')
+            : h('button', { type: 'button', class: 'btn btn-primary', onclick: (e) => {
+              addToToday(card);
+              const b = e.currentTarget;
+              b.disabled = true;
+              b.className = 'btn';
+              b.textContent = '今日の練習に入っています';
+            } }, '今日の練習に入れる'),
         ),
       ),
     );

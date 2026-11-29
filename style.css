@@ -974,6 +974,7 @@ legend {
 .card-row .row-detail dl { margin: 0; display: grid; gap: 10px; }
 .card-row .row-detail dt { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
 .card-row .row-detail dd { margin: 2px 0 0; }
+.card-row .row-detail .btn + .btn { margin-top: 8px; }
 .card-row .row-detail .btn { margin-top: 12px; min-height: var(--target); width: 100%; }
 
 .empty { color: var(--muted); text-align: center; padding: 24px 0; }
