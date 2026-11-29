@@ -917,5 +917,178 @@
     ],
     "term": null,
     "notes": "数字、日付、金額は口で言うより書いて見せるほうが確実。"
+  },
+  {
+    "id": "smalltalk-20261129-01",
+    "scene": "smalltalk",
+    "type": "listen",
+    "ja": "不動産が本業ですか？それとも何か副業もしていますか？",
+    "en": "So is real estate your bread and butter, or do you do anything on the side?",
+    "alt": "Is real estate your main job?",
+    "chunks": [
+      {
+        "en": "... on the side",
+        "ja": "副業で…／本業とは別に…",
+        "ex": "I also do some web design on the side.",
+        "exJa": "副業でWebデザインも少しやっています。"
+      }
+    ],
+    "stress": "So is real ESTATE your BREAD and BUTTER, or do you do ANYthing on the SIDE?",
+    "sounds": [
+      "bread and butter → ブレッダンバラー：and は弱く「ン」程度になり、butter の t は軽いラ行の音になる（弱形・フラップT）",
+      "anything on → エニスィンゴン：g と on がつながる（連結）"
+    ],
+    "term": null,
+    "notes": "bread and butter は「本業・主な収入源」、on the side は「副業で」。答え方：Yes, real estate is my main job."
+  },
+  {
+    "id": "smalltalk-20261129-02",
+    "scene": "smalltalk",
+    "type": "speak",
+    "ja": "主に人口が減っているからだと思います。",
+    "en": "I think it's mainly because the population is declining.",
+    "alt": "Mainly because a lot of young people move to big cities.",
+    "chunks": [
+      {
+        "en": "I think it's mainly because ...",
+        "ja": "主に…だからだと思います",
+        "ex": "I think it's mainly because land prices are low here.",
+        "exJa": "主に、ここは土地が安いからだと思います。"
+      }
+    ],
+    "stress": "I THINK it's MAINly because the popuLAtion is deCLINing.",
+    "sounds": [
+      "think it's → スィンキッツ：k と it's がつながる（連結）",
+      "because the：because は弱く短く「ビカズ」程度に言う（弱形）",
+      "population is → ポピュレイショニズ：n と is がつながる（連結）"
+    ],
+    "term": {
+      "ja": "人口減少",
+      "en": "population decline"
+    },
+    "notes": "「なぜ？」と聞かれて詰まったら、まず I think it's mainly because… と言い出すと考える時間ができる。"
+  },
+  {
+    "id": "smalltalk-20261129-03",
+    "scene": "smalltalk",
+    "type": "listen",
+    "ja": "そちらの不動産市場は活気がありますか、それとも落ち着いていますか？",
+    "en": "Is the market booming there, or is it pretty quiet?",
+    "alt": "How's the real estate market there these days?",
+    "chunks": [],
+    "stress": "Is the MARket BOOMing there, or is it PRETty QUIet?",
+    "sounds": [
+      "is it → イズィッ：is と it がつながり、it の t は止めるだけ（連結・脱落）",
+      "pretty → プリディ：t が軽いダ行の音になる（フラップT）"
+    ],
+    "term": null,
+    "notes": "booming は「好景気で活気がある」。答え方：It's pretty quiet, to be honest.（正直、かなり落ち着いています）"
+  },
+  {
+    "id": "smalltalk-20261129-04",
+    "scene": "smalltalk",
+    "type": "listen",
+    "ja": "手加減しましょうか、それとも難しい質問をたくさんしましょうか？",
+    "en": "Should I go easy on you, or ask lots of tough questions?",
+    "alt": "Should I ask easy questions or difficult ones?",
+    "chunks": [
+      {
+        "en": "go easy on ...",
+        "ja": "…に手加減する",
+        "ex": "Please go easy on me.",
+        "exJa": "お手柔らかにお願いします。"
+      }
+    ],
+    "stress": "Should I go EASy on you, or ASK LOTS of TOUGH QUEStions?",
+    "sounds": [
+      "go easy → ゴウイーズィ：go と easy の間に軽い「ウ」が入ってつながる（連結）",
+      "easy on → イーズィオン：y の音と on がつながる（連結）",
+      "lots of → ロッツァヴ：s と of がつながり、of は弱く言う（連結・弱形）"
+    ],
+    "term": null,
+    "notes": "似た言い方：grill（質問攻めにする）、a picky client（注文の多いお客さん）。答え方：Please go easy on me. / Easy questions, please."
+  },
+  {
+    "id": "stuck-20261129-07",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "どちらでも大丈夫です。",
+    "en": "Either is fine with me.",
+    "alt": "It's up to you.",
+    "chunks": [
+      {
+        "en": "Either ... is fine with me.",
+        "ja": "どちらの…でも大丈夫です",
+        "ex": "Either day is fine with me.",
+        "exJa": "どちらの日でも大丈夫です。"
+      }
+    ],
+    "stress": "EIther is FINE with ME.",
+    "sounds": [
+      "Either is → イーザリズ：Either の終わりの r と is がつながる（連結）",
+      "with me：with は弱く短く言う（弱形）"
+    ],
+    "term": null,
+    "notes": "It's up to you は「お任せします」。"
+  },
+  {
+    "id": "stuck-20261129-08",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "両方ですね。",
+    "en": "A bit of both.",
+    "alt": "Both, really.",
+    "chunks": [],
+    "stress": "a BIT of BOTH.",
+    "sounds": [
+      "bit of → ビラヴ：t が軽いラ行の音になって of とつながり、of は弱く言う（フラップT・連結・弱形）"
+    ],
+    "term": null,
+    "notes": "「AとBどっち？」に「どっちも」と答える決まった言い方。Better both とは言わない。"
+  },
+  {
+    "id": "stuck-20261129-09",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "これは英語で何と言いますか？",
+    "en": "How do you say this in English?",
+    "alt": "What's the English word for this?",
+    "chunks": [
+      {
+        "en": "How do you say ... in English?",
+        "ja": "…は英語で何と言いますか",
+        "ex": "How do you say \"akiya\" in English?",
+        "exJa": "「空き家」は英語で何と言いますか？"
+      }
+    ],
+    "stress": "HOW do you SAY this in ENGlish?",
+    "sounds": [
+      "do you → ドゥユ：do と you は弱く短く言う（弱形）",
+      "this in → ディスィン：s と in がつながる（連結）"
+    ],
+    "term": null,
+    "notes": "単語が出ないとき、日本語に戻って黙らずにこれを言うと、相手が助けてくれる。"
+  },
+  {
+    "id": "repair-20261129-05",
+    "scene": "repair",
+    "type": "speak",
+    "ja": "すみません、京都ではなく香川です。（言い間違いを直す）",
+    "en": "Sorry, I meant Kagawa, not Kyoto.",
+    "chunks": [
+      {
+        "en": "Sorry, I meant ..., not ...",
+        "ja": "すみません、…ではなく…です",
+        "ex": "Sorry, I meant Tuesday, not Thursday.",
+        "exJa": "すみません、木曜ではなく火曜です。"
+      }
+    ],
+    "stress": "SORry, I MEANT kaGAwa, NOT KYOto.",
+    "sounds": [
+      "meant Kagawa：meant の t は止めるだけ（脱落）",
+      "not Kyoto：not の t は止めるだけ（脱落）"
+    ],
+    "term": null,
+    "notes": "言い間違えたと気づいたら、すぐこう言えばいい。"
   }
 ]
