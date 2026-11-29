@@ -11,6 +11,12 @@
   "closing-20261128-04": {
     "hash": "1fb8259343f820c4"
   },
+  "closing-20261128-04.s1": {
+    "hash": "1fc26c14318bcf2b"
+  },
+  "closing-20261128-04.s2": {
+    "hash": "f549590db3c016fc"
+  },
   "closing-20261128-05": {
     "hash": "3c62732f5f668b54"
   },
@@ -28,6 +34,12 @@
   },
   "flow-20261128-01": {
     "hash": "c08365a7d2ed3d68"
+  },
+  "flow-20261128-01.s1": {
+    "hash": "78b106daeb742814"
+  },
+  "flow-20261128-01.s2": {
+    "hash": "74fc42adcfcf117a"
   },
   "flow-20261128-02": {
     "hash": "a32fa1810c32b06d"
@@ -71,8 +83,20 @@
   "intro-20261128-01": {
     "hash": "ba349ca5e17a2146"
   },
+  "intro-20261128-01.s1": {
+    "hash": "fdd3e2aeedff515b"
+  },
+  "intro-20261128-01.s2": {
+    "hash": "6e68490822406ce7"
+  },
   "intro-20261128-02": {
     "hash": "36bd6a6091966305"
+  },
+  "intro-20261128-02.s1": {
+    "hash": "409852ef9e58e857"
+  },
+  "intro-20261128-02.s2": {
+    "hash": "11e456df0d69a77c"
   },
   "repair-20261128-01": {
     "hash": "42bc7374bf7e4bef"
@@ -100,6 +124,12 @@
   },
   "smalltalk-20261128-01": {
     "hash": "b080ab9e21ca03ec"
+  },
+  "smalltalk-20261128-01.s1": {
+    "hash": "5d2c56ed7ac7e416"
+  },
+  "smalltalk-20261128-01.s2": {
+    "hash": "249b4bfa4bda310a"
   },
   "smalltalk-20261128-02": {
     "hash": "66003bac0e6fe37d"
