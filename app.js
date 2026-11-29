@@ -24,6 +24,8 @@
     srs: 'eikaiwa.srs',
   };
   const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
+  // Playback speeds offered for the model audio.
+  const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75];
 
   // Shown above the list of conversations. Change the two sentences here.
   const GOAL = {
@@ -181,7 +183,7 @@
   function cleanSettings(s) {
     const out = { ...DEFAULT_SETTINGS };
     if (!isPlainObject(s)) return out;
-    if (s.speed === 0.75 || s.speed === 1) out.speed = s.speed;
+    if (SPEEDS.includes(s.speed)) out.speed = s.speed;
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
@@ -776,8 +778,8 @@
 
   function speedToggle() {
     const group = h('div', { class: 'speed', role: 'group', 'aria-label': 'お手本の速さ' });
-    for (const v of [0.75, 1]) {
-      group.append(h('button', { type: 'button', 'data-speed': v, 'aria-pressed': String(settings.speed === v), onclick: () => setSpeed(v) }, v === 1 ? '1×' : '0.75×'));
+    for (const v of SPEEDS) {
+      group.append(h('button', { type: 'button', 'data-speed': v, 'aria-pressed': String(settings.speed === v), onclick: () => setSpeed(v) }, `${v}×`));
     }
     return group;
   }
@@ -785,6 +787,9 @@
   function setSpeed(v) {
     settings.speed = v;
     saveSettings();
+    // The clip that is playing now changes speed too, not only the next one.
+    player.defaultPlaybackRate = v;
+    player.playbackRate = v;
     for (const b of document.querySelectorAll('.speed button')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === v));
   }
 
@@ -934,7 +939,7 @@
       setDialogueState('playing', i);
       await playDialogueLine(d, i);
       if (seq !== playSeq) return;
-      await new Promise((r) => setTimeout(r, 350)); // short pause between speakers
+      await new Promise((r) => setTimeout(r, 350 / settings.speed)); // short pause between speakers, shorter when faster
       if (seq !== playSeq) return;
     }
     setDialogueState('idle', -1);
