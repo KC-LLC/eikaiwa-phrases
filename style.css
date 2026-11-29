@@ -631,15 +631,39 @@ legend {
   padding: 0 1px;
 }
 
-.chunk-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+/* 使える型。型・意味・例文を1組にして縦に並べる。 */
+.chunk-list { display: grid; gap: 14px; margin: 4px 0 0; padding: 0; list-style: none; }
 
-.chunk-list li {
+.chunk { display: grid; gap: 4px; justify-items: start; }
+
+.chunk-en {
   padding: 3px 10px;
   border-radius: 6px;
   border: 1px solid var(--line);
   background: var(--bg);
-  font-size: 1rem;
+  font-weight: 600;
 }
+
+.chunk-ja { font-size: 0.9375rem; }
+
+.chunk-ex {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+}
+
+.chunk-ex-label {
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.chunk-ex-body { display: grid; gap: 1px; }
+.chunk-ex-ja { color: var(--muted); font-size: 0.875rem; }
 
 .term-en { font-weight: 600; }
 

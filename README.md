@@ -52,7 +52,9 @@ PC ではキーボードでも操作できます（Space：答えを見る、1�
     "ja": "購入の時期はいつ頃をお考えですか？",
     "en": "When are you hoping to buy?",
     "alt": "What's your timeline for the purchase?",
-    "chunks": ["When are you hoping to ...?"],
+    "chunks": [
+      { "en": "When are you hoping to ...?", "ja": "いつ頃…したいとお考えですか", "ex": "When are you hoping to move in?", "exJa": "いつ頃ご入居されたいですか？" }
+    ],
     "stress": "WHEN are you HOPing to BUY?",
     "sounds": [
       "When are you → ウェナユ：n と are がつながる。ふだんの会話では、are と you は弱く短く言うことが多い（連結・弱形）",
@@ -71,7 +73,7 @@ PC ではキーボードでも操作できます（Space：答えを見る、1�
 | `ja` | ○ | 日本語 |
 | `en` | ○ | 英語。この文がお手本の音声になる |
 | `alt` |  | 別の言い方 |
-| `chunks` |  | 使い回せる型の配列 |
+| `chunks` |  | 使い回せる型の配列。1つの型は `{ "en": 型, "ja": 型の意味, "ex": 例文, "exJa": 例文の訳 }`。入れ替える部分は `...` と書き、例文は `en` とは別の言葉を入れた文にする。文字列だけ書くと型だけが出る |
 | `stress` |  | 強く読むところを大文字にした文 |
 | `sounds` | ○ | 英音法の説明の配列。書き方は「英音法の書き方」の節にある。書かないと、アプリと Actions に注意が出る（出題と音声づくりは止まらない） |
 | `term` |  | 用語。`null` か `{ "ja": "...", "en": "..." }` |

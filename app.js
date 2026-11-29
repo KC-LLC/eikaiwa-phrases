@@ -353,7 +353,7 @@
         ja,
         en,
         alt: str(raw.alt),
-        chunks: Array.isArray(raw.chunks) ? raw.chunks.map(str).filter(Boolean) : [],
+        chunks: Array.isArray(raw.chunks) ? raw.chunks.map(cleanChunk).filter(Boolean) : [],
         stress: str(raw.stress),
         term: cleanTerm(raw.term),
         notes: str(raw.notes),
@@ -1116,12 +1116,39 @@
     return out;
   }
 
+  // One entry of chunks: { en: the pattern, ja: what it means, ex: an example sentence, exJa: the example in Japanese }.
+  // A plain string is the pattern alone.
+  function cleanChunk(raw) {
+    if (typeof raw === 'string') return raw.trim() ? { en: raw.trim(), ja: '', ex: '', exJa: '' } : null;
+    if (!isPlainObject(raw)) return null;
+    const en = str(raw.en);
+    return en ? { en, ja: str(raw.ja), ex: str(raw.ex), exJa: str(raw.exJa) } : null;
+  }
+
+  function chunkList(chunks) {
+    return h('ul', { class: 'chunk-list' }, chunks.map((c) =>
+      h('li', { class: 'chunk' },
+        h('span', { class: 'chunk-en', lang: 'en' }, c.en),
+        c.ja ? h('span', { class: 'chunk-ja' }, c.ja) : null,
+        c.ex
+          ? h('span', { class: 'chunk-ex' },
+            h('span', { class: 'chunk-ex-label' }, '例'),
+            h('span', { class: 'chunk-ex-body' },
+              h('span', { lang: 'en' }, c.ex),
+              c.exJa ? h('span', { class: 'chunk-ex-ja' }, c.exJa) : null,
+            ),
+          )
+          : null,
+      ),
+    ));
+  }
+
   function detailItems(card) {
     const items = [];
     if (card.stress) items.push(['強く読むところ', h('span', { class: 'stress', lang: 'en' }, stressNodes(card.stress))]);
     if (card.sounds.length) items.push(['英音法', soundList(card.sounds)]);
     if (card.alt) items.push(['言い換え', h('span', { lang: 'en' }, card.alt)]);
-    if (card.chunks.length) items.push(['使える型', h('ul', { class: 'chunk-list', lang: 'en' }, card.chunks.map((c) => h('li', null, c)))]);
+    if (card.chunks.length) items.push(['使える型', chunkList(card.chunks)]);
     if (card.term) {
       items.push(['用語', h('span', null, card.term.ja, card.term.ja && card.term.en ? ' → ' : '', card.term.en ? h('span', { class: 'term-en', lang: 'en' }, card.term.en) : null)]);
     }
