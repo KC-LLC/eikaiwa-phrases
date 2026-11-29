@@ -2,8 +2,17 @@
   "repair-20261128-03": {
     "hash": "13c4abe36952b2bc"
   },
+  "repair-20261128-03.c1": {
+    "hash": "b2a72e2d69aebf8d"
+  },
+  "repair-20261128-03.c2": {
+    "hash": "1d3c2a4036df08d4"
+  },
   "repair-20261129-04": {
     "hash": "47413aefcba1e485"
+  },
+  "repair-20261129-04.c1": {
+    "hash": "b51e162c2e76c7f3"
   },
   "repair-20261129-04.s1": {
     "hash": "df1c56d191fc5617"
@@ -14,11 +23,20 @@
   "repair-20261129-05": {
     "hash": "b41926558f0ca157"
   },
+  "repair-20261129-05.c1": {
+    "hash": "91186f69f21f3cc2"
+  },
   "smalltalk-20261129-01": {
     "hash": "25796bb9c38990d4"
   },
+  "smalltalk-20261129-01.c1": {
+    "hash": "eedab93521ae2ab8"
+  },
   "smalltalk-20261129-02": {
     "hash": "20c6c16bff98dd07"
+  },
+  "smalltalk-20261129-02.c1": {
+    "hash": "a04cf2a7b67d6b7c"
   },
   "smalltalk-20261129-03": {
     "hash": "b45b82a76afdb3c0"
@@ -26,13 +44,22 @@
   "smalltalk-20261129-04": {
     "hash": "af8e1f2f83e7caee"
   },
+  "smalltalk-20261129-04.c1": {
+    "hash": "1e098dde08095abc"
+  },
   "stuck-20261129-07": {
     "hash": "c7cb66b01f097e72"
+  },
+  "stuck-20261129-07.c1": {
+    "hash": "315f0a078c6b1d7a"
   },
   "stuck-20261129-08": {
     "hash": "85a7206cc30f3255"
   },
   "stuck-20261129-09": {
     "hash": "392b95c5f0964312"
+  },
+  "stuck-20261129-09.c1": {
+    "hash": "0642c49327d16b8d"
   }
 }
