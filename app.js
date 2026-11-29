@@ -27,7 +27,7 @@
     streak: 'eikaiwa.streak',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
+  const DEFAULT_SETTINGS = { v: 2, scenes: [], type: 'all', speed: 1, newPerDay: 0, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
   const MAX_NEW_PER_DAY = 200;
   const MAX_RECORD_SECONDS = 30;
 
@@ -228,8 +228,10 @@
     if (Array.isArray(s.scenes)) out.scenes = s.scenes.filter((x) => typeof x === 'string');
     if (['all', 'speak', 'listen'].includes(s.type)) out.type = s.type;
     if (s.speed === 0.75 || s.speed === 1) out.speed = s.speed;
+    // Settings saved before version 2 had 10 new cards a day by default. From version 2 new cards
+    // start only when chosen in the list, so an older saved value is reset to 0 once.
     const n = Math.trunc(Number(s.newPerDay));
-    if (Number.isFinite(n) && n >= 0 && n <= MAX_NEW_PER_DAY) out.newPerDay = n;
+    if (s.v >= 2 && Number.isFinite(n) && n >= 0 && n <= MAX_NEW_PER_DAY) out.newPerDay = n;
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
@@ -1270,7 +1272,9 @@
         h('p', { class: 'breakdown' }, `復習 ${p.review.length}枚・新しいカード ${p.fresh.length}枚`),
       );
       if (total === 0) panel.append(h('p', null, '今日の分は終わっています。'));
-      if (p.freshTotal > p.fresh.length && p.allowance === 0) {
+      if (settings.newPerDay === 0 && p.freshTotal > 0) {
+        panel.append(h('p', { class: 'hint' }, 'まだ練習していないカードは、「一覧」でカードを開いて「今日の練習に入れる」を押すと出ます。'));
+      } else if (p.freshTotal > p.fresh.length && p.allowance === 0) {
         panel.append(h('p', { class: 'hint' }, `新しいカードは、今日の上限（${settings.newPerDay}枚）まで始めました。上限は「設定」で変えられます。`));
       }
       const next = total === 0 ? nextReviewInfo() : '';
