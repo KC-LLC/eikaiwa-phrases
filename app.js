@@ -919,14 +919,15 @@
     }
   }
 
-  // Play from line `from` to the end. With "hide my lines" on, it stops at each of my hidden lines.
-  async function runDialogue(from) {
+  // Play from line `from` to the end. With "hide my lines" on, it stops at each of my hidden lines,
+  // unless `through` is true: then every line is played without a stop, and hidden lines stay hidden.
+  async function runDialogue(from, through = false) {
     const d = currentDialogue();
     if (!d) return;
     stopPlayback();
     const seq = playSeq;
     for (let i = from; i < d.lines.length; i++) {
-      if (isHiddenMine(d, i)) {
+      if (!through && isHiddenMine(d, i)) {
         setDialogueState('waiting', i);
         return;
       }
@@ -1534,11 +1535,16 @@
       );
     } else if (dlg.phase === 'playing' || dlg.phase === 'single') {
       items.push(h('button', { type: 'button', class: 'btn btn-primary', onclick: stopDialogue }, icon('stop'), '止める'));
-    } else {
+    } else if (settings.dlgHideMine) {
+      // My lines are hidden: listen to the whole dialogue without a stop, or practise with a stop at each of my turns.
       items.push(
-        h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, icon('play'),
-          settings.dlgHideMine ? '最初から始める（自分の番で止まる）' : '最初から通して聞く'),
+        h('div', { class: 'row' },
+          h('button', { type: 'button', class: 'btn', onclick: () => runDialogue(0, true) }, icon('play'), '通して聞く'),
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, '自分の番で止まる'),
+        ),
       );
+    } else {
+      items.push(h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, icon('play'), '最初から通して聞く'));
     }
     bar.replaceChildren(...items);
   }
