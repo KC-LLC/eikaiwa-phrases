@@ -844,6 +844,43 @@ legend {
 .dialogue-options { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .dialogue-options .speed { margin-left: auto; }
 
+/* AIと音声で練習するためのプロンプト。開くまでは1行だけ。 */
+.prompt-box {
+  margin: 0 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.prompt-box summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--target);
+  padding: 4px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.prompt-box[open] { padding-bottom: 14px; }
+.prompt-box > :not(summary) { margin-left: 14px; margin-right: 14px; }
+.prompt-box .hint { margin-top: 0; }
+.prompt-box .btn { width: calc(100% - 28px); }
+
+.prompt-text {
+  display: block;
+  width: calc(100% - 28px);
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-en);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 .script { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
 
 /* 相手のセリフは左、自分のセリフは右。話し手の側の角だけ小さくして、吹き出しの向きにする。 */

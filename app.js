@@ -1653,6 +1653,70 @@
     return h('label', { class: 'chip' }, input, label);
   }
 
+  // ---------- Prompt for practising a dialogue by voice with an AI ----------
+
+  // Who the AI plays, by speaker name in dialogues.json. Other names are passed on as they are.
+  const PARTNER_ROLES = {
+    先生: 'my English teacher in an online English lesson',
+    お客さん: 'a client from overseas who wants to buy a house in Kagawa, Japan',
+  };
+
+  function dialoguePrompt(d) {
+    const partners = [...new Set(d.lines.map((l) => l.speaker).filter((sp) => sp !== d.me))];
+    const role = partners.map((sp) => PARTNER_ROLES[sp] || sp).join(' / ');
+    const label = (sp) => (sp === d.me ? 'ME' : partners.length > 1 ? `YOU (${sp})` : 'YOU');
+    const starts = d.lines[0].speaker === d.me
+      ? 'I will say the first line. Wait for me.'
+      : 'You say the first line. Start now.';
+    return [
+      "Let's practice an English conversation by voice. I'm a real estate agent in Takamatsu, Japan, and I'm practicing English for work.",
+      '',
+      `Scene: ${d.title}`,
+      `You play: ${role}.`,
+      'I play: Yoshimoto, a real estate agent.',
+      '',
+      'Rules:',
+      '- Say only your own lines, one at a time, and then wait for me to speak.',
+      '- Follow the script below. If I say something a little different that still makes sense, answer naturally and keep going.',
+      '- Speak clearly at a natural speed, a little slower than with a native speaker.',
+      "- Don't correct me during the role-play.",
+      '- When the script ends, give me feedback in Japanese: up to 3 places where my English was wrong or unnatural, each with a better way to say it.',
+      '- If I say "もう一回", start again from the first line.',
+      `- ${starts}`,
+      '',
+      'Script:',
+      ...d.lines.map((l) => `${label(l.speaker)}: ${l.en}`),
+    ].join('\n');
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function promptBox(d) {
+    const text = dialoguePrompt(d);
+    const area = h('textarea', { class: 'prompt-text', readonly: true, rows: 8, lang: 'en', 'aria-label': 'AIに貼り付けるプロンプト' });
+    area.value = text;
+    return h('details', { class: 'prompt-box' },
+      h('summary', null, 'AIと音声で練習する'),
+      h('p', { class: 'hint' }, 'コピーして、音声で話せるAI（Claude や ChatGPT の音声モード）に貼り付けます。AIが相手役になり、最後に日本語で直すところを教えてくれます。'),
+      h('button', { type: 'button', class: 'btn btn-primary', onclick: async () => {
+        if (await copyText(text)) toast('プロンプトをコピーしました。AIに貼り付けてください。');
+        else {
+          area.focus();
+          area.select();
+          toast('コピーできなかったので、下の文を選んでいます。長押しでコピーしてください。');
+        }
+      } }, 'プロンプトをコピー'),
+      area,
+    );
+  }
+
   function renderDialogues() {
     const notice = $('#dialogue-notice');
     const messages = [dialogueError, ...dialogueWarnings].filter(Boolean);
@@ -1697,6 +1761,7 @@
         toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
       ),
+      promptBox(d),
       h('ol', { class: 'script' }, d.lines.map((_, i) => renderLine(d, i))),
     );
     renderDialogueBar();
