@@ -27,7 +27,7 @@
     streak: 'eikaiwa.streak',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
+  const DEFAULT_SETTINGS = { scenes: [], type: 'all', speed: 1, newPerDay: 10, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
   const MAX_NEW_PER_DAY = 200;
   const MAX_RECORD_SECONDS = 30;
 
@@ -208,6 +208,7 @@
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
+    if (typeof s.dlgShowSounds === 'boolean') out.dlgShowSounds = s.dlgShowSounds;
     return out;
   }
 
@@ -252,6 +253,13 @@
       this.hint = hint;
       this.snippet = snippet;
     }
+  }
+
+  // sounds: the English sound rules for the sentence (linking, dropped sounds...), one string per point.
+  function cleanSounds(v) {
+    if (v == null) return { list: [], bad: false };
+    if (!Array.isArray(v)) return { list: [], bad: true };
+    return { list: v.map(str).filter(Boolean), bad: v.some((x) => typeof x !== 'string') };
   }
 
   function cleanTerm(t) {
@@ -309,6 +317,9 @@
       } else if (!hasOwn(SCENE_LABEL, scene)) {
         warnings.push(`${label}：scene「${scene}」は決まった名前にないため、そのままの名前で表示します。`);
       }
+      const sounds = cleanSounds(raw.sounds);
+      if (sounds.bad) warnings.push(`${label}：sounds は文字列の配列（[ "…", "…" ]）にしてください。`);
+      else if (!sounds.list.length) warnings.push(`${label}：英音法の説明（sounds）がありません。`);
       seen.add(id);
       out.push({
         id,
@@ -321,6 +332,7 @@
         stress: str(raw.stress),
         term: cleanTerm(raw.term),
         notes: str(raw.notes),
+        sounds: sounds.list,
       });
     });
     return { cards: out, warnings };
@@ -418,6 +430,8 @@
       }
       const me = str(raw.me);
       const lines = [];
+      const noSounds = [];
+      const badSounds = [];
       (Array.isArray(raw.lines) ? raw.lines : []).forEach((l, j) => {
         const speaker = isPlainObject(l) ? str(l.speaker) : '';
         const en = isPlainObject(l) ? str(l.en) : '';
@@ -425,9 +439,14 @@
           warnings.push(`${where}（${id}）の${j + 1}行目：speaker か en が空のため、読み飛ばしました。`);
           return;
         }
+        const sounds = cleanSounds(l.sounds);
+        if (sounds.bad) badSounds.push(j + 1);
+        else if (!sounds.list.length) noSounds.push(j + 1);
         // The key follows the line's position in the file, the same as scripts/generate-audio.mjs.
-        lines.push({ speaker, en, ja: str(l.ja), key: `${id}-${j + 1}` });
+        lines.push({ speaker, en, ja: str(l.ja), sounds: sounds.list, key: `${id}-${j + 1}` });
       });
+      if (badSounds.length) warnings.push(`${where}（${id}）の${badSounds.join('・')}行目：sounds は文字列の配列（[ "…", "…" ]）にしてください。`);
+      if (noSounds.length) warnings.push(`${where}（${id}）の${noSounds.join('・')}行目：英音法の説明（sounds）がありません。`);
       if (!lines.length) {
         warnings.push(`${where}（${id}）：セリフがないため、読み飛ばしました。`);
         return;
@@ -1037,6 +1056,7 @@
   function detailItems(card) {
     const items = [];
     if (card.stress) items.push(['強く読むところ', h('span', { class: 'stress', lang: 'en' }, stressNodes(card.stress))]);
+    if (card.sounds.length) items.push(['英音法', soundList(card.sounds)]);
     if (card.alt) items.push(['言い換え', h('span', { lang: 'en' }, card.alt)]);
     if (card.chunks.length) items.push(['使える型', h('ul', { class: 'chunk-list', lang: 'en' }, card.chunks.map((c) => h('li', null, c)))]);
     if (card.term) {
@@ -1044,6 +1064,32 @@
     }
     if (card.notes) items.push(['メモ', card.notes]);
     return items;
+  }
+
+  // English words inside Japanese text get lang="en", so they are set in the English face like the rest of the app.
+  // A letter right after katakana (the T of フラップT) stays Japanese.
+  function langNodes(text) {
+    const out = [];
+    const re = /[A-Za-z][A-Za-z']*(?: [A-Za-z][A-Za-z']*)*/g;
+    let last = 0;
+    let m;
+    while ((m = re.exec(text))) {
+      if (m.index > 0 && /[ァ-ヶー]/.test(text[m.index - 1])) continue;
+      if (m.index > last) out.push(text.slice(last, m.index));
+      out.push(h('span', { lang: 'en' }, m[0]));
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) out.push(text.slice(last));
+    return out;
+  }
+
+  function soundList(sounds) {
+    // "Could you → クッジュー：explanation" — the part before the first full-width colon is what to look for, so it is bold.
+    const item = (s) => {
+      const i = s.indexOf('：');
+      return i > 0 ? h('li', null, h('strong', null, langNodes(s.slice(0, i))), langNodes(s.slice(i))) : h('li', null, langNodes(s));
+    };
+    return h('ul', { class: 'sound-list' }, sounds.map(item));
   }
 
   function dlOf(items) {
@@ -1054,6 +1100,7 @@
     const wrap = h('div', { class: 'answer' }, h('p', { class: 'answer-en', lang: 'en' }, card.en));
     if (card.type === 'listen') {
       wrap.append(h('p', { class: 'answer-ja' }, card.ja));
+      if (card.sounds.length) wrap.append(dlOf([['英音法', soundList(card.sounds)]]));
       return wrap;
     }
     const items = detailItems(card);
@@ -1399,6 +1446,10 @@
       ),
       en,
       settings.dlgShowJa && line.ja ? h('p', { class: 'line-ja' }, line.ja) : null,
+      // Hidden lines keep their sound notes hidden too: the notes give the English away.
+      settings.dlgShowSounds && !hidden && line.sounds.length
+        ? h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '英音法'), soundList(line.sounds))
+        : null,
     );
   }
 
@@ -1460,6 +1511,7 @@
       ),
       h('div', { class: 'dialogue-options' },
         toggleOption('日本語を表示', 'dlgShowJa'),
+        toggleOption('英音法を表示', 'dlgShowSounds'),
         toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
       ),

@@ -5,17 +5,112 @@
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "先生": "am_michael" },
     "lines": [
-      { "speaker": "吉本さん", "en": "Hi, I'm Yoshimoto. I'm a real estate agent in Takamatsu.", "ja": "こんにちは、吉本です。高松で不動産の仕事をしています。" },
-      { "speaker": "先生", "en": "Nice to meet you, Yoshimoto. Oh, real estate! That sounds interesting.", "ja": "はじめまして、吉本さん。不動産ですか、面白そうですね。" },
-      { "speaker": "吉本さん", "en": "I'd like to work with clients from overseas in the future, so I'm practicing my English.", "ja": "将来は海外のお客さんとも仕事がしたいので、英語を練習しています。" },
-      { "speaker": "先生", "en": "That's great. How can I help you today?", "ja": "いいですね。今日は何をしましょうか？" },
-      { "speaker": "吉本さん", "en": "Could we do a role-play today?", "ja": "今日はロールプレイをしてもいいですか？" },
-      { "speaker": "先生", "en": "Sure! What kind of situation?", "ja": "もちろん。どんな場面ですか？" },
-      { "speaker": "吉本さん", "en": "Could you play a client from overseas who wants to buy a house in Japan?", "ja": "日本で家を買いたい海外のお客さん役をやってもらえますか？" },
-      { "speaker": "先生", "en": "OK, I can do that.", "ja": "わかりました、できますよ。" },
-      { "speaker": "吉本さん", "en": "Let's say it's our first meeting, and I'm the agent.", "ja": "初めての面談で、私が担当者という設定でお願いします。" },
-      { "speaker": "先生", "en": "Got it. Shall we start?", "ja": "了解です。始めましょうか？" },
-      { "speaker": "吉本さん", "en": "Yes, let's start.", "ja": "はい、始めましょう。" }
+      {
+        "speaker": "吉本さん",
+        "en": "Hi, I'm Yoshimoto. I'm a real estate agent in Takamatsu.",
+        "ja": "こんにちは、吉本です。高松で不動産の仕事をしています。",
+        "sounds": [
+          "I'm a → アイマ：m と a がつながる（連結）",
+          "real estate → リアレステイト：real の l と estate がつながる（連結）",
+          "agent in → エイジェンティン：t と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Nice to meet you, Yoshimoto. Oh, real estate! That sounds interesting.",
+        "ja": "はじめまして、吉本さん。不動産ですか、面白そうですね。",
+        "sounds": [
+          "meet you → ミーチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）",
+          "That sounds：that の t は止めるだけにして、すぐ sounds を言う（脱落）",
+          "interesting → イントレスティング：t のあとの e の音が落ち、3つの音節で言うことが多い（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I'd like to work with clients from overseas in the future, so I'm practicing my English.",
+        "ja": "将来は海外のお客さんとも仕事がしたいので、英語を練習しています。",
+        "sounds": [
+          "I'd like to：I'd の d は止めるだけにして、to は弱く短く言う（脱落・弱形）",
+          "work with：work の k は止めるだけにして、すぐ with を言う（脱落）",
+          "overseas in → オウヴァスィーズィン：overseas の最後の音（z）と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "That's great. How can I help you today?",
+        "ja": "いいですね。今日は何をしましょうか？",
+        "sounds": [
+          "That's great：great の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）",
+          "can I → キャナイ：n と I がつながる。速く話すと can が弱くなり、「クナイ」に近く聞こえる（連結・弱形）",
+          "help you → ヘルピュー：p と you がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Could we do a role-play today?",
+        "ja": "今日はロールプレイをしてもいいですか？",
+        "sounds": [
+          "Could we：d は止めるだけにして、すぐ we を言う（脱落）",
+          "do a → ドゥワ：do と a の間に軽い「ワ」の音が入って、つながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Sure! What kind of situation?",
+        "ja": "もちろん。どんな場面ですか？",
+        "sounds": [
+          "What kind：What の t は止めるだけにして、すぐ kind を言う（脱落）",
+          "kind of → カインダヴ：d と of がつながる。速く話すと「カインダ」になる（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Could you play a client from overseas who wants to buy a house in Japan?",
+        "ja": "日本で家を買いたい海外のお客さん役をやってもらえますか？",
+        "sounds": [
+          "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "play a → プレイヤ、buy a → バイヤ：前の音と a の間に軽い「ヤ」の音が入って、つながる（連結）",
+          "wants to：to は弱く短く言う（弱形）",
+          "house in → ハウスィン：s と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "OK, I can do that.",
+        "ja": "わかりました、できますよ。",
+        "sounds": [
+          "I can do：ふだんの会話では、肯定文の can は弱く「クン」と言うことが多い。否定の can't は強く言うので、聞き分けの手がかりになる（弱形）",
+          "do that：that の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Let's say it's our first meeting, and I'm the agent.",
+        "ja": "初めての面談で、私が担当者という設定でお願いします。",
+        "sounds": [
+          "Let's say → レッセイ：Let's の s と say の s が続くので、s は1回だけ言う（脱落）",
+          "it's our → イッツァウア：ts と our がつながる（連結）",
+          "first meeting：first の t は言わずに meeting を言う（脱落）。meeting の t は軽いラ行のような音になり、「ミーリング」と聞こえる（フラップT）",
+          "the agent → ジエイジェント：母音で始まる語の前の the は「ジ」と読む"
+        ]
+      },
+      {
+        "speaker": "先生",
+        "en": "Got it. Shall we start?",
+        "ja": "了解です。始めましょうか？",
+        "sounds": [
+          "Got it → ガリッ：速く話すと、t と it がつながって t が軽いラ行のような音になる。最後の t は止めるだけ（フラップT・脱落）",
+          "start：最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, let's start.",
+        "ja": "はい、始めましょう。",
+        "sounds": [
+          "let's start → レッスタート：let's の s と start の s が続くので、s は1回だけ言う（脱落）"
+        ]
+      }
     ]
   },
   {
@@ -24,17 +119,118 @@
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
-      { "speaker": "吉本さん", "en": "Hello, nice to meet you. I'm Yoshimoto. Thank you for coming today.", "ja": "こんにちは、はじめまして。吉本です。本日はお越しいただきありがとうございます。" },
-      { "speaker": "お客さん", "en": "Nice to meet you too. Thanks for making time for us.", "ja": "こちらこそ、はじめまして。お時間をいただきありがとうございます。" },
-      { "speaker": "吉本さん", "en": "Please, have a seat. Would you like something to drink?", "ja": "どうぞおかけください。何かお飲みになりますか？" },
-      { "speaker": "お客さん", "en": "Just water would be great, thanks.", "ja": "お水をいただけると嬉しいです。ありがとう。" },
-      { "speaker": "吉本さん", "en": "Sure. So, is this your first time in Kagawa?", "ja": "かしこまりました。香川は今回が初めてですか？" },
-      { "speaker": "お客さん", "en": "No, it's our second time. We came here last spring and fell in love with the area.", "ja": "いえ、2回目です。去年の春に来て、この辺りがすっかり気に入りました。" },
-      { "speaker": "吉本さん", "en": "That's great to hear. What do you like about it?", "ja": "それは嬉しいです。どんなところが気に入りましたか？" },
-      { "speaker": "お客さん", "en": "The sea, the islands, and the food. It's so peaceful here.", "ja": "海と島と、食べ物ですね。ここは本当にのんびりしています。" },
-      { "speaker": "吉本さん", "en": "I'm glad you like it. I grew up here, so I can tell you a lot about the area.", "ja": "気に入っていただけてよかったです。私はここで育ったので、この辺りのことはいろいろお伝えできます。" },
-      { "speaker": "お客さん", "en": "That's perfect. That's exactly what we need.", "ja": "それは心強いです。まさにそういう人を探していました。" },
-      { "speaker": "吉本さん", "en": "Great. Then let me ask you a few questions about what you're looking for.", "ja": "ありがとうございます。では、お探しの家について、いくつか質問させてください。" }
+      {
+        "speaker": "吉本さん",
+        "en": "Hello, nice to meet you. I'm Yoshimoto. Thank you for coming today.",
+        "ja": "こんにちは、はじめまして。吉本です。本日はお越しいただきありがとうございます。",
+        "sounds": [
+          "nice to：to は弱く短く言う（弱形）",
+          "meet you → ミーチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）",
+          "Thank you → サンキュー：k と you がつながり、「キュー」になる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Nice to meet you too. Thanks for making time for us.",
+        "ja": "こちらこそ、はじめまして。お時間をいただきありがとうございます。",
+        "sounds": [
+          "Thanks for：for は弱く短く「ファ」と聞こえることが多い（弱形）",
+          "for us → フォーラス：for の r と us がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Please, have a seat. Would you like something to drink?",
+        "ja": "どうぞおかけください。何かお飲みになりますか？",
+        "sounds": [
+          "have a seat → ハヴァスィート：v と a がつながり、a は弱く短く言う（連結・弱形）",
+          "Would you → ウッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "like something：like の k は止めるだけにして、すぐ something を言う（脱落）",
+          "something to：to は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Just water would be great, thanks.",
+        "ja": "お水をいただけると嬉しいです。ありがとう。",
+        "sounds": [
+          "Just water：Just の t はほとんど聞こえない（脱落）",
+          "water → ウォーラー：t が軽いラ行のような音になる（フラップT）",
+          "would be：would の d はほとんど聞こえない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sure. So, is this your first time in Kagawa?",
+        "ja": "かしこまりました。香川は今回が初めてですか？",
+        "sounds": [
+          "this your → ディシュア：速く話すと、s と your が混ざって「シュ」の音になりやすい（同化）",
+          "first time → ファースタイム：first の t と time の t が続くので、t は1回だけ言う（脱落）",
+          "time in → タイミン：m と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "No, it's our second time. We came here last spring and fell in love with the area.",
+        "ja": "いえ、2回目です。去年の春に来て、この辺りがすっかり気に入りました。",
+        "sounds": [
+          "it's our → イッツァウア：ts と our がつながる（連結）",
+          "second time → セカンタイム：second の d はほとんど聞こえない（脱落）",
+          "last spring → ラスプリング：last の t はほとんど聞こえない（脱落）",
+          "fell in love → フェリンラヴ：l と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "That's great to hear. What do you like about it?",
+        "ja": "それは嬉しいです。どんなところが気に入りましたか？",
+        "sounds": [
+          "great to → グレイトゥ：great の t と to の t が続くので、t は1回だけ言う。to は弱く短く言う（脱落・弱形）",
+          "What do：What の t は止めるだけにして、すぐ do を言う（脱落）",
+          "like about it → ライカバウリッ：k と about がつながる。速く話すと、about の t が軽いラ行のような音になりやすい（連結・フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "The sea, the islands, and the food. It's so peaceful here.",
+        "ja": "海と島と、食べ物ですね。ここは本当にのんびりしています。",
+        "sounds": [
+          "the islands → ジアイランズ：母音で始まる語の前の the は「ジ」と聞こえる",
+          "and the → アンザ：and の d はほとんど聞こえない（脱落）",
+          "It's so → イッソウ：It's の s と so の s が続くので、s は1回だけ聞こえる（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I'm glad you like it. I grew up here, so I can tell you a lot about the area.",
+        "ja": "気に入っていただけてよかったです。私はここで育ったので、この辺りのことはいろいろお伝えできます。",
+        "sounds": [
+          "glad you → グラッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "like it → ライキッ：k と it がつながる。最後の t は止めるだけにする（連結・脱落）",
+          "grew up → グルーワップ：grew と up の間に軽い「ワ」の音が入って、つながる（連結）",
+          "a lot about → アラーラバウト：速く話すと、lot の t と about がつながって、t が軽いラ行のような音になりやすい（フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "That's perfect. That's exactly what we need.",
+        "ja": "それは心強いです。まさにそういう人を探していました。",
+        "sounds": [
+          "perfect：最後の t は止めるだけで、「ト」とはっきり聞こえないことが多い（脱落）",
+          "That's exactly → ザッツェグザクリー：ts と exactly がつながる。exactly の t はほとんど聞こえないことが多い（連結・脱落）",
+          "what we：what の t はほとんど聞こえない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Great. Then let me ask you a few questions about what you're looking for.",
+        "ja": "ありがとうございます。では、お探しの家について、いくつか質問させてください。",
+        "sounds": [
+          "let me → レッミー：let の t は止めるだけにして、すぐ me を言う（脱落）",
+          "ask you → アスキュー：k と you がつながる（連結）",
+          "what you're → ワッチュア：速く話すと、t と you're が混ざって「チュ」の音になりやすい（同化）"
+        ]
+      }
     ]
   },
   {
@@ -43,18 +239,125 @@
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
-      { "speaker": "吉本さん", "en": "Could you tell me a little about what you're looking for?", "ja": "どんな家をお探しか、少し教えていただけますか？" },
-      { "speaker": "お客さん", "en": "We're looking for an old Japanese house, something with a garden.", "ja": "古い日本家屋を探しています。庭があるといいですね。" },
-      { "speaker": "吉本さん", "en": "I see. Are you looking for a place to live, or an investment property?", "ja": "なるほど。お住まい用ですか、それとも投資用ですか？" },
-      { "speaker": "お客さん", "en": "Mostly a vacation home. We'd stay here a few months a year.", "ja": "主に別荘ですね。年に数か月、こちらで過ごすつもりです。" },
-      { "speaker": "吉本さん", "en": "That sounds nice. Which area are you interested in?", "ja": "いいですね。どのエリアに興味がありますか？" },
-      { "speaker": "お客さん", "en": "Somewhere near the sea, but not too far from the city.", "ja": "海の近くで、街からあまり離れていないところがいいです。" },
-      { "speaker": "吉本さん", "en": "Got it. Do you have a budget in mind?", "ja": "わかりました。ご予算はどのくらいをお考えですか？" },
-      { "speaker": "お客さん", "en": "We're thinking around twenty million yen, including renovation.", "ja": "改装の費用も入れて、2,000万円くらいを考えています。" },
-      { "speaker": "吉本さん", "en": "OK. And when are you hoping to buy?", "ja": "承知しました。購入の時期はいつ頃をお考えですか？" },
-      { "speaker": "お客さん", "en": "Within a year, if we find the right place.", "ja": "いい物件が見つかれば、1年以内に。" },
-      { "speaker": "吉本さん", "en": "Let me make sure I've got this right. A house with a garden near the sea, around twenty million yen, within a year.", "ja": "私の理解が合っているか確認させてください。海の近くの庭付きの家で、2,000万円くらい、1年以内ですね。" },
-      { "speaker": "お客さん", "en": "Yes, that's right.", "ja": "はい、そのとおりです。" }
+      {
+        "speaker": "吉本さん",
+        "en": "Could you tell me a little about what you're looking for?",
+        "ja": "どんな家をお探しか、少し教えていただけますか？",
+        "sounds": [
+          "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "little → リル：t が軽いラ行のような音になる（フラップT）",
+          "about what：about の t は止めるだけにして、すぐ what を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "We're looking for an old Japanese house, something with a garden.",
+        "ja": "古い日本家屋を探しています。庭があるといいですね。",
+        "sounds": [
+          "for an old → ファラノウルド：for、an、old が切れずにつながる。for と an は弱く短い（連結・弱形）",
+          "old Japanese：old の d はほとんど聞こえない（脱落）",
+          "with a → ウィザ：th と a がつながり、a は弱く短い（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I see. Are you looking for a place to live, or an investment property?",
+        "ja": "なるほど。お住まい用ですか、それとも投資用ですか？",
+        "sounds": [
+          "place to：to は弱く短く言う（弱形）",
+          "an investment → アニンヴェストメント：n と investment がつながる。an は弱く短く言う（連結・弱形）",
+          "property → プラパリィ：t が軽いラ行のような音になる（フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Mostly a vacation home. We'd stay here a few months a year.",
+        "ja": "主に別荘ですね。年に数か月、こちらで過ごすつもりです。",
+        "sounds": [
+          "Mostly → モウスリー：t はほとんど聞こえないことが多い（脱落）",
+          "We'd stay → ウィーステイ：We'd の d はほとんど聞こえない（脱落）",
+          "here a few → ヒアラフュー：here の r と a がつながる。a は弱く短い（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "That sounds nice. Which area are you interested in?",
+        "ja": "いいですね。どのエリアに興味がありますか？",
+        "sounds": [
+          "That sounds：that の t は止めるだけにして、すぐ sounds を言う（脱落）",
+          "Which area → ウィッチェリア：ch と area がつながる（連結）",
+          "interested in → イントレスティディン：t のあとの e の音を落として3つの音節で言い、d と in をつなげる（脱落・連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Somewhere near the sea, but not too far from the city.",
+        "ja": "海の近くで、街からあまり離れていないところがいいです。",
+        "sounds": [
+          "not too → ナットゥー：not の t と too の t が続くので、t は1回だけ聞こえる（脱落）",
+          "from the → フラムザ：from は弱く短く聞こえることが多い（弱形）",
+          "city → スィリー：t が軽いラ行のような音になる（フラップT）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Got it. Do you have a budget in mind?",
+        "ja": "わかりました。ご予算はどのくらいをお考えですか？",
+        "sounds": [
+          "Got it → ガリッ：速く話すと、t と it がつながって、t が軽いラ行のような音になりやすい。最後の t は止めるだけにする（フラップT・脱落）",
+          "have a → ハヴァ：v と a がつながり、a は弱く短く言う（連結・弱形）",
+          "budget in → バジェティン：t と in がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "We're thinking around twenty million yen, including renovation.",
+        "ja": "改装の費用も入れて、2,000万円くらいを考えています。",
+        "sounds": [
+          "thinking around → スィンキンガラウンド：ng と around がつながる（連結）",
+          "around twenty：around の d はほとんど聞こえない（脱落）",
+          "twenty：速く話すと、n のあとの t が落ちて「トゥエニー」と聞こえることが多い（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "OK. And when are you hoping to buy?",
+        "ja": "承知しました。購入の時期はいつ頃をお考えですか？",
+        "sounds": [
+          "And when：And の d は止めるだけにして、すぐ when を言う（脱落）",
+          "when are → ウェナー：n と are がつながる（連結）",
+          "hoping to：to は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Within a year, if we find the right place.",
+        "ja": "いい物件が見つかれば、1年以内に。",
+        "sounds": [
+          "Within a year → ウィズィナ イヤー：n と a がつながり、a は弱く短い（連結・弱形）",
+          "find the：find の d はほとんど聞こえない（脱落）",
+          "right place：right の t は止めるだけで、ほとんど聞こえない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Let me make sure I've got this right. A house with a garden near the sea, around twenty million yen, within a year.",
+        "ja": "私の理解が合っているか確認させてください。海の近くの庭付きの家で、2,000万円くらい、1年以内ですね。",
+        "sounds": [
+          "make sure：make の k は止めるだけにして、すぐ sure を言う（脱落）",
+          "sure I've → シュアライヴ：sure の r と I've がつながる（連結）",
+          "got this：got の t は止めるだけにして、すぐ this を言う（脱落）",
+          "with a garden → ウィザガーデン：th と a がつながり、a は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Yes, that's right.",
+        "ja": "はい、そのとおりです。",
+        "sounds": [
+          "that's right → ザッツライッ：right の最後の t は止めるだけで、「ト」とはっきり聞こえないことが多い（脱落）"
+        ]
+      }
     ]
   },
   {
@@ -63,20 +366,143 @@
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
-      { "speaker": "お客さん", "en": "By the way, can foreigners buy property in Japan?", "ja": "ところで、外国人でも日本で不動産を買えますか？" },
-      { "speaker": "吉本さん", "en": "Yes, you can. There are a few reporting requirements, but I'll walk you through them.", "ja": "はい、買えます。届出の義務がいくつかありますが、ご案内します。" },
-      { "speaker": "お客さん", "en": "That's good to know. How does the process work?", "ja": "それはよかった。どういう流れで進むんですか？" },
-      { "speaker": "吉本さん", "en": "First, we'll visit some houses. When you find one you like, you submit a purchase application.", "ja": "まず、いくつか家を見に行きます。気に入った家が見つかったら、購入申込書を出していただきます。" },
-      { "speaker": "お客さん", "en": "And after that?", "ja": "そのあとは？" },
-      { "speaker": "吉本さん", "en": "After that, you sign the contract and pay a deposit. Usually about a month later, you pay the rest and get the keys.", "ja": "そのあと、契約を結んで手付金を支払います。ふつうは1か月ほどあとに残りを支払って、鍵を受け取ります。" },
-      { "speaker": "お客さん", "en": "Can we get a loan from a Japanese bank?", "ja": "日本の銀行でローンを組めますか？" },
-      { "speaker": "吉本さん", "en": "It's difficult for non-residents, so most overseas buyers pay in cash.", "ja": "日本に住んでいない方には難しいので、海外の買主さんの多くは現金で購入されます。" },
-      { "speaker": "お客さん", "en": "I see. That's fine with us.", "ja": "なるほど。うちはそれで大丈夫です。" },
-      { "speaker": "吉本さん", "en": "Great. I'll send you a list of houses by email this week.", "ja": "ありがとうございます。今週中に、物件のリストをメールでお送りします。" },
-      { "speaker": "お客さん", "en": "Thank you. We're here until next Friday.", "ja": "ありがとう。来週の金曜日までこちらにいます。" },
-      { "speaker": "吉本さん", "en": "Then let's visit a few houses before you leave. Is there anything else you'd like to ask?", "ja": "では、お帰りになる前にいくつか見に行きましょう。ほかにご質問はありますか？" },
-      { "speaker": "お客さん", "en": "No, I think that covers everything. Thanks so much for your help today.", "ja": "いえ、これで全部だと思います。今日はいろいろとありがとうございました。" },
-      { "speaker": "吉本さん", "en": "Thank you for your time today. It was very nice meeting you.", "ja": "本日はありがとうございました。お会いできてよかったです。" }
+      {
+        "speaker": "お客さん",
+        "en": "By the way, can foreigners buy property in Japan?",
+        "ja": "ところで、外国人でも日本で不動産を買えますか？",
+        "sounds": [
+          "By the way → バイザウェイ：the は弱く短く聞こえる（弱形）",
+          "can foreigners：速く話すと、文の最初の can は弱く「クン」に近く聞こえることが多い（弱形）",
+          "property → プラパリィ：t が軽いラ行のような音になる（フラップT）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, you can. There are a few reporting requirements, but I'll walk you through them.",
+        "ja": "はい、買えます。届出の義務がいくつかありますが、ご案内します。",
+        "sounds": [
+          "you can → ユーキャン：文の最後の can は弱形にならないので、「キャン」とはっきり言う",
+          "There are a → ゼアラーラ：There の r と are、are の r と a がそれぞれつながる（連結）",
+          "walk you → ウォーキュー：k と you がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "That's good to know. How does the process work?",
+        "ja": "それはよかった。どういう流れで進むんですか？",
+        "sounds": [
+          "good to know → グッタノウ：d と t は舌の位置が同じなので、d はほとんど聞こえない。to は弱く短い（脱落・弱形）",
+          "does the → ダザ：速く話すと、does の s と the の th が混ざって、「ダザ」に近く聞こえることがある（同化）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "First, we'll visit some houses. When you find one you like, you submit a purchase application.",
+        "ja": "まず、いくつか家を見に行きます。気に入った家が見つかったら、購入申込書を出していただきます。",
+        "sounds": [
+          "visit some：visit の t は止めるだけにして、すぐ some を言う（脱落）",
+          "find one：find の d は止めるだけにして、すぐ one を言う（脱落）",
+          "submit a → サブミラ：t と a がつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）",
+          "purchase application → パーチサプリケイション：s と application がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "And after that?",
+        "ja": "そのあとは？",
+        "sounds": [
+          "And after → アンダフター：d と after がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "After that, you sign the contract and pay a deposit. Usually about a month later, you pay the rest and get the keys.",
+        "ja": "そのあと、契約を結んで手付金を支払います。ふつうは1か月ほどあとに残りを支払って、鍵を受け取ります。",
+        "sounds": [
+          "contract and → カントラクタンド：t と and がつながる（連結）",
+          "pay a → ペイヤ：pay と a の間に軽い「ヤ」の音が入って、つながる（連結）",
+          "later → レイラー：t が軽いラ行のような音になる（フラップT）",
+          "get the：get の t は止めるだけにして、すぐ the を言う（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Can we get a loan from a Japanese bank?",
+        "ja": "日本の銀行でローンを組めますか？",
+        "sounds": [
+          "Can we：速く話すと、文の最初の can は弱く「クン」に近く聞こえることが多い（弱形）",
+          "get a → ゲラ：t と a がつながる。速く話すと、t が軽いラ行のような音になりやすい（連結・フラップT）",
+          "from a → フラマ：m と a がつながる。a は弱く短い（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It's difficult for non-residents, so most overseas buyers pay in cash.",
+        "ja": "日本に住んでいない方には難しいので、海外の買主さんの多くは現金で購入されます。",
+        "sounds": [
+          "difficult for：difficult の t は止めるだけにして、すぐ for を言う（脱落）",
+          "most overseas → モウストウヴァスィーズ：t と overseas がつながる（連結）",
+          "pay in → ペイイン：pay と in の間に軽い y の音が入って、つながる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "I see. That's fine with us.",
+        "ja": "なるほど。うちはそれで大丈夫です。",
+        "sounds": [
+          "with us → ウィザス：th と us がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Great. I'll send you a list of houses by email this week.",
+        "ja": "ありがとうございます。今週中に、物件のリストをメールでお送りします。",
+        "sounds": [
+          "send you → センジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+          "you a → ユーワ：you と a の間に軽い「ワ」の音が入って、つながる（連結）",
+          "list of → リスタヴ：t と of がつながる。of は弱く短く言うことが多い（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Thank you. We're here until next Friday.",
+        "ja": "ありがとう。来週の金曜日までこちらにいます。",
+        "sounds": [
+          "Thank you → サンキュー：k と you がつながり、「キュー」と聞こえる（連結）",
+          "here until → ヒアランティル：here の r と until がつながる（連結）",
+          "next Friday → ネクスフライデイ：next の t はほとんど聞こえない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Then let's visit a few houses before you leave. Is there anything else you'd like to ask?",
+        "ja": "では、お帰りになる前にいくつか見に行きましょう。ほかにご質問はありますか？",
+        "sounds": [
+          "visit a → ヴィズィタ：t と a がつながる（連結）",
+          "anything else → エニスィンゲルス：ng と else がつながる（連結）",
+          "you'd like to：you'd の d は止めるだけにして、すぐ like を言う。to は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "No, I think that covers everything. Thanks so much for your help today.",
+        "ja": "いえ、これで全部だと思います。今日はいろいろとありがとうございました。",
+        "sounds": [
+          "covers everything → カヴァーゼヴリスィング：covers の最後の音（z）と everything がつながる（連結）",
+          "Thanks so → サンクソウ：Thanks の s と so の s が続くので、s は1回だけ聞こえる（脱落）",
+          "help today：help の p は止めるだけで、ほとんど聞こえない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Thank you for your time today. It was very nice meeting you.",
+        "ja": "本日はありがとうございました。お会いできてよかったです。",
+        "sounds": [
+          "for your：for と your は弱く短く言うことが多い（弱形）",
+          "It was：It の t は止めるだけにして、すぐ was を言う（脱落）",
+          "meeting → ミーリング：t が軽いラ行のような音になる（フラップT）"
+        ]
+      }
     ]
   }
 ]

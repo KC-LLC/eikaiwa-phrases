@@ -169,6 +169,31 @@ test('parseCards ignores unknown fields and keeps the order', () => {
   assert.deepEqual(cards, [{ id: 'b-1', en: 'Hi.' }, { id: 'a-1', en: 'Yo.' }]);
 });
 
+test('a missing or malformed sounds only warns and the card still gets audio', async () => {
+  const warnings = [];
+  const warn = (m) => warnings.push(m);
+  const cards = parseCards(
+    JSON.stringify([
+      { ...card('a-1', 'Hi.'), sounds: ['Hi → ハイ'] },
+      card('b-1', 'Yo.'),
+      { ...card('c-1', 'Hey.'), sounds: 'Hey → ヘイ' },
+      { ...card('d-1', 'Oh.'), sounds: ['  '] },
+    ]),
+    { warn },
+  );
+  assert.deepEqual(cards.map((c) => c.id), ['a-1', 'b-1', 'c-1', 'd-1']);
+  assert.equal(warnings.length, 3);
+  assert.match(warnings[0], /b-1.*英音法の説明（sounds）がありません/);
+  assert.match(warnings[1], /c-1.*文字列の配列/);
+  assert.match(warnings[2], /d-1.*英音法の説明（sounds）がありません/);
+
+  await writeCards([card('a-1', 'Hello.')]);
+  const seen = [];
+  const result = await run({ warn: (m) => seen.push(m) });
+  assert.deepEqual(result.created, ['a-1']);
+  assert.match(seen.join('\n'), /a-1.*英音法の説明（sounds）がありません/);
+});
+
 test('cards.json in the repository is valid', async () => {
   const text = await readFile(new URL('../cards.json', import.meta.url), 'utf8');
   assert.ok(parseCards(text).length > 0);
@@ -252,6 +277,16 @@ test('parseDialogues rejects broken files with every problem listed', () => {
     }
     return true;
   });
+});
+
+test('dialogue lines without sounds are listed in one warning per dialogue', () => {
+  const warnings = [];
+  const lines = [{ ...line('me', 'Hi.'), sounds: ['Hi → ハイ'] }, line('you', 'Hello.'), { ...line('me', 'Bye.'), sounds: [1] }, line('you', 'See you.')];
+  const list = parseDialogues(JSON.stringify([dialogue('talk', lines)]), { warn: (m) => warnings.push(m) });
+  assert.equal(list[0].lines.length, 4);
+  assert.equal(warnings.length, 2);
+  assert.match(warnings[0], /talk.*3行目：sounds は文字列の配列/);
+  assert.match(warnings[1], /talk.*2・4行目：英音法の説明（sounds）がありません/);
 });
 
 test('dialogues.json in the repository is valid', async () => {

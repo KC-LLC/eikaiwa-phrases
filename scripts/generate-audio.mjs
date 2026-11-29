@@ -71,6 +71,18 @@ function checkEnglish(en, label, problems) {
   }
 }
 
+// sounds (the English sound rules for the sentence) should always be written, but a missing
+// one only warns: the card or line still gets its audio and is published.
+// Returns 'missing', 'bad' or '' (fine).
+function soundsProblem(v) {
+  if (v == null) return 'missing';
+  if (!Array.isArray(v) || v.some((x) => typeof x !== 'string')) return 'bad';
+  return v.some((x) => x.trim()) ? '' : 'missing';
+}
+
+const SOUNDS_BAD = 'sounds は文字列の配列（[ "…", "…" ]）にしてください。';
+const SOUNDS_MISSING = '英音法の説明（sounds）がありません。';
+
 function parseJson(text, file) {
   try {
     return JSON.parse(text.replace(/^﻿/, ''));
@@ -79,8 +91,8 @@ function parseJson(text, file) {
   }
 }
 
-/** Parse cards.json and return [{ id, en }]. Throws with every problem listed. */
-export function parseCards(text) {
+/** Parse cards.json and return [{ id, en }]. Throws with every problem listed; a missing sounds only goes to warn. */
+export function parseCards(text, { warn = () => {} } = {}) {
   const data = parseJson(text, 'cards.json');
   if (!Array.isArray(data)) throw new Error('cards.json は配列（[ ... ]）にしてください。');
 
@@ -102,13 +114,15 @@ export function parseCards(text) {
     checkEnglish(en, label, problems);
     if (id && ID_RE.test(id) && !seen.has(id) && en) cards.push({ id, en });
     if (id) seen.add(id);
+    const sp = soundsProblem(raw.sounds);
+    if (sp) warn(`cards.json の${label}：${sp === 'bad' ? SOUNDS_BAD : SOUNDS_MISSING}`);
   });
   if (problems.length) throw new Error(`cards.json に直すところがあります。\n- ${problems.join('\n- ')}`);
   return cards;
 }
 
-/** Parse dialogues.json and return [{ id, lines: [{ en, voice }] }]. Throws with every problem listed. */
-export function parseDialogues(text) {
+/** Parse dialogues.json and return [{ id, lines: [{ en, voice }] }]. Throws with every problem listed; a missing sounds only goes to warn. */
+export function parseDialogues(text, { warn = () => {} } = {}) {
   const data = parseJson(text, 'dialogues.json');
   if (!Array.isArray(data)) throw new Error('dialogues.json は配列（[ ... ]）にしてください。');
 
@@ -142,6 +156,7 @@ export function parseDialogues(text) {
     }
 
     const lines = [];
+    const soundsLines = { missing: [], bad: [] };
     if (!Array.isArray(raw.lines) || raw.lines.length === 0) {
       problems.push(`${label}：lines にセリフがありません。`);
     } else {
@@ -156,7 +171,11 @@ export function parseDialogues(text) {
         const en = str(line.en);
         checkEnglish(en, lineLabel, problems);
         lines.push({ en, voice: voices[speaker] || (speaker === me ? DEFAULT_ME_VOICE_ID : DEFAULT_PARTNER_VOICE_ID), speaker });
+        const sp = soundsProblem(line.sounds);
+        if (sp) soundsLines[sp].push(j + 1);
       });
+      if (soundsLines.bad.length) warn(`dialogues.json の${label}の${soundsLines.bad.join('・')}行目：${SOUNDS_BAD}`);
+      if (soundsLines.missing.length) warn(`dialogues.json の${label}の${soundsLines.missing.join('・')}行目：${SOUNDS_MISSING}`);
       if (me && lines.length && !lines.some((l) => l.speaker === me)) {
         problems.push(`${label}：me の「${me}」のセリフがありません。speaker と同じ名前にしてください。`);
       }
@@ -331,9 +350,9 @@ export async function generateAudio({
   log = console.log,
   warn = console.warn,
 }) {
-  const cards = parseCards(await readFile(path.join(rootDir, 'cards.json'), 'utf8'));
+  const cards = parseCards(await readFile(path.join(rootDir, 'cards.json'), 'utf8'), { warn });
   const dialoguesText = await readTextIfExists(path.join(rootDir, 'dialogues.json'));
-  const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText);
+  const dialogues = dialoguesText == null ? [] : parseDialogues(dialoguesText, { warn });
 
   const cardItems = cards.map((c) => ({ key: c.id, text: c.en, voice: voiceId }));
   const lineItems = dialogues.flatMap((d) => d.lines.map((l, i) => ({ key: `${d.id}-${i + 1}`, text: l.en, voice: l.voice })));
@@ -370,7 +389,9 @@ async function main() {
 
   const synthesize = dryRun ? null : createKokoroSynthesizer({ voiceId });
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-  await generateAudio({ rootDir, voiceId, synthesize, dryRun });
+  // In Actions, ::warning:: puts the message on the run's summary page.
+  const warn = (m) => console.warn(process.env.GITHUB_ACTIONS === 'true' ? `::warning::${m}` : `注意: ${m}`);
+  await generateAudio({ rootDir, voiceId, synthesize, dryRun, warn });
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

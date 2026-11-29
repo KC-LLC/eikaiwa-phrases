@@ -8,6 +8,12 @@
     "alt": "Thanks for meeting with me today. I work as a real estate agent here in Kagawa.",
     "chunks": ["Thank you for taking the time to ...", "I'm a ... based in ..."],
     "stress": "THANK you for taking the TIME to meet today. I'm a real estate AGENT based in kaGAwa.",
+    "sounds": [
+      "Thank you → サンキュー：k と you がつながり、「キュー」になる（連結）",
+      "meet today：t が2つ続くので、meet の t は舌を当てて止めるだけにして、そのまま today を言う（脱落）",
+      "real estate → リアレステイト：real の l と estate がつながる（連結）",
+      "based in → ベイスティン：t と in がつながる（連結）"
+    ],
     "term": null,
     "notes": "based in は「〜を拠点にしている」。agent は A-gent と前を強く読む。"
   },
@@ -20,6 +26,12 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "This is our → ディスィザウア：This と is、is と our がそれぞれつながる（連結）",
+      "third time：d と t は舌の位置が同じなので、d はほとんど聞こえない（脱落）",
+      "time in → タイミン：m と in がつながる（連結）",
+      "Last time → ラスタイム、went to → ウェントゥ：t が続くところでは、前の t がほとんど聞こえない（脱落）"
+    ],
     "term": null,
     "notes": null
   },
@@ -32,6 +44,10 @@
     "alt": "How much are you planning to spend?",
     "chunks": ["What's your budget for ...?"],
     "stress": "What's your BUDGET for this PURCHASE?",
+    "sounds": [
+      "What's your → ワッチュア：速く話すと、ts と your が混ざって「チュ」に近い音になりやすい（同化）",
+      "budget for：budget の最後の t は止めるだけで、ほとんど音を出さない（脱落）"
+    ],
     "term": null,
     "notes": "budget は BUD-get と前を強く読む。"
   },
@@ -44,6 +60,12 @@
     "alt": "Whoever owns the property as of January 1st pays that year's property tax.",
     "chunks": ["... is charged to whoever ...", "as of January 1st"],
     "stress": "PROPerty tax is CHARGED to whoever OWNS the property on JANuary FIRST each year.",
+    "sounds": [
+      "property → プラパリィ：t が軽いラ行のような音になる（フラップT）",
+      "tax is → タクスィズ：tax の最後の s の音と is がつながる（連結）",
+      "charged to：d と t は舌の位置が同じなので、d は言わずに to を言う（脱落）",
+      "whoever owns → フーエヴァロウンズ：whoever の r と owns がつながる（連結）"
+    ],
     "term": { "ja": "固定資産税", "en": "property tax" },
     "notes": "売買では、引き渡しの日で日割りして精算するのが一般的、と続けると親切。"
   },
@@ -56,6 +78,12 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "there any → ゼアレニィ：there の r と any がつながる（連結）",
+      "risk of → リスカヴ：k と of がつながる。of は弱く短く聞こえることが多い（連結・弱形）",
+      "around here → アラウンヒア：around の d はほとんど聞こえない（脱落）",
+      "when it → ウェニッ：n と it がつながり、it の t は止めるだけ（連結・脱落）"
+    ],
     "term": null,
     "notes": null
   },
@@ -68,6 +96,12 @@
     "alt": "It's nice to meet you. My name is Yoshimoto, and I'm a real estate agent in Takamatsu.",
     "chunks": ["I'm ..., a ... here in ..."],
     "stress": "NICE to MEET you. I'm yoshiMOto, a REAL estate AGENT here in takaMAtsu.",
+    "sounds": [
+      "Nice to：to は弱く短く言う（弱形）",
+      "meet you → ミーチュー：速く話すと、t と you が混ざって「チュ」の音になりやすい（同化）",
+      "real estate → リアレステイト：real の l と estate がつながる（連結）",
+      "here in → ヒアリン：here の r と in がつながる（連結）"
+    ],
     "term": null,
     "notes": "here in は「ここ〜で」。地元でやっている人だと伝わる。"
   },
@@ -80,6 +114,11 @@
     "alt": "What made you interested in Japan?",
     "chunks": ["What brings you to ...?"],
     "stress": "What BRINGS you to jaPAN?",
+    "sounds": [
+      "What brings：What の t は止めるだけにして、すぐ brings を言う（脱落）",
+      "brings you → ブリンジュー：速く話すと、brings の最後の音（z）と you が混ざって「ジュ」に近い音になりやすい（同化）",
+      "to Japan：to は弱く短く言う（弱形）"
+    ],
     "term": null,
     "notes": "Why did you come to Japan? は問い詰める響きになりやすい。What brings you ...? が柔らかい定番。"
   },
@@ -92,6 +131,10 @@
     "alt": "What's your timeline for the purchase?",
     "chunks": ["When are you hoping to ...?"],
     "stress": "WHEN are you HOPing to BUY?",
+    "sounds": [
+      "When are you → ウェナユ：n と are がつながる。ふだんの会話では、are と you は弱く短く言うことが多い（連結・弱形）",
+      "hoping to：to は弱く短く言う（弱形）"
+    ],
     "term": null,
     "notes": "hoping to は「〜したいと思っている」。want to より柔らかい。"
   },
@@ -104,6 +147,12 @@
     "alt": "What kind of house are you looking for?",
     "chunks": ["Could you tell me a little about ...?"],
     "stress": "Could you TELL me a little about what you're LOOKing for?",
+    "sounds": [
+      "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "little → リル：t が軽いラ行のような音になる（フラップT）",
+      "about what：about の t は止めるだけにして、すぐ what を言う（脱落）",
+      "what you're → ワッチュア：速く話すと、t と you're が混ざって「チュ」の音になりやすい（同化）"
+    ],
     "term": null,
     "notes": "a little を入れると、相手が答えやすい軽い聞き方になる。"
   },
@@ -116,6 +165,12 @@
     "alt": "Will you be living there yourself, or is it more of an investment?",
     "chunks": ["Are you looking for ..., or ...?"],
     "stress": "Are you looking for a place to LIVE, or an inVESTment property?",
+    "sounds": [
+      "for a → ファラ：for の r と a がつながり、for は弱く短く言う（連結・弱形）",
+      "place to：to は弱く短く言う（弱形）",
+      "or an → オアラン：or の r と an がつながる（連結）",
+      "property → プラパリィ：t が軽いラ行のような音になる（フラップT）"
+    ],
     "term": { "ja": "投資用物件", "en": "investment property" },
     "notes": "or の前後は同じ形でそろえる（a place to live／an investment property）。investment は in-VEST-ment と真ん中を強く読む。"
   },
@@ -128,6 +183,12 @@
     "alt": "Are you planning to use it as a holiday home, or rent it out to guests?",
     "chunks": ["Are you thinking of using it as ...?"],
     "stress": "Are you THINKing of using it as a vaCAtion home or a SHORT-term RENtal?",
+    "sounds": [
+      "thinking of → スィンキンガヴ：ng と of がつながる。of は弱く短く言うことが多い（連結・弱形）",
+      "it as a → イラザ：t と as、as と a がそれぞれつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）",
+      "or a → オアラ：or の r と a がつながる（連結）",
+      "short-term：t が2つ続くので、short の t は舌を当てて止めるだけにして、そのまま term を言う（脱落）"
+    ],
     "term": { "ja": "民泊", "en": "short-term rental" },
     "notes": "民泊は minpaku でも通じることがあるが、short-term rental か vacation rental が確実。"
   },
@@ -140,6 +201,11 @@
     "alt": "Do you have a particular area in mind?",
     "chunks": ["Which ... are you interested in?", "have ... in mind"],
     "stress": "WHICH ARea are you INterested in?",
+    "sounds": [
+      "Which area → ウィッチェリア：ch と area がつながる（連結）",
+      "interested → イントレスティッド：t のあとの e の音が落ち、3つの音節で言う（脱落）",
+      "interested in → イントレスティディン：interested の最後の d と in がつながる（連結）"
+    ],
     "term": null,
     "notes": "interested は IN-ter-est-ed と頭を強く読む。"
   },
@@ -152,6 +218,12 @@
     "alt": "You don't need to be a resident to buy property in Japan. I'll guide you through the paperwork.",
     "chunks": ["There are a few ..., but ...", "I'll walk you through ..."],
     "stress": "FOReign BUYers can PURchase property in jaPAN. There are a FEW rePORTing reQUIREments, but I'll WALK you through them.",
+    "sounds": [
+      "can purchase：ふだんの会話では、肯定文の can は弱く「クン」と言うことが多い（弱形）",
+      "There are a → ゼアラーラ：There の r と are、are の r と a がそれぞれつながる（連結）",
+      "but I'll → バライル：t と I'll がつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）",
+      "walk you → ウォーキュー：k と you がつながり、「キュー」になる（連結）"
+    ],
     "term": { "ja": "届出の義務", "en": "reporting requirement" },
     "notes": "本人に向かって foreigners と言うと、よそ者扱いに聞こえることがある。foreign buyers が業界の言い方。届出の制度は変わるので、案内の前に最新のルールを確認する。"
   },
@@ -164,6 +236,12 @@
     "alt": "Next, you'll need to put in a purchase application.",
     "chunks": ["The next step is to ..."],
     "stress": "The NEXT step is to subMIT a PURchase appliCAtion.",
+    "sounds": [
+      "next step：next の t は止めるだけにして、すぐ step を言う（脱落）",
+      "step is → ステピズ：p と is がつながる（連結）",
+      "is to：to は弱く短く言う（弱形）",
+      "submit a → サブミラ：t と a がつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）"
+    ],
     "term": { "ja": "購入申込書（買付証明書）", "en": "purchase application" },
     "notes": "買付証明書は、法的な拘束力のない申し込み。letter of intent と言い添えると伝わりやすい。"
   },
@@ -176,6 +254,11 @@
     "alt": "Then you sign the purchase contract and put down a deposit.",
     "chunks": ["After that, you ...", "pay a deposit"],
     "stress": "AFter that, you SIGN the CONtract and PAY a dePOSit.",
+    "sounds": [
+      "After that：that の最後の t は止めるだけで、「ト」とはっきり言わないことが多い（脱落）",
+      "contract and → カントラクタン：t と and がつながる。and の d は止めるだけにして、すぐ pay を言う（連結・脱落）",
+      "pay a → ペイヤ：pay と a の間に軽い「ヤ」の音が入って、つながる（連結）"
+    ],
     "term": { "ja": "手付金", "en": "deposit" },
     "notes": "手付金は deposit。米国の人には earnest money と言うと伝わりやすい。"
   },
@@ -188,6 +271,10 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "Can foreigners：ふだんの会話では、文の初めの Can は弱く短く、「クン」と聞こえることが多い（弱形）",
+      "property → プラパリィ：t が軽いラ行のような音に聞こえる（フラップT）"
+    ],
     "term": null,
     "notes": null
   },
@@ -200,6 +287,10 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "does the：速く話すと、does は弱く短くなり、the とひと続きに聞こえることが多い（弱形）",
+      "usually → ユージュリィ：速く話すと、真ん中の「ア」の音が落ち、短く聞こえることが多い（脱落）"
+    ],
     "term": null,
     "notes": null
   },
@@ -212,6 +303,11 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "Can we → クンウィ：ふだんの会話では、文の初めの Can は弱く短く、「クン」と聞こえることが多い（弱形）",
+      "get a → ゲラ：t と a がつながる。速く話すと、t は軽いラ行のような音に聞こえることが多い（連結・フラップT）",
+      "from a → フラマ：m と a がつながる（連結）"
+    ],
     "term": null,
     "notes": "get a loan は「ローンを組む」。take out a loan とも言う。"
   },
@@ -224,6 +320,12 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "there any → ゼアレニィ：there の r と any がつながる（連結）",
+      "any other → エニヤザー：any と other の間に軽い「ヤ」の音が入って、つながって聞こえる（連結）",
+      "costs：速く話すと、s にはさまれた t がほとんど聞こえないことが多い（脱落）",
+      "price of the → プライサヴザ：s と of がつながる。of は弱く短く聞こえることが多い（連結・弱形）"
+    ],
     "term": null,
     "notes": "besides は「〜のほかに」。"
   },
@@ -236,6 +338,11 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "for an old → ファラノウルド：for の r と an、an と old がそれぞれつながる。for は弱く短く聞こえる（連結・弱形）",
+      "old Japanese：old の d は止めるだけで、ほとんど聞こえない（脱落）",
+      "with a → ウィザ：th と a がつながる（連結）"
+    ],
     "term": null,
     "notes": null
   },
@@ -248,6 +355,11 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "We'd like to：We'd の d はほとんど聞こえず、We like に近く聞こえる。to は弱く短い（脱落・弱形）",
+      "use it as a → ユーズィラザ：use と it、it と as、as と a がそれぞれつながる。速く話すと、t は軽いラ行のような音に聞こえることが多い（連結・フラップT）",
+      "for a → ファラ：for の r と a がつながり、for は弱く短く聞こえる（連結・弱形）"
+    ],
     "term": null,
     "notes": "a few months a year は「年に数か月」。a year の a は「〜につき」。"
   },
@@ -260,6 +372,11 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "would this：would の d は止めるだけで、ほとんど聞こえない（脱落）",
+      "hold up → ホウルダップ：d と up がつながる（連結）",
+      "in an earthquake → イナナースクウェイク：in と an、an と earthquake がそれぞれつながる（連結）"
+    ],
     "term": null,
     "notes": "hold up は「持ちこたえる」。"
   },
@@ -272,6 +389,12 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "fell in → フェリン：l と in がつながる（連結）",
+      "with this → ウィズィス：with の th と this の th が続くので、th は1回だけ聞こえる（脱落）",
+      "visited → ヴィズィリッド：t が軽いラ行のような音に聞こえる（フラップT）",
+      "last spring → ラスプリング：last の t はほとんど聞こえない（脱落）"
+    ],
     "term": null,
     "notes": "fall in love with は、場所や物にも使う。「すっかり気に入る」。"
   },
@@ -284,6 +407,10 @@
     "alt": "Sorry, I didn't catch that.",
     "chunks": ["Could you say that again?", "I didn't catch that."],
     "stress": "SORry, could you SAY that aGAIN?",
+    "sounds": [
+      "could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "that again → ザラゲン：t と again がつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）"
+    ],
     "term": null,
     "notes": "One more time, please. より自然。聞き取れなかっただけなら I didn't catch that. でもいい。"
   },
@@ -296,6 +423,11 @@
     "alt": "Could you slow down a little?",
     "chunks": ["Could you ... a little more slowly?"],
     "stress": "Could you SPEAK a little more SLOWly, please?",
+    "sounds": [
+      "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "speak a → スピーカ：k と a がつながる（連結）",
+      "little → リル：t が軽いラ行のような音になる（フラップT）"
+    ],
     "term": null,
     "notes": "a little を入れると頼みやすい。"
   },
@@ -308,6 +440,11 @@
     "alt": "Sorry, I don't know that word. Could you explain it?",
     "chunks": ["What does ... mean?", "Could you explain ...?"],
     "stress": "SORry, what does that WORD MEAN?",
+    "sounds": [
+      "what does：t と d は舌の位置が同じなので、what の t は言わずに does を言う（脱落）",
+      "that word：that の t は止めるだけにして、すぐ word を言う（脱落）",
+      "word mean：word の d は止めるだけにして、すぐ mean を言う（脱落）"
+    ],
     "term": null,
     "notes": "What do you mean? や What do you mean by that? は、言い方によって「どういうつもり？」と強く聞こえる。Sorry を付けて、分からないのは言葉だと伝える。"
   },
@@ -320,6 +457,12 @@
     "alt": "Let me just confirm what you said.",
     "chunks": ["Let me make sure ...", "Just to confirm, ..."],
     "stress": "Let me make SURE I've got this RIGHT.",
+    "sounds": [
+      "Let me → レッミー：Let の t は止めるだけにして、すぐ me を言う（脱落）",
+      "make sure：make の k は止めるだけにして、すぐ sure を言う（脱落）",
+      "sure I've → シュアライヴ：sure の r と I've がつながる（連結）",
+      "got this：got の t は止めるだけにして、すぐ this を言う（脱落）"
+    ],
     "term": null,
     "notes": "このあとに、聞き取った内容を自分の言葉で言い直す。金額と時期は必ず確認する。"
   },
@@ -332,6 +475,12 @@
     "alt": "I'm not sure about that. Let me find out.",
     "chunks": ["Let me check on ...", "get back to you"],
     "stress": "Let me CHECK on that and get BACK to you.",
+    "sounds": [
+      "Let me → レッミー：Let の t は止めるだけにして、すぐ me を言う（脱落）",
+      "check on → チェッコン：k と on がつながる（連結）",
+      "that and → ザラン：t と and がつながる。速く話すと、t は軽いラ行のような音になりやすい（連結・フラップT）",
+      "get back to：get の t は止めるだけにして、すぐ back を言う。to は弱く短く言う（脱落・弱形）"
+    ],
     "term": null,
     "notes": "その場で答えられない質問に使う。"
   },
@@ -344,6 +493,12 @@
     "alt": "Please let me know if I say something that doesn't make sense.",
     "chunks": ["Please stop me if ...", "if anything is unclear"],
     "stress": "My ENGlish isn't PERfect, so please STOP me if anything is unCLEAR.",
+    "sounds": [
+      "English isn't → イングリッシィズント：English の sh と isn't がつながる（連結）",
+      "isn't perfect：isn't の t は止めるだけにして、すぐ perfect を言う（脱落）",
+      "stop me → スタッミー：stop の p は止めるだけにして、すぐ me を言う（脱落）",
+      "is unclear → イザンクリア：is の最後の音（z）と unclear がつながる（連結）"
+    ],
     "term": null,
     "notes": "面談の最初に言っておくと、あとで聞き返しやすくなる。"
   },
@@ -356,6 +511,11 @@
     "alt": "I'll email you some options by the end of the week.",
     "chunks": ["I'll send you ... by email", "by the end of the week"],
     "stress": "I'll SEND you a LIST of houses by Email this WEEK.",
+    "sounds": [
+      "send you → センジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "you a → ユーワ：you と a の間に軽い「ワ」の音が入って、つながる（連結）",
+      "list of → リスタヴ：t と of がつながる。of は弱く短く言うことが多い（連結・弱形）"
+    ],
     "term": null,
     "notes": "いつまでに何をするかを言い切る。by email の by は手段、by the end of the week の by は期限。"
   },
@@ -368,6 +528,12 @@
     "alt": "Do you have any other questions?",
     "chunks": ["Is there anything else you'd like to ...?"],
     "stress": "Is there ANything ELSE you'd like to ASK?",
+    "sounds": [
+      "there anything → ゼアレニスィング：there の r と anything がつながる（連結）",
+      "anything else → エニスィンゲルス：ng と else がつながる（連結）",
+      "you'd like：you'd の d は止めるだけにして、すぐ like を言う（脱落）",
+      "to ask → トゥワスク：to と ask の間に軽い「ワ」の音が入って、つながる（連結）"
+    ],
     "term": null,
     "notes": "anything else は「ほかに何か」。"
   },
@@ -380,6 +546,12 @@
     "alt": "When are you free to meet again?",
     "chunks": ["When would be a good time for ...?"],
     "stress": "WHEN would be a GOOD time for our NEXT meeting?",
+    "sounds": [
+      "be a → ビーヤ：be と a の間に軽い「ヤ」の音が入って、つながる（連結）",
+      "good time：d と t は舌の位置が同じなので、d は言わずに time を言う（脱落）",
+      "for our → フォーラウア：for の r と our がつながる（連結）",
+      "meeting → ミーリング：t が軽いラ行のような音になる（フラップT）"
+    ],
     "term": null,
     "notes": "would be にすると、When is ...? より柔らかく丁寧になる。"
   },
@@ -392,6 +564,12 @@
     "alt": "Thanks for coming today. It was great to meet you.",
     "chunks": ["Thank you for your time", "It was nice meeting you."],
     "stress": "THANK you for your TIME today. It was VEry nice MEETing you.",
+    "sounds": [
+      "Thank you → サンキュー：k と you がつながり、「キュー」になる（連結）",
+      "for your → ファユア：ふだんの会話では、for と your は弱く短く言うことが多い（弱形）",
+      "It was：It の t は止めるだけにして、すぐ was を言う（脱落）",
+      "meeting → ミーリング：t が軽いラ行のような音になる（フラップT）"
+    ],
     "term": null,
     "notes": "会ったときは Nice to meet you. 別れるときは It was nice meeting you. と過去形にする。"
   },
@@ -404,6 +582,11 @@
     "alt": "Don't hesitate to reach out if you have any questions.",
     "chunks": ["Please feel free to ...", "Don't hesitate to ..."],
     "stress": "Please feel FREE to CONtact me ANytime.",
+    "sounds": [
+      "free to：to は弱く短く言う（弱形）",
+      "contact me：contact の最後の t は止めるだけにして、すぐ me を言う（脱落）",
+      "me anytime → ミーイェニタイム：me と anytime の間に軽い y の音が入り、「イェ」のようにつながる（連結）"
+    ],
     "term": null,
     "notes": "contact me が正しい。contact to me とは言わない。"
   },
@@ -416,6 +599,11 @@
     "alt": "Are you ready to move forward with this one?",
     "chunks": ["Would you like to ...?", "make an offer on ..."],
     "stress": "Would you LIKE to make an OFfer on this HOUSE?",
+    "sounds": [
+      "Would you → ウッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "like to：like の k は止めるだけにして、to は弱く短く言う（脱落・弱形）",
+      "make an offer on → メイカノーファロン：k と an、n と offer、offer の r と on がそれぞれつながる（連結）"
+    ],
     "term": { "ja": "購入の申し込み（買付）", "en": "offer" },
     "notes": "make an offer は、希望の価格を出して申し込むこと。"
   },
@@ -428,6 +616,11 @@
     "alt": null,
     "chunks": [],
     "stress": null,
+    "sounds": [
+      "think it over → スィンキロウヴァ：k と it、t と over がそれぞれつながる。速く話すと、t は軽いラ行のような音に聞こえることが多い（連結・フラップT）",
+      "over and → オウヴァラン：over の r と and がつながる。and の d はほとんど聞こえない（連結・脱落）",
+      "get back to you：get の t はほとんど聞こえず、to は弱く短く聞こえる（脱落・弱形）"
+    ],
     "term": null,
     "notes": "think it over は「じっくり考える」。"
   }

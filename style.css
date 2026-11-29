@@ -590,6 +590,10 @@ legend {
 
 .term-en { font-weight: 600; }
 
+/* 英音法。「：」の前（英語とカタカナ）が太字。中の英語の語もセリフ体にする。 */
+.sound-list { margin: 4px 0 0; padding-left: 1.25em; display: grid; gap: 4px; }
+.sound-list :lang(en), .answer .sound-list :lang(en) { font-size: 1.0625em; line-height: inherit; }
+
 /* ---------- Start / done panel ---------- */
 
 .panel {
@@ -807,6 +811,10 @@ legend {
 
 .line-en { margin: 2px 0 0; font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
 .line-ja { margin: 5px 0 0; font-size: 0.875rem; color: var(--muted); }
+
+.line-sounds { margin: 8px 0 0; padding-top: 6px; border-top: 1px dashed var(--line); font-size: 0.875rem; }
+.line-sounds-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.line-sounds .sound-list { margin-top: 2px; gap: 2px; }
 
 .line-hidden {
   margin-top: 4px;
