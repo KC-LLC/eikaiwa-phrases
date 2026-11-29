@@ -155,6 +155,7 @@
     phase: 'idle', // idle | playing | single | waiting (my hidden line) | revealed (my line just shown)
     current: -1,
     revealed: new Set(),
+    closedGroups: new Set(), // names of groups folded in the list, for this visit only
   };
 
   const state = {
@@ -386,7 +387,7 @@
         return;
       }
       seen.add(id);
-      list.push({ id, title: str(raw.title) || id, me, lines });
+      list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines });
     });
     return { list, warnings, error: '' };
   }
@@ -786,6 +787,27 @@
   // ---------- Dialogues (reading aloud / role-play) ----------
 
   const currentDialogue = () => dialogues.find((d) => d.id === dlg.id) || null;
+  // "group title" for places that show one dialogue on its own (the header and the AI prompt).
+  const fullTitle = (d) => (d.group ? `${d.group} ${d.title}` : d.title);
+
+  // Dialogues in file order, gathered by group. A group sits where its first dialogue is.
+  // Dialogues without a group each stand alone, in their own place.
+  function dialogueGroups() {
+    const out = [];
+    const byName = new Map();
+    for (const d of dialogues) {
+      if (!d.group) {
+        out.push({ name: '', items: [d] });
+      } else if (byName.has(d.group)) {
+        byName.get(d.group).items.push(d);
+      } else {
+        const g = { name: d.group, items: [d] };
+        byName.set(d.group, g);
+        out.push(g);
+      }
+    }
+    return out;
+  }
   const isMine = (d, i) => d.lines[i].speaker === d.me;
   const isHiddenMine = (d, i) => settings.dlgHideMine && isMine(d, i) && !dlg.revealed.has(i);
 
@@ -973,7 +995,7 @@
     return [
       "Let's practice an English conversation by voice. I'm a real estate agent in Takamatsu, Japan, and I'm practicing English for work.",
       '',
-      `Scene: ${d.title}`,
+      `Scene: ${fullTitle(d)}`,
       `You play: ${role}.`,
       'I play: Yoshimoto, a real estate agent.',
       '',
@@ -999,7 +1021,7 @@
     return [
       "Let's do a realistic English role-play by voice. I'm a real estate agent in Takamatsu, Japan, and I'm practicing for real meetings with clients from overseas.",
       '',
-      `Scene: ${d.title}`,
+      `Scene: ${fullTitle(d)}`,
       `You play: ${role}.`,
       'I play: Yoshimoto, a real estate agent.',
       '',
@@ -1075,9 +1097,9 @@
         panel.append(h('p', null, '台本がありません。dialogues.json に会話を足してください。'));
       } else {
         panel.append(h('p', { class: 'hint' }, '選ぶと、1行ずつ聞いたり、通して聞きながら音読したりできます。'));
-        panel.append(
+        const itemList = (items) =>
           h('ul', { class: 'dialogue-list' },
-            dialogues.map((item) =>
+            items.map((item) =>
               h('li', null,
                 h('button', { type: 'button', class: 'dialogue-item', onclick: () => openDialogue(item.id) },
                   h('span', { class: 'dialogue-title' }, item.title),
@@ -1085,8 +1107,24 @@
                 ),
               ),
             ),
-          ),
-        );
+          );
+        for (const g of dialogueGroups()) {
+          if (!g.name) {
+            panel.append(itemList(g.items));
+            continue;
+          }
+          const box = h('details', { class: 'dialogue-group' },
+            h('summary', null, h('span', { class: 'dialogue-group-name' }, g.name), h('small', null, `${g.items.length}本`)),
+            itemList(g.items),
+          );
+          // Open unless the user closed this group earlier in this visit.
+          box.open = !dlg.closedGroups.has(g.name);
+          box.addEventListener('toggle', () => {
+            if (box.open) dlg.closedGroups.delete(g.name);
+            else dlg.closedGroups.add(g.name);
+          });
+          panel.append(box);
+        }
       }
       body.replaceChildren(panel);
       renderDialogueBar();
@@ -1096,7 +1134,7 @@
     body.replaceChildren(
       h('div', { class: 'dialogue-head' },
         h('button', { type: 'button', class: 'btn btn-back', onclick: closeDialogue }, '← 一覧'),
-        h('h2', null, d.title),
+        h('h2', null, d.group ? h('small', { class: 'dialogue-head-group' }, d.group) : null, d.title),
       ),
       h('div', { class: 'dialogue-options' },
         toggleOption('日本語を表示', 'dlgShowJa'),

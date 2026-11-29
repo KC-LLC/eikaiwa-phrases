@@ -1,7 +1,8 @@
 [
   {
     "id": "roleplay-request-20261128",
-    "title": "先生にロールプレイを頼む①：設定を伝える",
+    "group": "先生にロールプレイを頼む",
+    "title": "① 設定を伝える",
     "me": "吉本さん",
     "voices": {
       "吉本さん": "af_heart",
@@ -173,7 +174,8 @@
   },
   {
     "id": "roleplay-request-2-20261129",
-    "title": "先生にロールプレイを頼む②：仕事のことを聞かれる",
+    "group": "先生にロールプレイを頼む",
+    "title": "② 仕事のことを聞かれる",
     "me": "吉本さん",
     "voices": {
       "吉本さん": "af_heart",
@@ -414,7 +416,8 @@
   },
   {
     "id": "first-meeting-greeting-20261128",
-    "title": "初回面談①：あいさつと雑談",
+    "group": "初回面談",
+    "title": "① あいさつと雑談",
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
@@ -534,7 +537,8 @@
   },
   {
     "id": "first-meeting-hearing-20261128",
-    "title": "初回面談②：希望を聞く",
+    "group": "初回面談",
+    "title": "② 希望を聞く",
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [
@@ -661,7 +665,8 @@
   },
   {
     "id": "first-meeting-next-steps-20261128",
-    "title": "初回面談③：進め方と次の約束",
+    "group": "初回面談",
+    "title": "③ 進め方と次の約束",
     "me": "吉本さん",
     "voices": { "吉本さん": "af_heart", "お客さん": "am_michael" },
     "lines": [

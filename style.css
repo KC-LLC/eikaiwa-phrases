@@ -508,6 +508,47 @@ legend {
 }
 
 .dialogue-title { font-weight: 700; }
+
+/* 会話のグループ。見出しを押すと、中の会話をたためる。 */
+.dialogue-group { margin-top: 14px; }
+.dialogue-group + .dialogue-group { margin-top: 6px; }
+
+.dialogue-group summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--target);
+  cursor: pointer;
+  list-style: none;
+}
+
+.dialogue-group summary::-webkit-details-marker { display: none; }
+
+/* 開閉の向きを示す印。閉じているときは右向き、開いているときは下向き。 */
+.dialogue-group summary::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 4px 0 2px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(-45deg);
+}
+
+.dialogue-group[open] summary::before { transform: rotate(45deg) translate(-2px, -2px); }
+
+.dialogue-group-name { font-weight: 700; }
+.dialogue-group summary small { color: var(--muted); font-size: 0.8125rem; }
+
+/* グループの中の会話は、左に線を引いて一段下げる。 */
+.dialogue-group .dialogue-list {
+  margin: 2px 0 8px 6px;
+  padding-left: 14px;
+  border-left: 2px solid var(--line);
+}
+
+.dialogue-head-group { display: block; font-size: 0.8125rem; font-weight: 600; color: var(--muted); }
 .dialogue-meta { font-size: 0.8125rem; color: var(--muted); }
 
 .dialogue-head { display: flex; align-items: center; gap: 10px; }
