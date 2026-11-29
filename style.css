@@ -1,9 +1,8 @@
 /*
   見た目の考え方
-  - 練習のカードは、リングで束ねた単語カード。左上に穴とリングがある。
-  - 色は瀬戸内から。海の青＝操作、オリーブ＝言えた、レモン＝あやしい、柿色＝言えなかった。
+  - 色は瀬戸内から。海の青＝操作。レモン色のマーカーは「強く読むところ」だけに使う。
   - 英語は必ずセリフ体、日本語は必ずゴシック体。字の形で言語が分かる。
-  - レモン色のマーカーは「強く読むところ」だけに使う。
+  - 会話は吹き出し。相手のセリフは左、自分のセリフは右。
 */
 
 :root {
@@ -19,20 +18,13 @@
   --accent-text: #ffffff;
   --accent-soft: #d5e7ea;
   --marker: #f6dc55;
-  --good: #46600f;
-  --good-soft: #e4eccb;
   --unsure: #775300;
   --unsure-soft: #faefc0;
   --again: #a23825;
   --again-soft: #f6e0d9;
-  --rec: #c23a2b;
-  --ring: #8c9a9e;
-  --hole-shade: rgb(17 48 58 / 0.28);
   --focus: #0e6377;
-  --paper-shadow: 0 1px 0 rgb(17 48 58 / 0.05), 0 10px 24px -12px rgb(17 48 58 / 0.28);
 
   --radius: 12px;
-  --radius-card: 18px;
   --target: 44px;
   --big-target: 56px;
   --appbar-h: 52px;
@@ -52,17 +44,11 @@
     --accent-text: #06202a;
     --accent-soft: #173640;
     --marker: rgb(246 220 85 / 0.34);
-    --good: #b5cf74;
-    --good-soft: #232e12;
     --unsure: #ebcb62;
     --unsure-soft: #33290e;
     --again: #f0907e;
     --again-soft: #3a1f19;
-    --rec: #ff7262;
-    --ring: #6e8086;
-    --hole-shade: rgb(0 0 0 / 0.6);
     --focus: #72c4d6;
-    --paper-shadow: none;
   }
 }
 
@@ -96,17 +82,6 @@ button { cursor: pointer; touch-action: manipulation; }
   outline: 3px solid var(--focus);
   outline-offset: 2px;
 }
-
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---------- Password gate ---------- */
 
 body.locked .appbar,
 body.locked main { display: none; }
@@ -189,33 +164,15 @@ body.locked main { display: none; }
 .tab[aria-current="page"] { color: var(--text); font-weight: 700; }
 .tab[aria-current="page"]::after { background: var(--accent); }
 
-.stats {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: 0.8125rem;
-  color: var(--muted);
-  white-space: nowrap;
-}
-
-.stats b {
-  color: var(--text);
-  font-size: 1rem;
-  font-variant-numeric: tabular-nums;
-}
-
 @media (max-width: 400px) {
   .tab { padding: 0 8px; }
   .tab::after { left: 6px; right: 6px; }
-  .stats { gap: 8px; }
-  .stats .wide { display: none; }
+
 }
 
 @media (max-width: 340px) {
   .appbar { padding-left: 8px; padding-right: 8px; }
   .tab { padding: 0 6px; }
-  .stats { font-size: 0.75rem; gap: 6px; }
 }
 
 /* ---------- Layout ---------- */
@@ -279,55 +236,6 @@ main {
 
 .notice-warn ul { margin: 4px 0 4px; padding-left: 1.25em; font-size: 0.875rem; }
 
-/* ---------- Filter ---------- */
-
-/* 絞り込みはカードより一段引いた存在にする。開くまでは枠だけ。 */
-.filter {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: transparent;
-}
-
-.filter[open] { background: var(--surface); }
-
-.filter summary {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: var(--target);
-  padding: 4px 14px;
-  cursor: pointer;
-  list-style: none;
-}
-
-.filter summary::-webkit-details-marker { display: none; }
-
-.filter summary::after {
-  content: "";
-  margin-left: auto;
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: rotate(45deg) translate(-2px, -2px);
-  flex: none;
-}
-
-.filter[open] summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
-
-.filter-title { font-weight: 600; font-size: 0.9375rem; flex: none; }
-
-.filter-summary {
-  min-width: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.filter-body { padding: 0 14px 14px; }
-
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 
 legend {
@@ -336,8 +244,6 @@ legend {
   font-size: 0.8125rem;
   color: var(--muted);
 }
-
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
 .chip {
   position: relative;
@@ -373,87 +279,6 @@ legend {
 
 .chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-.chip.is-empty { opacity: 0.5; }
-
-.segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  padding: 3px;
-  border-radius: var(--radius);
-  background: var(--surface-2);
-}
-
-.segmented label {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--target);
-  border-radius: 9px;
-  font-size: 0.9375rem;
-  cursor: pointer;
-}
-
-.segmented input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-
-.segmented label:has(input:checked) {
-  background: var(--surface);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgb(17 48 58 / 0.16);
-}
-
-.segmented label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 1px; }
-
-/* ---------- Card（リングで束ねた単語カード） ---------- */
-
-.card {
-  position: relative;
-  margin-top: 4px;
-  padding: 14px 18px 22px;
-  border-radius: var(--radius-card);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: var(--paper-shadow);
-}
-
-/* 穴。中心はカードの左上から (24px, 24px)。 */
-.card::before {
-  content: "";
-  position: absolute;
-  left: 17px;
-  top: 17px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--bg);
-  box-shadow: inset 0 1.5px 2px var(--hole-shade);
-}
-
-/* リング。穴から手前を回って外へ出て、カードの上の縁で裏に隠れる。 */
-.card::after {
-  content: "";
-  position: absolute;
-  left: -12px;
-  top: -12px;
-  width: 44px;
-  height: 44px;
-  background: var(--ring);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M36 36A19.8 19.8 0 1 1 39.09 12.01' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M36 36A19.8 19.8 0 1 1 39.09 12.01' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E") center / contain no-repeat;
-  pointer-events: none;
-}
-
-.card-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  min-height: 40px;
-  margin-bottom: 16px;
-  /* 穴とリングのぶん、右へ寄せる。 */
-  padding-left: 26px;
-}
-
 .badge {
   display: inline-flex;
   align-items: center;
@@ -468,7 +293,6 @@ legend {
 }
 
 .badge-type-listen { background: var(--accent-soft); color: var(--accent); }
-.badge-new { background: var(--accent); color: var(--accent-text); }
 
 .speed {
   margin-left: auto;
@@ -501,93 +325,6 @@ legend {
   box-shadow: 0 1px 2px rgb(17 48 58 / 0.16);
 }
 
-.prompt-ja {
-  margin: 0;
-  font-size: clamp(1.375rem, 5.4vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.01em;
-  text-wrap: pretty;
-}
-
-.prompt-hint {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
-
-.listen-prompt {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 0 4px;
-  text-align: center;
-}
-
-.listen-prompt p { margin: 0; color: var(--muted); }
-
-.listen-play {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 72px;
-  min-width: 72px;
-  padding: 0 28px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-size: 1.0625rem;
-  font-weight: 700;
-}
-
-.listen-play svg { width: 26px; height: 26px; }
-
-/* 2文以上のカードは、1文ずつでも聞ける。 */
-.sentence-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.sentence-buttons button {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-height: var(--target);
-  padding: 0 16px 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--accent);
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.sentence-buttons svg { width: 20px; height: 20px; }
-
-.answer {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px dashed var(--line);
-}
-
-/* 答えの英語が、このカードでいちばん大きい。 */
-.answer-en {
-  margin: 0;
-  font-size: clamp(1.4375rem, 5.8vw, 1.875rem);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: -0.005em;
-  text-wrap: pretty;
-}
-
-/* 2文以上の答えは1文ずつ行を分け、行の頭のボタンでその文だけ聞ける。 */
-.answer-sentences { display: grid; gap: 10px; }
-
 .sentence {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -614,14 +351,6 @@ legend {
 .sentence-play::after { content: ""; position: absolute; inset: -6px; }
 .sentence-play svg { width: 18px; height: 18px; }
 
-.answer-ja { margin: 8px 0 0; color: var(--muted); }
-
-.answer dl { margin: 18px 0 0; display: grid; gap: 14px; }
-.answer dt { font-size: 0.75rem; font-weight: 600; color: var(--muted); }
-.answer dd { margin: 3px 0 0; }
-.answer dd :lang(en), .answer dd:lang(en) { font-size: 1.0625rem; line-height: 1.5; }
-
-/* 強く読むところは、レモン色のマーカーで下半分をなぞる。 */
 .stress strong {
   font-weight: 700;
   color: inherit;
@@ -669,7 +398,7 @@ legend {
 
 /* 英音法。「：」の前（英語とカタカナ）が太字。中の英語の語もセリフ体にする。 */
 .sound-list { margin: 4px 0 0; padding-left: 1.25em; display: grid; gap: 4px; }
-.sound-list :lang(en), .answer .sound-list :lang(en) { font-size: 1.0625em; line-height: inherit; }
+.sound-list :lang(en) { font-size: 1.0625em; line-height: inherit; }
 
 /* ---------- Start / done panel ---------- */
 
@@ -683,39 +412,6 @@ legend {
 
 .panel h2 { margin: 0 0 8px; font-size: 1.0625rem; }
 .panel p { margin: 6px 0; }
-
-.big-number {
-  margin: 0;
-  font-family: var(--font-en);
-  font-size: 3.5rem;
-  font-weight: 600;
-  line-height: 1.1;
-  font-variant-numeric: tabular-nums;
-}
-
-.big-number small {
-  font-family: var(--font);
-  font-size: 1rem;
-  font-weight: 600;
-  margin-left: 6px;
-}
-
-.breakdown { color: var(--muted); }
-
-.tally {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin: 12px 0 4px;
-  padding: 0;
-  list-style: none;
-  text-align: center;
-}
-
-.tally li { padding: 8px 4px; border-radius: 10px; background: var(--surface-2); font-size: 0.8125rem; }
-.tally b { display: block; font-family: var(--font-en); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-
-/* ---------- Action bar (thumb zone) ---------- */
 
 .action-bar {
   position: sticky;
@@ -770,10 +466,6 @@ legend {
   font-weight: 700;
 }
 
-.btn-again { border-color: transparent; background: var(--again-soft); color: var(--again); }
-.btn-unsure { border-color: transparent; background: var(--unsure-soft); color: var(--unsure); }
-.btn-good { border-color: transparent; background: var(--good-soft); color: var(--good); }
-
 .row .btn { padding: 0 6px; gap: 6px; white-space: nowrap; }
 .row .btn svg { width: 20px; height: 20px; }
 
@@ -786,31 +478,12 @@ legend {
   white-space: nowrap;
 }
 
-.btn-rec[data-state="recording"] {
-  border-color: var(--rec);
-  background: var(--rec);
-  color: #fff;
-}
-
-.btn-rec[data-state="recording"] .rec-time { font-variant-numeric: tabular-nums; }
-
-.btn .sub { display: block; font-size: 0.6875rem; font-weight: 500; opacity: 0.85; }
-
-/* 押した手ごたえ。動きを減らす設定のときは付けない。 */
 @media (prefers-reduced-motion: no-preference) {
-  .btn, .listen-play, .dialogue-item { transition: transform 80ms ease-out; }
-  .btn:not(:disabled):active, .listen-play:active, .dialogue-item:active { transform: scale(0.98); }
-}
-
-.keys-hint {
-  margin: 0;
-  font-size: 0.75rem;
-  color: var(--muted);
-  text-align: center;
+  .btn, .dialogue-item { transition: transform 80ms ease-out; }
+  .btn:not(:disabled):active, .dialogue-item:active { transform: scale(0.98); }
 }
 
 @media (pointer: coarse) {
-  .keys-hint { display: none; }
 }
 
 .button-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
@@ -864,7 +537,9 @@ legend {
 .prompt-box[open] { padding-bottom: 14px; }
 .prompt-box > :not(summary) { margin-left: 14px; margin-right: 14px; }
 .prompt-box .hint { margin-top: 0; }
-.prompt-box .btn { width: calc(100% - 28px); }
+.prompt-buttons { display: grid; gap: 12px; }
+.prompt-buttons .btn { width: 100%; }
+.prompt-buttons .hint { margin: 4px 0 0; }
 
 .prompt-text {
   display: block;
@@ -968,8 +643,6 @@ legend {
   background: var(--surface);
   font-size: 1rem;
 }
-
-.box-summary { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
 
 .scene-group { margin: 0 0 22px; }
 

@@ -26,15 +26,10 @@
 
   <header class="appbar">
     <nav class="tabs" aria-label="画面の切り替え">
-      <button type="button" class="tab" data-view="practice" aria-current="page">練習</button>
-      <button type="button" class="tab" data-view="dialogues">会話</button>
-      <button type="button" class="tab" data-view="list">一覧</button>
+      <button type="button" class="tab" data-view="dialogues" aria-current="page">会話</button>
+      <button type="button" class="tab" data-view="list">フレーズ</button>
       <button type="button" class="tab" data-view="settings">設定</button>
     </nav>
-    <p class="stats">
-      <span><span class="wide">今日の</span>残り <b id="stat-left">–</b>枚</span>
-      <span>連続 <b id="stat-streak">–</b>日</span>
-    </p>
   </header>
 
   <main>
@@ -45,70 +40,29 @@
       <ul></ul>
     </details>
 
-    <section id="view-practice" class="view view-practice" aria-label="練習">
-      <details class="filter" id="filter">
-        <summary>
-          <span class="filter-title">絞り込み</span>
-          <span class="filter-summary" id="filter-summary"></span>
-        </summary>
-        <div class="filter-body">
-          <fieldset>
-            <legend>場面</legend>
-            <div class="chips" id="scene-chips"></div>
-          </fieldset>
-          <fieldset>
-            <legend>種類</legend>
-            <div class="segmented" id="type-seg"></div>
-          </fieldset>
-        </div>
-      </details>
-      <div id="practice-body" class="practice-body"></div>
-      <div id="practice-bar" class="action-bar"></div>
-    </section>
-
-    <section id="view-dialogues" class="view view-practice" aria-label="会話" hidden>
+    <section id="view-dialogues" class="view view-practice" aria-label="会話">
       <div id="dialogue-notice" class="notice notice-warn" hidden></div>
       <div id="dialogue-body" class="practice-body"></div>
       <div id="dialogue-bar" class="action-bar"></div>
     </section>
 
-    <section id="view-list" class="view" aria-label="一覧" hidden>
+    <section id="view-list" class="view" aria-label="フレーズ" hidden>
       <div class="search">
-        <input type="search" id="search" placeholder="日本語・英語で検索" aria-label="カードを検索" autocomplete="off" enterkeyhint="search">
+        <input type="search" id="search" placeholder="日本語・英語で検索" aria-label="フレーズを検索" autocomplete="off" enterkeyhint="search">
       </div>
-      <p id="box-summary" class="box-summary"></p>
       <div id="list-body"></div>
     </section>
 
     <section id="view-settings" class="view" aria-label="設定" hidden>
       <section class="panel">
-        <h2>新しいカード</h2>
-        <label class="field">
-          <span>1日に始める枚数</span>
-          <input type="number" id="new-per-day" inputmode="numeric" min="0" max="200" step="1">
-        </label>
-        <p class="hint">復習のカードは、この枚数に含みません。</p>
-      </section>
-
-      <section class="panel">
         <h2>読み上げの声</h2>
-        <p class="hint">お手本の mp3 がまだないカードで使う、ブラウザの読み上げの声です。mp3 があるカードでは使いません。</p>
+        <p class="hint">お手本の mp3 がまだないフレーズやセリフで使う、ブラウザの読み上げの声です。mp3 があるものでは使いません。</p>
         <label class="field field-stack">
           <span>声</span>
           <select id="voice-select"></select>
         </label>
         <div class="button-row">
           <button type="button" class="btn" id="btn-voice-test">試しに聞く</button>
-        </div>
-      </section>
-
-      <section class="panel">
-        <h2>学習の記録</h2>
-        <p class="hint">記録はこのブラウザの中だけに保存されます。スマホとPCの両方で続けるときは、片方で書き出したファイルを、もう片方で読み込んでください。読み込むと、カードごとに新しいほうの記録が残ります。</p>
-        <div class="button-row">
-          <button type="button" class="btn" id="btn-export">書き出す</button>
-          <button type="button" class="btn" id="btn-import">読み込む</button>
-          <input type="file" id="import-file" accept=".json,application/json" hidden>
         </div>
       </section>
 

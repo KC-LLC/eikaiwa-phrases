@@ -510,7 +510,7 @@
   },
   {
     "id": "repair-20261128-05",
-    "scene": "repair",
+    "scene": "stuck",
     "type": "speak",
     "ja": "確認して、折り返しご連絡します。",
     "en": "Let me check on that and get back to you.",
@@ -687,5 +687,235 @@
     ],
     "term": null,
     "notes": "think it over は「じっくり考える」。"
+  },
+  {
+    "id": "repair-20261129-01",
+    "scene": "repair",
+    "type": "speak",
+    "ja": "〜ということですか？（自分の理解を確かめる）",
+    "en": "Do you mean the price of the house?",
+    "alt": "So you're asking about the house price, right?",
+    "chunks": [
+      {
+        "en": "Do you mean ...?",
+        "ja": "…ということですか",
+        "ex": "Do you mean next Friday?",
+        "exJa": "来週の金曜日ということですか？"
+      }
+    ],
+    "stress": "Do you MEAN the PRICE of the HOUSE?",
+    "sounds": [
+      "Do you → ドゥユ：you は弱く短く言う（弱形）",
+      "price of the → プライサヴザ：s と of がつながる。of と the は弱く短く言う（連結・弱形）"
+    ],
+    "term": null,
+    "notes": "聞き取れたけど意味に自信がないときに、自分の言葉で言い直して確かめる。"
+  },
+  {
+    "id": "repair-20261129-02",
+    "scene": "repair",
+    "type": "speak",
+    "ja": "例を挙げていただけますか？",
+    "en": "Could you give me an example?",
+    "alt": "For example?",
+    "chunks": [
+      {
+        "en": "Could you give me ...?",
+        "ja": "…をいただけますか",
+        "ex": "Could you give me your email address?",
+        "exJa": "メールアドレスを教えていただけますか？"
+      }
+    ],
+    "stress": "Could you GIVE me an eXAMple?",
+    "sounds": [
+      "Could you → クッジュー：速く話すと、d と you が混ざって「ジュ」の音になりやすい（同化）",
+      "give me an → ギミアン：速く話すと give の v が弱くなり、「ギミ」に近く聞こえる。me と an がつながる（脱落・連結）"
+    ],
+    "term": null,
+    "notes": "質問の意味がぼんやりしているときに使う。例を聞くと答えやすくなる。"
+  },
+  {
+    "id": "repair-20261129-03",
+    "scene": "repair",
+    "type": "speak",
+    "ja": "つづりを教えていただけますか？",
+    "en": "Could you spell that for me?",
+    "alt": "How do you spell that?",
+    "chunks": [
+      {
+        "en": "Could you spell ... for me?",
+        "ja": "…のつづりを教えていただけますか",
+        "ex": "Could you spell your name for me?",
+        "exJa": "お名前のつづりを教えていただけますか？"
+      }
+    ],
+    "stress": "Could you SPELL that for ME?",
+    "sounds": [
+      "that for：that の t は止めるだけにして、for は弱く短く言う（脱落・弱形）"
+    ],
+    "term": null,
+    "notes": "名前、地名、メールアドレスを聞き取るときに使う。"
+  },
+  {
+    "id": "repair-20261129-04",
+    "scene": "repair",
+    "type": "speak",
+    "ja": "すみません、よく分かりませんでした。別の言い方で言っていただけますか？",
+    "en": "Sorry, I'm not sure I understand. Could you put it another way?",
+    "alt": "Sorry, I didn't quite get that. Could you say it differently?",
+    "chunks": [
+      {
+        "en": "Could you put it another way?",
+        "ja": "別の言い方で言っていただけますか",
+        "ex": "Sorry, could you put it another way? I don't know that word.",
+        "exJa": "すみません、別の言い方で言っていただけますか？その言葉を知らないんです。"
+      }
+    ],
+    "stress": "SORry, I'm not SURE I underSTAND. Could you PUT it aNOther WAY?",
+    "sounds": [
+      "not sure：not の t は止めるだけにして、すぐ sure を言う（脱落）",
+      "put it another → プリラナザー：put の t が軽いラ行のような音になり、it と another がつながる（フラップT・連結）"
+    ],
+    "term": null,
+    "notes": "もう一度言ってもらっても分からないときは、同じ言葉を繰り返してもらうより、言い換えてもらうほうが早い。"
+  },
+  {
+    "id": "stuck-20261129-01",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "少し考えさせてください。",
+    "en": "Let me think for a moment.",
+    "alt": "Let me see...",
+    "chunks": [
+      {
+        "en": "Let me ...",
+        "ja": "…させてください",
+        "ex": "Let me check my calendar.",
+        "exJa": "予定を確認させてください。"
+      }
+    ],
+    "stress": "LET me THINK for a MOment.",
+    "sounds": [
+      "Let me → レッミー：Let の t は止めるだけにして、すぐ me を言う（脱落）",
+      "for a → ファラ：for と a がつながる（連結）"
+    ],
+    "term": null,
+    "notes": "黙ってしまうより、ひとこと言ってから考えるほうが、相手は待ちやすい。"
+  },
+  {
+    "id": "stuck-20261129-02",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "いい質問ですね。",
+    "en": "That's a good question.",
+    "alt": "Good question.",
+    "chunks": [
+      {
+        "en": "That's a good ...",
+        "ja": "いい…ですね",
+        "ex": "That's a good point.",
+        "exJa": "いいご指摘ですね。"
+      }
+    ],
+    "stress": "That's a GOOD QUEStion.",
+    "sounds": [
+      "That's a → ザッツァ：ts と a がつながる（連結）",
+      "good question：good の d は止めるだけにして、すぐ question を言う（脱落）"
+    ],
+    "term": null,
+    "notes": "答えを考える時間をかせげる。言ったあとに Let me think. を続けてもいい。"
+  },
+  {
+    "id": "stuck-20261129-03",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "何と言えばいいかな……",
+    "en": "How should I put this?",
+    "alt": "How can I say this?",
+    "chunks": [
+      {
+        "en": "How should I ...?",
+        "ja": "どう…すればいいかな",
+        "ex": "How should I explain this?",
+        "exJa": "どう説明すればいいかな。"
+      }
+    ],
+    "stress": "HOW should I PUT this?",
+    "sounds": [
+      "should I → シュダイ：d と I がつながる（連結）",
+      "put this：put の t は止めるだけにして、すぐ this を言う（脱落）"
+    ],
+    "term": null,
+    "notes": "英語で言葉を探しているときのつなぎ。独り言のように言っていい。"
+  },
+  {
+    "id": "stuck-20261129-04",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "つまり、〜ということです。",
+    "en": "What I mean is, the land is fine, but the house is very old.",
+    "alt": "In other words, the land is fine, but the house is very old.",
+    "chunks": [
+      {
+        "en": "What I mean is, ...",
+        "ja": "つまり…ということです（言い直すときの前置き）",
+        "ex": "What I mean is, we need a little more time.",
+        "exJa": "つまり、もう少し時間が必要だということです。"
+      }
+    ],
+    "stress": "WHAT I MEAN is, the LAND is FINE, but the HOUSE is VEry OLD.",
+    "sounds": [
+      "What I → ワライ：What の t が軽いラ行のような音になり、I とつながる（フラップT・連結）",
+      "mean is → ミーニズ：n と is がつながる（連結）"
+    ],
+    "term": null,
+    "notes": "うまく伝わらなかったときに、短く言い直す。"
+  },
+  {
+    "id": "stuck-20261129-05",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "英語で何と言うか分かりませんが、〜のようなものです。",
+    "en": "I don't know the English word for it, but it's like a deposit.",
+    "alt": "I'm not sure what it's called in English. It's something like a deposit.",
+    "chunks": [
+      {
+        "en": "It's like ...",
+        "ja": "…のようなものです",
+        "ex": "It's like a small shrine.",
+        "exJa": "小さな神社のようなものです。"
+      }
+    ],
+    "stress": "I DON'T know the ENGlish WORD for it, but it's LIKE a dePOSit.",
+    "sounds": [
+      "don't know：don't の t は言わずに know を言う（脱落）",
+      "word for it → ワードフォリッ：for と it がつながり、it の t は止めるだけ（連結・脱落）",
+      "it's like a → イッツライカ：like の k と a がつながる（連結）"
+    ],
+    "term": null,
+    "notes": "言葉が出てこないときは、近いものにたとえて説明する。"
+  },
+  {
+    "id": "stuck-20261129-06",
+    "scene": "stuck",
+    "type": "speak",
+    "ja": "書いてお見せしますね。",
+    "en": "Let me write it down for you.",
+    "alt": "Let me show you on my phone.",
+    "chunks": [
+      {
+        "en": "Let me ... for you.",
+        "ja": "…してお見せしますね／…しますね",
+        "ex": "Let me draw a map for you.",
+        "exJa": "地図を描いてお見せしますね。"
+      }
+    ],
+    "stress": "LET me WRITE it DOWN for YOU.",
+    "sounds": [
+      "write it down → ライリダウン：write の t が軽いラ行のような音になり、it とつながる。it の t は止めるだけ（フラップT・脱落）",
+      "for you：for は弱く短く言う（弱形）"
+    ],
+    "term": null,
+    "notes": "数字、日付、金額は口で言うより書いて見せるほうが確実。"
   }
 ]

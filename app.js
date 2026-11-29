@@ -3,7 +3,10 @@
 
   // ---------- Constants ----------
 
+  // The list shows scenes in this order. The two for getting unstuck come first.
   const SCENES = [
+    ['repair', 'わからないとき'],
+    ['stuck', '返答に困ったとき'],
     ['intro', '自己紹介'],
     ['smalltalk', '雑談'],
     ['hearing', 'ヒアリング'],
@@ -11,31 +14,20 @@
     ['costs', '費用'],
     ['risks', 'リスク'],
     ['closing', 'クロージング'],
-    ['repair', '聞き返し'],
   ];
   const SCENE_LABEL = Object.fromEntries(SCENES);
-  const TYPE_LABEL = { speak: '言う', listen: '聞く' };
-
-  // Days until a card comes back, for box 1..5.
-  const INTERVALS = [0, 1, 3, 7, 14];
-  const MAX_BOX = INTERVALS.length;
+  const TYPE_LABEL = { speak: '自分が言う', listen: '相手が言う' };
 
   const KEYS = {
-    records: 'eikaiwa.records',
     settings: 'eikaiwa.settings',
-    daily: 'eikaiwa.daily',
-    streak: 'eikaiwa.streak',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { v: 2, scenes: [], type: 'all', speed: 1, newPerDay: 0, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
-  const MAX_NEW_PER_DAY = 200;
-  const MAX_RECORD_SECONDS = 30;
+  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
   // A key in an audio manifest: a card id or dialogue line key, or <key>.s<n> for its n-th sentence.
   const AUDIO_KEY_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*(\.s[1-9][0-9]*)?$/;
-  const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
   // Same function as splitSentences in scripts/generate-audio.mjs. Keep the two in step:
   // the n-th sentence found here is played from audio/<id>.s<n>.mp3.
@@ -99,39 +91,6 @@
     return span;
   }
 
-  const pad = (n) => String(n).padStart(2, '0');
-
-  // Local dates as YYYY-MM-DD, so the day changes at local midnight (not 09:00 JST).
-  function dateStr(d) {
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  }
-  function todayStr() {
-    return dateStr(new Date());
-  }
-  function addDays(s, n) {
-    const [y, m, d] = s.split('-').map(Number);
-    return dateStr(new Date(y, m - 1, d + n));
-  }
-  function formatDate(s) {
-    const [, m, d] = s.split('-').map(Number);
-    return `${m}月${d}日`;
-  }
-  function relativeDay(s) {
-    const t = todayStr();
-    if (s <= t) return '今日';
-    if (s === addDays(t, 1)) return '明日';
-    return formatDate(s);
-  }
-
-  function shuffle(list) {
-    const a = list.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
   function norm(s) {
     return String(s ?? '').normalize('NFKC').toLowerCase().replace(/[‘’]/g, "'");
   }
@@ -182,12 +141,8 @@
   // ---------- State ----------
 
   let cards = [];
-  let cardById = new Map();
   let manifest = {};
-  let records = {};
   let settings = { ...DEFAULT_SETTINGS };
-  let daily = null;
-  let streak = { last: null, days: 0 };
   let loaded = false;
 
   // Dialogues (dialogues.json) load on their own: a problem there never stops card practice.
@@ -203,35 +158,14 @@
   };
 
   const state = {
-    view: 'practice',
-    session: null, // { queue: [id], tally: {good, unsure, again}, date }
-    revealed: false,
+    view: 'dialogues',
     status: '',
   };
 
-  function cleanRecord(r) {
-    if (!isPlainObject(r)) return null;
-    const box = Math.min(MAX_BOX, Math.max(1, Math.trunc(Number(r.box)) || 1));
-    const due = typeof r.due === 'string' && DATE_RE.test(r.due) ? r.due : todayStr();
-    const count = Math.max(0, Math.trunc(Number(r.count)) || 0);
-    const last = typeof r.last === 'string' && DATE_RE.test(r.last) ? r.last : null;
-    return { box, due, count, last };
-  }
-
-  function getRecord(id) {
-    return hasOwn(records, id) ? cleanRecord(records[id]) : null;
-  }
-
   function cleanSettings(s) {
-    const out = { ...DEFAULT_SETTINGS, scenes: [] };
+    const out = { ...DEFAULT_SETTINGS };
     if (!isPlainObject(s)) return out;
-    if (Array.isArray(s.scenes)) out.scenes = s.scenes.filter((x) => typeof x === 'string');
-    if (['all', 'speak', 'listen'].includes(s.type)) out.type = s.type;
     if (s.speed === 0.75 || s.speed === 1) out.speed = s.speed;
-    // Settings saved before version 2 had 10 new cards a day by default. From version 2 new cards
-    // start only when chosen in the list, so an older saved value is reset to 0 once.
-    const n = Math.trunc(Number(s.newPerDay));
-    if (s.v >= 2 && Number.isFinite(n) && n >= 0 && n <= MAX_NEW_PER_DAY) out.newPerDay = n;
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
@@ -241,33 +175,6 @@
 
   function saveSettings() {
     saveJSON(KEYS.settings, settings);
-  }
-
-  function getDaily() {
-    const t = todayStr();
-    if (!isPlainObject(daily) || daily.date !== t || !Array.isArray(daily.newIds)) {
-      daily = { date: t, newIds: [] };
-    }
-    return daily;
-  }
-
-  function cleanStreak(s) {
-    if (isPlainObject(s) && typeof s.last === 'string' && DATE_RE.test(s.last) && Number.isInteger(s.days) && s.days > 0) {
-      return { last: s.last, days: s.days };
-    }
-    return { last: null, days: 0 };
-  }
-
-  function currentStreak() {
-    const t = todayStr();
-    if (streak.last === t || streak.last === addDays(t, -1)) return streak.days;
-    return 0;
-  }
-
-  function bumpStreak(t) {
-    if (streak.last === t) return;
-    streak = { last: t, days: streak.last === addDays(t, -1) ? streak.days + 1 : 1 };
-    saveJSON(KEYS.streak, streak);
   }
 
   // ---------- Loading cards ----------
@@ -534,149 +441,6 @@
     return order;
   }
 
-  // ---------- Spaced repetition ----------
-
-  function matchesType(card) {
-    return settings.type === 'all' || card.type === settings.type;
-  }
-
-  function filteredCards() {
-    return cards.filter((c) => (settings.scenes.length === 0 || settings.scenes.includes(c.scene)) && matchesType(c));
-  }
-
-  function plan() {
-    const today = todayStr();
-    const review = [];
-    const fresh = [];
-    for (const c of filteredCards()) {
-      const r = getRecord(c.id);
-      if (!r) fresh.push(c);
-      else if (r.due <= today) review.push(c);
-    }
-    const allowance = Math.max(0, settings.newPerDay - getDaily().newIds.length);
-    return { review, fresh: fresh.slice(0, allowance), freshTotal: fresh.length, allowance };
-  }
-
-  function buildQueue() {
-    const p = plan();
-    // Overdue cards first; random order among cards due on the same day.
-    const review = shuffle(p.review).sort((a, b) => (getRecord(a.id).due < getRecord(b.id).due ? -1 : getRecord(a.id).due > getRecord(b.id).due ? 1 : 0));
-    return [...review, ...p.fresh].map((c) => c.id);
-  }
-
-  function remainingToday() {
-    if (state.session) return state.session.queue.length;
-    const p = plan();
-    return p.review.length + p.fresh.length;
-  }
-
-  function nextReviewInfo() {
-    const today = todayStr();
-    let next = null;
-    let count = 0;
-    for (const c of filteredCards()) {
-      const r = getRecord(c.id);
-      if (!r || r.due <= today) continue;
-      if (!next || r.due < next) {
-        next = r.due;
-        count = 1;
-      } else if (r.due === next) {
-        count++;
-      }
-    }
-    return next ? `次の復習は${relativeDay(next)}（${count}枚）です。` : '';
-  }
-
-  function currentCard() {
-    const s = state.session;
-    while (s && s.queue.length) {
-      const card = cardById.get(s.queue[0]);
-      if (card) return card;
-      s.queue.shift();
-    }
-    return null;
-  }
-
-  function nextBoxFor(result, box) {
-    if (result === 'good') return Math.min(MAX_BOX, box + 1);
-    if (result === 'again') return 1;
-    return box;
-  }
-
-  function whenLabel(box) {
-    const days = INTERVALS[box - 1];
-    if (days === 0) return '今日もう一度';
-    if (days === 1) return '明日';
-    return `${days}日後`;
-  }
-
-  function startSession() {
-    state.session = { queue: buildQueue(), tally: { good: 0, unsure: 0, again: 0 }, date: todayStr() };
-    state.revealed = false;
-    stopPlayback();
-    discardRecording();
-    renderPractice();
-    renderStats();
-    const card = currentCard();
-    if (card && card.type === 'listen') playCardModel(card);
-    else primePlayer();
-  }
-
-  function grade(result) {
-    const card = currentCard();
-    if (!card || !state.revealed) return;
-    stopPlayback();
-    discardRecording();
-
-    const today = todayStr();
-    const prev = getRecord(card.id);
-    const box = nextBoxFor(result, prev ? prev.box : 1);
-    const due = addDays(today, INTERVALS[box - 1]);
-    records[card.id] = { box, due, count: (prev ? prev.count : 0) + 1, last: today };
-    saveJSON(KEYS.records, records);
-
-    if (!prev) {
-      const d = getDaily();
-      if (!d.newIds.includes(card.id)) d.newIds.push(card.id);
-      saveJSON(KEYS.daily, d);
-    }
-    bumpStreak(today);
-
-    const s = state.session;
-    s.tally[result]++;
-    s.queue.shift();
-    // Box 1 comes back the same day: show it again later in this session.
-    if (due <= today) s.queue.push(card.id);
-
-    state.revealed = false;
-    renderPractice();
-    renderStats();
-
-    const next = currentCard();
-    if (next && next.type === 'listen') playCardModel(next);
-  }
-
-  // From the list: make a card come up in today's practice. The box stays as it is.
-  // A card never practised gets a box 1 record due today, so it is not held back by the daily limit for new cards.
-  function addToToday(card) {
-    const today = todayStr();
-    const prev = getRecord(card.id);
-    records[card.id] = prev ? { ...prev, due: today } : { box: 1, due: today, count: 0, last: null };
-    saveJSON(KEYS.records, records);
-    const s = state.session;
-    if (s && s.date === today && !s.queue.includes(card.id)) s.queue.push(card.id);
-    const shown = filteredCards().some((c) => c.id === card.id);
-    toast(shown ? '今日の練習に入れました。' : '今日の練習に入れました。練習の絞り込みに合わないので、絞り込みを外すと出ます。');
-    renderStats();
-    if (state.session) renderPractice();
-  }
-
-  function reveal() {
-    if (!currentCard() || state.revealed) return;
-    state.revealed = true;
-    renderPractice();
-  }
-
   // ---------- Playback ----------
 
   const player = new Audio();
@@ -864,8 +628,6 @@
     return list.length >= 2 ? list : [];
   }
 
-  const cardSentences = (card) => sentencesOf(card.en);
-
   // The per-sentence mp3s are used only when the manifest has exactly one for each sentence found here.
   // Otherwise the two sides disagree about where the sentences end, and the browser's voice reads the text.
   function hasSentenceAudio(list, key, count) {
@@ -873,247 +635,10 @@
     return !hasOwn(list, sentenceKey(key, count + 1));
   }
 
-  // Must be called synchronously from a tap, like playModel. index starts at 0.
-  async function playSentence(card, index) {
-    const sentences = cardSentences(card);
-    const text = sentences[index];
-    if (!text) return false;
-    const seq = playSeq;
-    if (hasSentenceAudio(manifest, card.id, sentences.length)) {
-      const ok = await playMedia(audioUrl(sentenceKey(card.id, index + 1)), settings.speed);
-      if (ok || seq !== playSeq) return ok;
-    }
-    primePlayer();
-    return speak(text, settings.speed);
-  }
-
-  function playCardSentence(card, index) {
-    stopPlayback();
-    const seq = playSeq;
-    setStatus(`${index + 1}文目を再生しています`);
-    playSentence(card, index).then((ok) => {
-      if (seq === playSeq) setStatus(ok ? '' : '音声を再生できませんでした');
-    });
-  }
-
-  async function playCompare() {
-    const card = currentCard();
-    if (!card) return;
-    stopPlayback();
-    const seq = playSeq;
-    if (!rec.url && !rec.ready) {
-      setStatus('先に録音してください');
-      return;
-    }
-    setStatus('お手本を再生しています');
-    await playModel(card);
-    if (seq !== playSeq) return;
-    const url = rec.url || (rec.ready ? await rec.ready : null);
-    if (seq !== playSeq) return;
-    if (!url) {
-      setStatus('録音できませんでした。もう一度録音してください');
-      return;
-    }
-    await new Promise((r) => setTimeout(r, 350)); // short gap between the two voices
-    if (seq !== playSeq) return;
-    setStatus('自分の声を再生しています');
-    const ok = await playMedia(url, 1);
-    if (seq === playSeq) setStatus(ok ? '' : '録音を再生できませんでした。もう一度「聞き比べ」を押してください');
-  }
-
   function setStatus(text) {
     state.status = text;
     const el = document.getElementById('status-line');
     if (el) el.textContent = text;
-  }
-
-  // ---------- Recording ----------
-
-  const rec = {
-    supported: !!(window.isSecureContext && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder),
-    denied: false, // from the Permissions API
-    failed: false, // getUserMedia said no device / not allowed
-    state: 'idle', // idle | starting | recording
-    stream: null,
-    recorder: null,
-    url: null,
-    ready: null, // Promise<url|null> for the take being finalised
-    timer: 0,
-    startedAt: 0,
-    gen: 0,
-  };
-
-  const micAvailable = () => rec.supported && !rec.denied && !rec.failed;
-
-  function pickMime() {
-    if (typeof MediaRecorder.isTypeSupported !== 'function') return '';
-    const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
-    return types.find((t) => MediaRecorder.isTypeSupported(t)) || '';
-  }
-
-  function releaseMic() {
-    if (rec.stream) {
-      for (const t of rec.stream.getTracks()) t.stop();
-      rec.stream = null;
-    }
-  }
-
-  // Stop a take in progress and throw it away.
-  function cancelRecording() {
-    if (rec.state === 'idle') return;
-    rec.gen++;
-    clearInterval(rec.timer);
-    if (rec.recorder && rec.recorder.state !== 'inactive') {
-      try { rec.recorder.stop(); } catch { /* ignore */ }
-    }
-    rec.recorder = null;
-    rec.ready = null;
-    releaseMic();
-    rec.state = 'idle';
-    updateRecUI();
-  }
-
-  // Also forget the last finished take (recordings are never stored).
-  function discardRecording() {
-    cancelRecording();
-    rec.gen++;
-    rec.ready = null;
-    if (rec.url) {
-      URL.revokeObjectURL(rec.url);
-      rec.url = null;
-    }
-    updateRecUI();
-  }
-
-  function handleMicError(err) {
-    const name = err && err.name;
-    if (name === 'NotAllowedError' || name === 'SecurityError') {
-      rec.failed = true;
-      toast('マイクが許可されていないため、録音ボタンを隠しました。使うときは、ブラウザの設定でマイクを許可してから再読み込みしてください。');
-    } else if (name === 'NotFoundError' || name === 'OverconstrainedError') {
-      rec.failed = true;
-      toast('マイクが見つからないため、録音ボタンを隠しました。');
-    } else {
-      toast('マイクを使えませんでした。ほかのアプリがマイクを使っていないか確かめてください。');
-    }
-    renderPractice();
-  }
-
-  async function startRecording() {
-    if (rec.state !== 'idle' || !currentCard()) return;
-    stopPlayback();
-    discardRecording();
-    const gen = ++rec.gen;
-    rec.state = 'starting';
-    updateRecUI();
-
-    let stream;
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-    } catch (err) {
-      if (gen !== rec.gen) return;
-      rec.state = 'idle';
-      updateRecUI();
-      handleMicError(err);
-      return;
-    }
-    if (gen !== rec.gen || rec.state !== 'starting') {
-      for (const t of stream.getTracks()) t.stop();
-      return;
-    }
-
-    const mime = pickMime();
-    let recorder;
-    try {
-      recorder = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
-    } catch {
-      try {
-        recorder = new MediaRecorder(stream);
-      } catch {
-        for (const t of stream.getTracks()) t.stop();
-        rec.state = 'idle';
-        rec.failed = true;
-        toast('このブラウザでは録音できませんでした。');
-        renderPractice();
-        return;
-      }
-    }
-
-    const chunks = [];
-    rec.stream = stream;
-    rec.recorder = recorder;
-    rec.ready = new Promise((resolve) => {
-      recorder.addEventListener('dataavailable', (e) => {
-        if (e.data && e.data.size > 0) chunks.push(e.data);
-      });
-      recorder.addEventListener('stop', () => {
-        if (gen !== rec.gen) {
-          resolve(null);
-          return;
-        }
-        const blob = new Blob(chunks, { type: recorder.mimeType || mime || 'audio/mp4' });
-        rec.url = blob.size > 0 ? URL.createObjectURL(blob) : null;
-        rec.recorder = null;
-        resolve(rec.url);
-        updateRecUI();
-      });
-    });
-
-    recorder.start();
-    rec.state = 'recording';
-    rec.startedAt = Date.now();
-    rec.timer = setInterval(onRecTick, 250);
-    updateRecUI();
-    setStatus('録音しています。言い終えたら「止める」を押してください');
-  }
-
-  function onRecTick() {
-    const sec = (Date.now() - rec.startedAt) / 1000;
-    const el = document.getElementById('rec-time');
-    if (el) el.textContent = formatSeconds(sec);
-    if (sec >= MAX_RECORD_SECONDS) {
-      stopRecording(false);
-      setStatus(`${MAX_RECORD_SECONDS}秒たったので録音を止めました。「聞き比べ」で再生できます`);
-    }
-  }
-
-  function stopRecording(thenCompare) {
-    if (rec.state !== 'recording') return;
-    clearInterval(rec.timer);
-    rec.state = 'idle';
-    try { rec.recorder.stop(); } catch { /* ignore */ }
-    // Release the mic before playing back; otherwise iOS plays quietly through the earpiece.
-    releaseMic();
-    updateRecUI();
-    if (thenCompare) playCompare();
-    else setStatus('');
-  }
-
-  function onRecClick() {
-    if (rec.state === 'recording') stopRecording(true);
-    else if (rec.state === 'idle') startRecording();
-  }
-
-  const formatSeconds = (sec) => `0:${pad(Math.min(59, Math.floor(sec)))}`;
-
-  function fillRecButton(btn) {
-    btn.dataset.state = rec.state;
-    btn.disabled = rec.state === 'starting';
-    if (rec.state === 'recording') {
-      btn.replaceChildren(icon('stop'), h('span', null, '止める ', h('span', { class: 'rec-time', id: 'rec-time' }, formatSeconds((Date.now() - rec.startedAt) / 1000))));
-    } else if (rec.state === 'starting') {
-      btn.replaceChildren(icon('mic'), '準備中');
-    } else {
-      btn.replaceChildren(icon('mic'), rec.url ? '録り直す' : '録音');
-    }
-    return btn;
-  }
-
-  function updateRecUI() {
-    const btn = document.getElementById('btn-rec');
-    if (btn) fillRecButton(btn);
-    const cmp = document.getElementById('btn-compare');
-    if (cmp) cmp.disabled = !rec.url || rec.state !== 'idle';
   }
 
   // ---------- Rendering: practice ----------
@@ -1203,32 +728,6 @@
     return h('dl', null, items.map(([dt, dd]) => h('div', null, h('dt', null, dt), h('dd', null, dd))));
   }
 
-  // The answer in English. With two or more sentences, each gets its own line and a button that plays just that sentence.
-  function renderAnswerEnglish(card) {
-    const sentences = cardSentences(card);
-    if (!sentences.length) return h('p', { class: 'answer-en', lang: 'en' }, card.en);
-    return h('div', { class: 'answer-en answer-sentences' },
-      sentences.map((text, i) =>
-        h('div', { class: 'sentence' },
-          h('button', { type: 'button', class: 'sentence-play', 'aria-label': `${i + 1}文目を聞く`, onclick: () => playCardSentence(card, i) }, icon('play')),
-          h('span', { lang: 'en' }, text),
-        ),
-      ),
-    );
-  }
-
-  function renderAnswer(card) {
-    const wrap = h('div', { class: 'answer' }, renderAnswerEnglish(card));
-    if (card.type === 'listen') {
-      wrap.append(h('p', { class: 'answer-ja' }, card.ja));
-      if (card.sounds.length) wrap.append(dlOf([['英音法', soundList(card.sounds)]]));
-      return wrap;
-    }
-    const items = detailItems(card);
-    if (items.length) wrap.append(dlOf(items));
-    return wrap;
-  }
-
   function speedToggle() {
     const group = h('div', { class: 'speed', role: 'group', 'aria-label': 'お手本の速さ' });
     for (const v of [0.75, 1]) {
@@ -1243,204 +742,12 @@
     for (const b of document.querySelectorAll('.speed button')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === v));
   }
 
-  function boxBadge(r) {
-    return r ? h('span', { class: 'badge' }, `箱${r.box}`) : h('span', { class: 'badge badge-new' }, '新規');
-  }
-
-  function renderPractice() {
-    const body = $('#practice-body');
-    const bar = $('#practice-bar');
-    body.replaceChildren();
-    bar.replaceChildren();
-    if (!loaded) return;
-    if (!state.session) renderStart(body, bar);
-    else if (!currentCard()) renderDone(body, bar);
-    else renderCard(body, bar, currentCard());
-  }
-
-  function renderStart(body, bar) {
-    const p = plan();
-    const total = p.review.length + p.fresh.length;
-    const panel = h('section', { class: 'panel' }, h('h2', null, '今日の練習'));
-    if (!cards.length) {
-      panel.append(h('p', null, 'カードがありません。cards.json にカードを足してください。'));
-    } else if (!filteredCards().length) {
-      panel.append(h('p', null, 'この絞り込みに合うカードはありません。上の「絞り込み」で選び直してください。'));
-    } else {
-      panel.append(
-        h('p', { class: 'big-number' }, String(total), h('small', null, '枚')),
-        h('p', { class: 'breakdown' }, `復習 ${p.review.length}枚・新しいカード ${p.fresh.length}枚`),
-      );
-      if (total === 0) panel.append(h('p', null, '今日の分は終わっています。'));
-      if (settings.newPerDay === 0 && p.freshTotal > 0) {
-        panel.append(h('p', { class: 'hint' }, 'まだ練習していないカードは、「一覧」でカードを開いて「今日の練習に入れる」を押すと出ます。'));
-      } else if (p.freshTotal > p.fresh.length && p.allowance === 0) {
-        panel.append(h('p', { class: 'hint' }, `新しいカードは、今日の上限（${settings.newPerDay}枚）まで始めました。上限は「設定」で変えられます。`));
-      }
-      const next = total === 0 ? nextReviewInfo() : '';
-      if (next) panel.append(h('p', { class: 'hint' }, next));
-    }
-    body.append(panel);
-    if (total > 0) {
-      bar.append(h('button', { type: 'button', class: 'btn btn-primary', id: 'btn-start', onclick: startSession }, '練習を始める'));
-    }
-  }
-
-  function renderDone(body, bar) {
-    const t = state.session.tally;
-    const next = nextReviewInfo();
-    body.append(
-      h('section', { class: 'panel' },
-        h('h2', null, 'おつかれさまでした'),
-        h('p', null, '今日の分は、ここまでです。'),
-        h('ul', { class: 'tally' },
-          h('li', null, h('b', null, String(t.good)), 'できた'),
-          h('li', null, h('b', null, String(t.unsure)), 'あやしい'),
-          h('li', null, h('b', null, String(t.again)), 'できなかった'),
-        ),
-        next ? h('p', { class: 'hint' }, next) : null,
-      ),
-    );
-    bar.append(h('button', { type: 'button', class: 'btn', onclick: () => { state.session = null; renderPractice(); renderStats(); } }, '最初の画面に戻る'));
-  }
-
-  function renderCard(body, bar, card) {
-    const r = getRecord(card.id);
-    const listen = card.type === 'listen';
-    const article = h('article', { class: 'card', 'aria-label': `${sceneLabel(card.scene)}・${TYPE_LABEL[card.type]}` },
-      h('div', { class: 'card-meta' },
-        h('span', { class: 'badge' }, sceneLabel(card.scene)),
-        h('span', { class: `badge badge-type-${card.type}` }, TYPE_LABEL[card.type]),
-        boxBadge(r),
-        speedToggle(),
-      ),
-    );
-
-    if (!listen) {
-      article.append(h('p', { class: 'prompt-ja' }, card.ja));
-      if (!state.revealed) article.append(h('p', { class: 'prompt-hint' }, '英語で声に出して言ってから、答えを見てください。'));
-    } else if (!state.revealed) {
-      const sentences = cardSentences(card);
-      article.append(
-        h('div', { class: 'listen-prompt' },
-          h('p', null, 'お客さんの言葉を聞き取ってください。'),
-          h('button', { type: 'button', class: 'listen-play', onclick: () => playCardModel(card) }, icon('play'), sentences.length ? 'まとめて聞く' : '聞く'),
-          sentences.length
-            ? h('div', { class: 'sentence-buttons', role: 'group', 'aria-label': '1文ずつ聞く' },
-              sentences.map((_, i) =>
-                h('button', { type: 'button', onclick: () => playCardSentence(card, i) }, icon('play'), `${i + 1}文目`),
-              ),
-            )
-            : null,
-        ),
-      );
-    }
-    if (state.revealed) article.append(renderAnswer(card));
-    body.append(article);
-
-    bar.append(h('p', { class: 'status-line', id: 'status-line', 'aria-live': 'polite' }, state.status));
-
-    if (!state.revealed) {
-      bar.append(h('button', { type: 'button', class: 'btn btn-primary', id: 'btn-reveal', onclick: reveal }, '答えを見る'));
-    } else {
-      const audioRow = h('div', { class: 'row' },
-        h('button', { type: 'button', class: 'btn', id: 'btn-play', onclick: () => playCardModel(card) }, icon('play'), 'お手本'),
-      );
-      if (micAvailable()) {
-        audioRow.append(
-          fillRecButton(h('button', { type: 'button', class: 'btn btn-rec', id: 'btn-rec', onclick: onRecClick })),
-          h('button', { type: 'button', class: 'btn', id: 'btn-compare', onclick: playCompare, disabled: !rec.url || rec.state !== 'idle' }, icon('compare'), '聞き比べ'),
-        );
-      }
-      bar.append(audioRow);
-
-      const box = r ? r.box : 1;
-      const grades = listen
-        ? [['again', '聞き取れなかった', 'btn-again'], ['good', '聞き取れた', 'btn-good']]
-        : [['again', '言えなかった', 'btn-again'], ['unsure', 'あやしい', 'btn-unsure'], ['good', '言えた', 'btn-good']];
-      bar.append(
-        h('div', { class: 'row' },
-          grades.map(([result, label, cls]) =>
-            h('button', { type: 'button', class: `btn ${cls}`, 'data-grade': result, onclick: () => grade(result) },
-              h('span', null, label, h('span', { class: 'sub' }, whenLabel(nextBoxFor(result, box)))),
-            ),
-          ),
-        ),
-      );
-    }
-    bar.append(h('p', { class: 'keys-hint' }, 'キー操作：Space 答え ／ 1・2・3 記録 ／ P お手本 ／ R 録音'));
-  }
-
-  // ---------- Rendering: filter, stats ----------
-
-  function renderFilter() {
-    const counts = {};
-    for (const c of cards) if (matchesType(c)) counts[c.scene] = (counts[c.scene] || 0) + 1;
-
-    const chips = $('#scene-chips');
-    chips.replaceChildren();
-    const total = cards.filter(matchesType).length;
-    chips.append(chip('すべて', settings.scenes.length === 0, total, () => { settings.scenes = []; onFilterChange(); }));
-    for (const scene of sceneOrder()) {
-      chips.append(chip(sceneLabel(scene), settings.scenes.includes(scene), counts[scene] || 0, (checked) => {
-        settings.scenes = checked ? [...new Set([...settings.scenes, scene])] : settings.scenes.filter((s) => s !== scene);
-        onFilterChange();
-      }));
-    }
-
-    const seg = $('#type-seg');
-    seg.replaceChildren();
-    for (const [value, label] of [['all', 'すべて'], ['speak', '言う'], ['listen', '聞く']]) {
-      const input = h('input', { type: 'radio', name: 'type', value });
-      input.checked = settings.type === value;
-      input.addEventListener('change', () => { settings.type = value; onFilterChange(); });
-      seg.append(h('label', null, input, label));
-    }
-
-    const sceneText = settings.scenes.length ? settings.scenes.map(sceneLabel).join('・') : 'すべての場面';
-    const typeText = settings.type === 'all' ? '言う・聞く' : TYPE_LABEL[settings.type];
-    $('#filter-summary').textContent = `${sceneText} ／ ${typeText}`;
-  }
-
-  function chip(label, checked, count, onChange) {
-    const input = h('input', { type: 'checkbox' });
-    input.checked = checked;
-    input.addEventListener('change', () => onChange(input.checked));
-    return h('label', { class: `chip${count ? '' : ' is-empty'}` }, input, label, h('small', null, String(count)));
-  }
-
-  function onFilterChange() {
-    saveSettings();
-    stopPlayback();
-    discardRecording();
-    state.session = null;
-    state.revealed = false;
-    renderFilter();
-    renderPractice();
-    renderStats();
-  }
-
-  function renderStats() {
-    $('#stat-left').textContent = loaded ? String(remainingToday()) : '–';
-    $('#stat-streak').textContent = String(currentStreak());
-  }
-
   // ---------- Rendering: list ----------
 
   function renderList() {
     const body = $('#list-body');
     body.replaceChildren();
     if (!loaded) return;
-
-    const counts = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-    for (const c of cards) {
-      const r = getRecord(c.id);
-      counts[r ? r.box : 0]++;
-    }
-    $('#box-summary').replaceChildren(
-      h('span', { class: 'badge badge-new' }, `新規：${counts[0]}枚`),
-      ...[1, 2, 3, 4, 5].map((b) => h('span', { class: 'badge' }, `箱${b}：${counts[b]}枚`)),
-    );
 
     const q = norm($('#search').value.trim());
     const match = (c) => !q || norm(c.ja).includes(q) || norm(c.en).includes(q) || norm(c.alt).includes(q);
@@ -1451,38 +758,26 @@
       shown += list.length;
       body.append(
         h('section', { class: 'scene-group' },
-          h('h2', null, sceneLabel(scene), h('small', null, `${list.length}枚`)),
+          h('h2', null, sceneLabel(scene), h('small', null, `${list.length}個`)),
           h('ul', { class: 'card-list' }, list.map(listItem)),
         ),
       );
     }
-    if (!shown) body.append(h('p', { class: 'empty' }, cards.length ? '見つかりませんでした。' : 'カードがありません。'));
+    if (!shown) body.append(h('p', { class: 'empty' }, cards.length ? '見つかりませんでした。' : 'フレーズがありません。'));
   }
 
   function listItem(card) {
-    const r = getRecord(card.id);
     const items = detailItems(card);
-    if (card.type === 'listen') items.unshift(['日本語', card.ja]);
-    items.push(['記録', r ? `箱${r.box}・次に出す日 ${relativeDay(r.due)}・${r.count}回練習` : 'まだ練習していません']);
     return h('li', null,
       h('details', { class: 'card-row' },
         h('summary', null,
           h('span', { class: 'row-ja' }, card.ja),
-          h('span', { class: 'row-badges' }, boxBadge(r), h('span', { class: `badge badge-type-${card.type}` }, TYPE_LABEL[card.type])),
+          h('span', { class: 'row-badges' }, h('span', { class: `badge badge-type-${card.type}` }, TYPE_LABEL[card.type])),
           h('span', { class: 'row-en', lang: 'en' }, card.en),
         ),
         h('div', { class: 'row-detail' },
           dlOf(items),
           h('button', { type: 'button', class: 'btn', onclick: () => playCardModel(card) }, icon('play'), 'お手本を聞く'),
-          r && r.due <= todayStr()
-            ? h('button', { type: 'button', class: 'btn', disabled: true }, '今日の練習に入っています')
-            : h('button', { type: 'button', class: 'btn btn-primary', onclick: (e) => {
-              addToToday(card);
-              const b = e.currentTarget;
-              b.disabled = true;
-              b.className = 'btn';
-              b.textContent = '今日の練習に入っています';
-            } }, '今日の練習に入れる'),
         ),
       ),
     );
@@ -1661,13 +956,20 @@
     お客さん: 'a client from overseas who wants to buy a house in Kagawa, Japan',
   };
 
-  function dialoguePrompt(d) {
+  function promptParts(d) {
     const partners = [...new Set(d.lines.map((l) => l.speaker).filter((sp) => sp !== d.me))];
     const role = partners.map((sp) => PARTNER_ROLES[sp] || sp).join(' / ');
     const label = (sp) => (sp === d.me ? 'ME' : partners.length > 1 ? `YOU (${sp})` : 'YOU');
-    const starts = d.lines[0].speaker === d.me
-      ? 'I will say the first line. Wait for me.'
-      : 'You say the first line. Start now.';
+    return {
+      role,
+      iStart: d.lines[0].speaker === d.me,
+      script: d.lines.map((l) => `${label(l.speaker)}: ${l.en}`),
+    };
+  }
+
+  // Script mode: the AI says the partner's lines from the script, with small changes now and then.
+  function scriptPrompt(d) {
+    const { role, iStart, script } = promptParts(d);
     return [
       "Let's practice an English conversation by voice. I'm a real estate agent in Takamatsu, Japan, and I'm practicing English for work.",
       '',
@@ -1678,14 +980,43 @@
       'Rules:',
       '- Say only your own lines, one at a time, and then wait for me to speak.',
       '- Follow the script below. If I say something a little different that still makes sense, answer naturally and keep going.',
+      "- About once in every three of your lines, say it in a different way, or add a short question that isn't in the script, so that I can't rely on memory alone. Then go back to the script.",
+      '- If I ask you to repeat, to slow down, or what a word means, answer the way a real person would, and then go on.',
       '- Speak clearly at a natural speed, a little slower than with a native speaker.',
       "- Don't correct me during the role-play.",
       '- When the script ends, give me feedback in Japanese: up to 3 places where my English was wrong or unnatural, each with a better way to say it.',
       '- If I say "もう一回", start again from the first line.',
-      `- ${starts}`,
+      `- ${iStart ? 'I will say the first line. Wait for me.' : 'You say the first line. Start now.'}`,
       '',
       'Script:',
-      ...d.lines.map((l) => `${label(l.speaker)}: ${l.en}`),
+      ...script,
+    ].join('\n');
+  }
+
+  // Real mode: no script. The AI plays the partner freely; the script only shows the topic and the level.
+  function realPrompt(d) {
+    const { role, iStart, script } = promptParts(d);
+    return [
+      "Let's do a realistic English role-play by voice. I'm a real estate agent in Takamatsu, Japan, and I'm practicing for real meetings with clients from overseas.",
+      '',
+      `Scene: ${d.title}`,
+      `You play: ${role}.`,
+      'I play: Yoshimoto, a real estate agent.',
+      '',
+      'Rules:',
+      "- Don't follow a script. Talk like a real person in this situation. Use the reference conversation below only for the topic and the level of English.",
+      '- Say one or two sentences at a time, and then wait for me to speak.',
+      '- React to what I actually say, and ask your own questions. Bring up at least two things that are not in the reference conversation.',
+      '- Speak at a natural speed. Now and then use a word or phrase I may not know, so that I have to ask you about it.',
+      '- If I ask you to repeat, to slow down, or what a word means, answer the way a real person would, and then go on.',
+      "- Stay in character and don't correct me during the role-play. If I say \"ヒント\", give me one short hint in English and go on.",
+      '- After about ten turns each, end the conversation naturally.',
+      '- Then give me feedback in Japanese: up to 3 places where my English was wrong or unnatural, each with a better way to say it, and one phrase I could have used at a moment when I got stuck.',
+      '- If I say "もう一回", start a new conversation in the same scene.',
+      `- ${iStart ? 'I will speak first. Wait for me.' : 'You speak first. Start now.'}`,
+      '',
+      'Reference conversation:',
+      ...script,
     ].join('\n');
   }
 
@@ -1699,20 +1030,32 @@
   }
 
   function promptBox(d) {
-    const text = dialoguePrompt(d);
-    const area = h('textarea', { class: 'prompt-text', readonly: true, rows: 8, lang: 'en', 'aria-label': 'AIに貼り付けるプロンプト' });
-    area.value = text;
-    return h('details', { class: 'prompt-box' },
-      h('summary', null, 'AIと音声で練習する'),
-      h('p', { class: 'hint' }, 'コピーして、音声で話せるAI（Claude や ChatGPT の音声モード）に貼り付けます。AIが相手役になり、最後に日本語で直すところを教えてくれます。'),
-      h('button', { type: 'button', class: 'btn btn-primary', onclick: async () => {
+    const area = h('textarea', { class: 'prompt-text', readonly: true, rows: 6, lang: 'en', 'aria-label': 'AIに貼り付けるプロンプト' });
+    area.value = realPrompt(d);
+    const copyButton = (label, cls, build) =>
+      h('button', { type: 'button', class: `btn ${cls}`, onclick: async () => {
+        const text = build(d);
+        area.value = text;
         if (await copyText(text)) toast('プロンプトをコピーしました。AIに貼り付けてください。');
         else {
           area.focus();
           area.select();
           toast('コピーできなかったので、下の文を選んでいます。長押しでコピーしてください。');
         }
-      } }, 'プロンプトをコピー'),
+      } }, label);
+    return h('details', { class: 'prompt-box' },
+      h('summary', null, 'AIと音声で練習する'),
+      h('p', { class: 'hint' }, 'コピーして、音声で話せるAI（Claude や ChatGPT の音声モード）に貼り付けます。AIが相手役になり、最後に日本語で直すところを教えてくれます。'),
+      h('div', { class: 'prompt-buttons' },
+        h('div', null,
+          copyButton('本番に近い形で練習', 'btn-primary', realPrompt),
+          h('p', { class: 'hint' }, '台本なし。AIが自分の言葉で質問してきます。'),
+        ),
+        h('div', null,
+          copyButton('台本どおりに練習', '', scriptPrompt),
+          h('p', { class: 'hint' }, 'AIが台本の相手役を言います。ときどき言い方を変えてきます。'),
+        ),
+      ),
       area,
     );
   }
@@ -1864,109 +1207,17 @@
   }
 
   function renderSettings() {
-    $('#new-per-day').value = String(settings.newPerDay);
     renderVoiceSelect();
     const withAudio = cards.filter((c) => hasOwn(manifest, c.id)).length;
-    let recText = '使えます';
-    if (!window.isSecureContext) recText = '使えません（https か localhost で開いてください）';
-    else if (!rec.supported) recText = '使えません（このブラウザは録音に対応していません）';
-    else if (rec.denied || rec.failed) recText = '使えません（マイクが許可されていないか、見つかりません）';
     const speechText = !('speechSynthesis' in window) ? '使えません' : voice ? voice.name : '既定の英語の声';
     const items = [
-      ['カード', loaded ? `${cards.length}枚（言う ${cards.filter((c) => c.type === 'speak').length}・聞く ${cards.filter((c) => c.type === 'listen').length}）` : '–'],
-      ['音声ファイル', loaded ? `${withAudio}枚（ないカードは読み上げ機能で再生）` : '–'],
+      ['フレーズ', loaded ? `${cards.length}個` : '–'],
+      ['会話', `${dialogues.length}本`],
+      ['音声ファイル', loaded ? `${withAudio}個（ないものは読み上げ機能で再生）` : '–'],
       ['読み上げの声', speechText],
-      ['録音', recText],
-      ['記録の保存', storageOk ? 'このブラウザに保存しています' : '保存できません'],
+      ['設定の保存', storageOk ? 'このブラウザに保存しています' : '保存できません'],
     ];
     $('#env-info').replaceChildren(...items.flatMap(([dt, dd]) => [h('dt', null, dt), h('dd', null, dd)]));
-  }
-
-  function onNewPerDayChange(e) {
-    const n = Math.trunc(Number(e.target.value));
-    settings.newPerDay = Number.isFinite(n) ? Math.min(MAX_NEW_PER_DAY, Math.max(0, n)) : DEFAULT_SETTINGS.newPerDay;
-    e.target.value = String(settings.newPerDay);
-    saveSettings();
-    if (!state.session) renderPractice();
-    renderStats();
-    toast(`新しいカードは1日${settings.newPerDay}枚までにしました。`);
-  }
-
-  // ---------- Export / import ----------
-
-  function exportRecords() {
-    const data = {
-      app: 'eikaiwa-phrases',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      records,
-      streak,
-      daily: getDaily(),
-    };
-    const blob = new Blob([`${JSON.stringify(data, null, 2)}\n`], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = h('a', { href: url, download: `eikaiwa-records-${todayStr().replace(/-/g, '')}.json` });
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-    toast('記録を書き出しました。');
-  }
-
-  function isNewer(a, b) {
-    const al = a.last || '';
-    const bl = b.last || '';
-    if (al !== bl) return al > bl;
-    return a.count > b.count;
-  }
-
-  async function importRecords(file) {
-    let data;
-    try {
-      data = JSON.parse((await file.text()).replace(/^﻿/, ''));
-    } catch {
-      toast('ファイルを読めませんでした。このアプリで書き出した JSON ファイルを選んでください。');
-      return;
-    }
-    const incoming = isPlainObject(data) && isPlainObject(data.records) ? data.records : data;
-    if (!isPlainObject(incoming)) {
-      toast('読み込める記録が見つかりませんでした。');
-      return;
-    }
-    const entries = Object.entries(incoming).filter(([id, r]) => ID_RE.test(id) && isPlainObject(r) && 'box' in r && typeof r.due === 'string' && DATE_RE.test(r.due));
-    if (!entries.length) {
-      toast('読み込める記録が見つかりませんでした。');
-      return;
-    }
-    if (!confirm(`${entries.length}枚分の記録を読み込みます。カードごとに、新しいほうの記録を残します。よろしいですか？`)) return;
-
-    let updated = 0;
-    for (const [id, raw] of entries) {
-      const incomingRecord = cleanRecord(raw);
-      const current = getRecord(id);
-      if (!current || isNewer(incomingRecord, current)) {
-        records[id] = incomingRecord;
-        updated++;
-      }
-    }
-    const s = isPlainObject(data) ? cleanStreak(data.streak) : { last: null, days: 0 };
-    if (s.last && (!streak.last || s.last > streak.last || (s.last === streak.last && s.days > streak.days))) streak = s;
-    if (isPlainObject(data) && isPlainObject(data.daily) && data.daily.date === todayStr() && Array.isArray(data.daily.newIds)) {
-      const d = getDaily();
-      for (const id of data.daily.newIds) if (typeof id === 'string' && !d.newIds.includes(id)) d.newIds.push(id);
-    }
-    saveJSON(KEYS.records, records);
-    saveJSON(KEYS.streak, streak);
-    saveJSON(KEYS.daily, getDaily());
-
-    stopPlayback();
-    discardRecording();
-    state.session = null;
-    state.revealed = false;
-    renderPractice();
-    renderStats();
-    renderSettings();
-    toast(`${updated}枚分の記録を更新しました。`);
   }
 
   // ---------- Views ----------
@@ -1978,12 +1229,10 @@
       if (t.dataset.view === view) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
     }
-    for (const name of ['practice', 'dialogues', 'list', 'settings']) $(`#view-${name}`).hidden = name !== view;
+    for (const name of ['dialogues', 'list', 'settings']) $(`#view-${name}`).hidden = name !== view;
     stopPlayback();
-    cancelRecording();
     dlg.phase = 'idle';
     dlg.current = -1;
-    if (view === 'practice') renderPractice();
     if (view === 'dialogues') renderDialogues();
     if (view === 'list') renderList();
     if (view === 'settings') renderSettings();
@@ -2003,7 +1252,6 @@
       box.replaceChildren(h('h2', null, '読み込み中に問題が起きました'), h('p', null, String((err && err.message) || err)));
     }
     box.hidden = false;
-    $('#filter').hidden = true;
   }
 
   function showWarnings(list) {
@@ -2015,43 +1263,6 @@
     box.querySelector('summary').textContent = `cards.json に直したほうがよいところが ${list.length} 件あります`;
     box.querySelector('ul').replaceChildren(...list.map((w) => h('li', null, w)));
     box.hidden = false;
-  }
-
-  function onKeyDown(e) {
-    if (state.view !== 'practice' || e.metaKey || e.ctrlKey || e.altKey) return;
-    const target = e.target;
-    if (target instanceof Element && target.closest('input, textarea, select, [contenteditable]')) return;
-    const onControl = target instanceof Element && target.closest('button, summary, a');
-    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-
-    if (!state.session) {
-      if ((key === 'Enter' || key === ' ') && !onControl && $('#btn-start')) {
-        e.preventDefault();
-        startSession();
-      }
-      return;
-    }
-    const card = currentCard();
-    if (!card) return;
-    if (key === ' ' || key === 'Enter') {
-      if (onControl || state.revealed) return;
-      e.preventDefault();
-      reveal();
-    } else if (key === 'p') {
-      if (card.type === 'speak' && !state.revealed) return;
-      e.preventDefault();
-      playCardModel(card);
-    } else if (key === 'r') {
-      if (!state.revealed || !micAvailable()) return;
-      e.preventDefault();
-      onRecClick();
-    } else if (state.revealed && ['1', '2', '3'].includes(key)) {
-      const map = card.type === 'listen' ? { 1: 'again', 2: 'good' } : { 1: 'again', 2: 'unsure', 3: 'good' };
-      if (map[key]) {
-        e.preventDefault();
-        grade(map[key]);
-      }
-    }
   }
 
   // ---------- Password gate ----------
@@ -2129,23 +1340,6 @@
 
   // ---------- Start-up ----------
 
-  async function initMicPermission() {
-    if (!rec.supported || !navigator.permissions || !navigator.permissions.query) return;
-    try {
-      const status = await navigator.permissions.query({ name: 'microphone' });
-      const apply = () => {
-        rec.denied = status.state === 'denied';
-        if (!rec.denied) rec.failed = false;
-        if (state.view === 'practice' && state.revealed) renderPractice();
-        if (state.view === 'settings') renderSettings();
-      };
-      rec.denied = status.state === 'denied';
-      status.onchange = apply;
-    } catch {
-      // Safari < 16 does not know "microphone"; the button stays and errors are handled on tap.
-    }
-  }
-
   function initSpeech() {
     if (!('speechSynthesis' in window)) return;
     voice = pickVoice();
@@ -2160,51 +1354,27 @@
   function bindUI() {
     for (const t of document.querySelectorAll('.tab')) t.addEventListener('click', () => showView(t.dataset.view));
     $('#search').addEventListener('input', renderList);
-    $('#new-per-day').addEventListener('change', onNewPerDayChange);
     $('#voice-select').addEventListener('change', onVoiceChange);
     $('#btn-voice-test').addEventListener('click', testVoice);
-    $('#btn-export').addEventListener('click', exportRecords);
-    $('#btn-import').addEventListener('click', () => $('#import-file').click());
-    $('#import-file').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (file) importRecords(file);
-    });
-    document.addEventListener('keydown', onKeyDown);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopPlayback();
-        cancelRecording();
         if (dlg.phase === 'playing' || dlg.phase === 'single') {
           dlg.phase = 'idle';
           dlg.current = -1;
           if (state.view === 'dialogues') renderDialogues();
         }
-        return;
       }
-      // Coming back on another day: start from today's plan.
-      if (state.session && state.session.date !== todayStr()) {
-        state.session = null;
-        state.revealed = false;
-        renderPractice();
-      }
-      renderStats();
     });
   }
 
   async function init() {
     await ensureUnlocked();
     checkStorage();
-    const storedRecords = loadJSON(KEYS.records, {});
-    records = isPlainObject(storedRecords) ? storedRecords : {};
     settings = cleanSettings(loadJSON(KEYS.settings, null));
-    daily = loadJSON(KEYS.daily, null);
-    streak = cleanStreak(loadJSON(KEYS.streak, null));
 
     bindUI();
     initSpeech();
-    initMicPermission();
-    renderStats();
 
     // Never rejects; applied whether or not cards.json loads.
     Promise.all([loadDialogues(), loadDialogueManifest()]).then(([result, m]) => {
@@ -2218,7 +1388,6 @@
     try {
       const [{ cards: list, warnings }, m] = await Promise.all([loadCards(), loadManifest()]);
       cards = list;
-      cardById = new Map(cards.map((c) => [c.id, c]));
       manifest = m;
       loaded = true;
       showWarnings(warnings);
@@ -2228,9 +1397,7 @@
       return;
     }
 
-    renderFilter();
-    renderPractice();
-    renderStats();
+    if (state.view === 'list') renderList();
   }
 
   init();
