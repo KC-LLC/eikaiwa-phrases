@@ -21,7 +21,7 @@
   const KEYS = {
     settings: 'eikaiwa.settings',
     unlock: 'eikaiwa.unlock',
-    knownWords: 'eikaiwa.knownWords',
+    srs: 'eikaiwa.srs',
   };
   const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
 
@@ -162,7 +162,6 @@
     phase: 'idle', // idle | playing | single | waiting (my hidden line) | revealed (my line just shown)
     current: -1,
     revealed: new Set(),
-    wordsShown: new Set(), // words whose English is shown, for the open dialogue
     closedGroups: new Set(), // names of groups folded in the list, for this visit only
   };
 
@@ -404,7 +403,7 @@
           warnings.push(`${where}（${id}）の単語${k + 1}つ目：en か ja が空のため、読み飛ばしました。`);
           return;
         }
-        words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `${id}:${norm(wen)}` });
+        words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `w:${norm(wen)}` });
       });
       seen.add(id);
       list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines, words });
@@ -980,20 +979,110 @@
     return h('details', { class: 'line-notes' }, h('summary', null, '解説'), blocks);
   }
 
-  // ---------- Words to learn by heart ----------
+  // ---------- Review (spaced repetition, like Anki) ----------
 
-  // Known words are kept on this device only, by "<dialogue id>:<word>".
-  let knownWords = new Set();
+  // At most this many items never seen before are brought in each day.
+  const NEW_PER_DAY = 10;
+  const DAY_MS = 86400000;
 
-  function loadKnownWords() {
-    const list = loadJSON(KEYS.knownWords, []);
-    knownWords = new Set(Array.isArray(list) ? list.filter((x) => typeof x === 'string') : []);
+  // Days since 1970 in local time, so "today" changes at local midnight.
+  function today() {
+    const d = new Date();
+    return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / DAY_MS);
   }
 
-  function setKnown(word, known) {
-    if (known) knownWords.add(word.key);
-    else knownWords.delete(word.key);
-    saveJSON(KEYS.knownWords, [...knownWords]);
+  // Kept on this device only: { items: { key: { ivl, ease, reps, lapses, due } }, newDay, newCount }.
+  let srs = { items: {}, newDay: 0, newCount: 0 };
+
+  function loadSrs() {
+    const s = loadJSON(KEYS.srs, null);
+    if (isPlainObject(s) && isPlainObject(s.items)) srs = { items: s.items, newDay: Number(s.newDay) || 0, newCount: Number(s.newCount) || 0 };
+  }
+
+  function saveSrs() {
+    saveJSON(KEYS.srs, srs);
+  }
+
+  // Everything that can be reviewed: the phrases, and the words of every dialogue (a word in two dialogues counts once).
+  function reviewItems() {
+    const out = [];
+    for (const c of cards) out.push({ key: `c:${c.id}`, kind: 'phrase', card: c, ja: c.ja, en: c.en, listen: c.type === 'listen' });
+    const seen = new Set();
+    for (const d of dialogues) {
+      for (const w of d.words) {
+        if (seen.has(w.key)) continue;
+        seen.add(w.key);
+        out.push({ key: w.key, kind: 'word', word: w, ja: w.ja, en: w.en, source: fullTitle(d) });
+      }
+    }
+    return out;
+  }
+
+  function newLeftToday() {
+    return Math.max(0, NEW_PER_DAY - (srs.newDay === today() ? srs.newCount : 0));
+  }
+
+  // Items due today (oldest first), then new ones up to today's limit.
+  function buildQueue() {
+    const t = today();
+    const items = reviewItems();
+    const due = items.filter((it) => srs.items[it.key] && srs.items[it.key].due <= t)
+      .sort((a, b) => srs.items[a.key].due - srs.items[b.key].due);
+    // New phrases and new words take turns, so both come up from the first day.
+    const newPhrases = items.filter((it) => !srs.items[it.key] && it.kind === 'phrase');
+    const newWords = items.filter((it) => !srs.items[it.key] && it.kind === 'word');
+    const mixed = [];
+    while (newPhrases.length || newWords.length) {
+      if (newWords.length) mixed.push(newWords.shift());
+      if (newPhrases.length) mixed.push(newPhrases.shift());
+    }
+    const fresh = mixed.slice(0, newLeftToday());
+    return [...due, ...fresh];
+  }
+
+  // A simplified version of Anki's rule. grade: again | hard | good | easy
+  function nextState(prev, grade) {
+    const s = prev || { ivl: 0, ease: 2.5, reps: 0, lapses: 0 };
+    let { ivl, ease, reps, lapses } = s;
+    if (grade === 'again') {
+      return { ivl: 0, ease: Math.max(1.3, ease - 0.2), reps: 0, lapses: lapses + 1 };
+    }
+    if (grade === 'hard') {
+      ivl = reps === 0 ? 1 : Math.max(1, Math.round(ivl * 1.2));
+      ease = Math.max(1.3, ease - 0.15);
+    } else if (grade === 'good') {
+      ivl = reps === 0 ? 1 : reps === 1 ? 3 : Math.max(ivl + 1, Math.round(ivl * ease));
+    } else {
+      ivl = reps === 0 ? 4 : Math.max(ivl + 1, Math.round(ivl * ease * 1.3));
+      ease += 0.15;
+    }
+    return { ivl, ease: Math.round(ease * 100) / 100, reps: reps + 1, lapses };
+  }
+
+  function intervalLabel(ivl) {
+    if (ivl <= 0) return 'すぐ';
+    if (ivl === 1) return '明日';
+    if (ivl < 30) return `${ivl}日後`;
+    if (ivl < 365) return `${Math.round(ivl / 30)}か月後`;
+    return `${Math.round(ivl / 365)}年後`;
+  }
+
+  function statusLabel(key) {
+    const s = srs.items[key];
+    if (!s) return 'まだ覚えていない';
+    const days = s.due - today();
+    return days <= 0 ? '今日復習する' : `次の復習：${intervalLabel(days)}`;
+  }
+
+  const rv = { active: false, queue: [], shown: false, done: 0 };
+
+  function playItem(it) {
+    if (it.kind === 'phrase') {
+      stopPlayback();
+      playModel(it.card);
+    } else {
+      playWord(it.en);
+    }
   }
 
   function playWord(text) {
@@ -1002,42 +1091,163 @@
     speak(text, settings.speed);
   }
 
-  // Japanese first; tap to see the English. Words marked as known are dimmed.
-  function renderWords(d) {
-    if (!d.words.length) return null;
-    const known = d.words.filter((w) => knownWords.has(w.key)).length;
-    const box = h('section', { class: 'words', 'aria-label': '単語' },
-      h('h3', null, '単語', h('small', null, `覚えた ${known} / ${d.words.length}`)),
-      h('p', { class: 'hint' }, '日本語を見て英語を言ってから、押して確かめます。'),
-      h('ul', { class: 'word-list' }, d.words.map((w) => wordItem(d, w))),
-    );
-    return box;
+  function startReview() {
+    rv.queue = buildQueue();
+    rv.active = rv.queue.length > 0;
+    rv.shown = false;
+    rv.done = 0;
+    renderReview();
+    window.scrollTo(0, 0);
+    // A listening phrase starts with its sound. This runs from the tap, so the browser lets it play.
+    if (rv.active && rv.queue[0].listen) playItem(rv.queue[0]);
   }
 
-  function wordItem(d, w) {
-    const shown = dlg.wordsShown.has(w.key);
-    const isKnown = knownWords.has(w.key);
-    const redraw = () => {
-      const old = document.querySelector('#dialogue-body .words');
-      if (old) old.replaceWith(renderWords(d));
-    };
-    const check = h('input', { type: 'checkbox' });
-    check.checked = isKnown;
-    check.addEventListener('change', () => { setKnown(w, check.checked); redraw(); });
-    return h('li', { class: `word${isKnown ? ' is-known' : ''}` },
-      h('button', { type: 'button', class: 'word-face', 'aria-expanded': String(shown), onclick: () => {
-        if (shown) dlg.wordsShown.delete(w.key);
-        else { dlg.wordsShown.add(w.key); playWord(w.en); }
-        redraw();
-      } },
-        h('span', { class: 'word-ja' }, w.ja),
-        shown ? h('span', { class: 'word-en', lang: 'en' }, w.en) : h('span', { class: 'word-tap' }, '英語を見る'),
+  function showAnswer() {
+    rv.shown = true;
+    renderReview();
+    playItem(rv.queue[0]);
+  }
+
+  function grade(g) {
+    const it = rv.queue.shift();
+    const t = today();
+    const prev = srs.items[it.key];
+    if (!prev) {
+      if (srs.newDay !== t) { srs.newDay = t; srs.newCount = 0; }
+      srs.newCount += 1;
+    }
+    const next = nextState(prev, g);
+    srs.items[it.key] = { ...next, due: t + next.ivl };
+    saveSrs();
+    // "Again" comes back a few cards later in the same session.
+    if (g === 'again') rv.queue.splice(Math.min(3, rv.queue.length), 0, it);
+    else rv.done += 1;
+    rv.shown = false;
+    stopPlayback();
+    if (!rv.queue.length) rv.active = false;
+    renderReview();
+    if (rv.active && rv.queue[0].listen) playItem(rv.queue[0]);
+  }
+
+  function stopReview() {
+    stopPlayback();
+    rv.active = false;
+    rv.queue = [];
+    renderReview();
+  }
+
+  function itemBadge(it) {
+    if (it.kind === 'word') return h('span', { class: 'badge badge-word' }, '単語');
+    return h('span', { class: `badge badge-type-${it.card.type}` }, `フレーズ・${TYPE_LABEL[it.card.type]}`);
+  }
+
+  function renderReview() {
+    const body = $('#review-body');
+    if (!rv.active) {
+      const t = today();
+      const items = reviewItems();
+      const due = items.filter((it) => srs.items[it.key] && srs.items[it.key].due <= t).length;
+      const fresh = Math.min(items.filter((it) => !srs.items[it.key]).length, newLeftToday());
+      const total = due + fresh;
+      body.replaceChildren(...[
+        rv.done ? h('p', { class: 'notice' }, `おつかれさまでした。${rv.done}枚やりました。`) : null,
+        h('section', { class: 'panel' },
+          h('h2', null, '今日の復習'),
+          h('p', { class: 'review-counts' },
+            h('span', null, '復習 ', h('strong', null, due), '枚'),
+            h('span', null, '新しい ', h('strong', null, fresh), '枚'),
+          ),
+          total
+            ? h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: startReview }, '始める')
+            : h('p', null, '今日の分は終わりました。また明日。'),
+          h('p', { class: 'hint' }, '日本語を見て英語で言ってから「答えを見る」を押し、言えたかどうかで4つのボタンから選びます。忘れたものはすぐまた出て、言えたものは3日後、1週間後…と間をあけて出ます。新しいものは1日' + NEW_PER_DAY + '枚まで。記録はこの端末のブラウザの中だけにあります。'),
+        ),
+      ].filter(Boolean));
+      return;
+    }
+    const it = rv.queue[0];
+    const prev = srs.items[it.key];
+    let front;
+    if (it.listen) {
+      front = h('div', { class: 'review-front' },
+        h('button', { type: 'button', class: 'btn', onclick: () => playItem(it) }, icon('play'), 'もう一度聞く'),
+        h('p', { class: 'review-ask' }, '聞いて、意味を言ってみましょう'),
+      );
+    } else {
+      front = h('div', { class: 'review-front' },
+        h('p', { class: 'review-ja' }, it.ja),
+        h('p', { class: 'review-ask' }, '英語で言ってみましょう'),
+      );
+    }
+    const back = rv.shown
+      ? h('div', { class: 'review-back' },
+          h('p', { class: 'review-en', lang: 'en' }, it.en),
+          it.listen ? h('p', { class: 'review-ja-sub' }, it.ja) : null,
+          it.kind === 'word' && it.word.ex
+            ? h('p', { class: 'review-ex' }, h('span', { lang: 'en' }, it.word.ex), it.word.exJa ? h('span', { class: 'review-ex-ja' }, it.word.exJa) : null)
+            : null,
+          it.kind === 'phrase' && it.card.notes ? h('p', { class: 'review-note' }, it.card.notes) : null,
+          h('div', { class: 'row' },
+            h('button', { type: 'button', class: 'btn', onclick: () => playItem(it) }, icon('play'), '聞く'),
+            it.kind === 'word' && it.word.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWord(it.word.ex) }, icon('play'), '例文を聞く') : null,
+          ),
+        )
+      : null;
+    const grades = [['again', 'もう一回'], ['hard', '難しい'], ['good', 'できた'], ['easy', '簡単']];
+    body.replaceChildren(
+      h('div', { class: 'review-top' },
+        h('span', { class: 'review-left' }, `残り ${rv.queue.length}`),
+        h('button', { type: 'button', class: 'btn btn-back', onclick: stopReview }, 'やめる'),
       ),
-      shown && w.ex ? h('p', { class: 'word-ex' },
-        h('button', { type: 'button', class: 'sentence-play', 'aria-label': '例文を聞く', onclick: () => playWord(w.ex) }, icon('play')),
-        h('span', null, h('span', { lang: 'en' }, w.ex), w.exJa ? h('span', { class: 'word-ex-ja' }, w.exJa) : null),
-      ) : null,
-      h('label', { class: 'chip word-known' }, check, '覚えた'),
+      h('section', { class: 'panel review-card' }, itemBadge(it), front, back),
+      rv.shown
+        ? h('div', { class: 'grade-row' },
+            grades.map(([g, label]) =>
+              h('button', { type: 'button', class: `btn grade grade-${g}`, onclick: () => grade(g) },
+                h('span', null, label),
+                h('small', null, intervalLabel(nextState(prev, g).ivl)),
+              ),
+            ),
+          )
+        : h('button', { type: 'button', class: 'btn btn-primary btn-big', onclick: showAnswer }, '答えを見る'),
+    );
+  }
+
+  // ---------- Rendering: word list ----------
+
+  function renderWords() {
+    const body = $('#words-body');
+    const groups = dialogues.filter((d) => d.words.length);
+    if (!groups.length) {
+      body.replaceChildren(h('p', { class: 'empty' }, '単語がありません。dialogues.json の会話に words を足してください。'));
+      return;
+    }
+    const total = new Set(groups.flatMap((d) => d.words.map((w) => w.key))).size;
+    body.replaceChildren(
+      h('p', { class: 'hint' }, `会話に出てきた単語 ${total}語。「復習」タブで、フレーズと一緒に覚えられます。`),
+      ...groups.map((d) =>
+        h('section', { class: 'scene-group' },
+          h('h2', null, fullTitle(d), h('small', null, `${d.words.length}語`)),
+          h('ul', { class: 'card-list' }, d.words.map((w) =>
+            h('li', null,
+              h('details', { class: 'card-row' },
+                h('summary', null,
+                  h('span', { class: 'row-ja' }, w.ja),
+                  h('span', { class: 'row-en', lang: 'en' }, w.en),
+                ),
+                h('div', { class: 'row-detail' },
+                  w.ex ? h('p', { class: 'review-ex' }, h('span', { lang: 'en' }, w.ex), w.exJa ? h('span', { class: 'review-ex-ja' }, w.exJa) : null) : null,
+                  h('p', { class: 'hint' }, statusLabel(w.key)),
+                  h('div', { class: 'row' },
+                    h('button', { type: 'button', class: 'btn', onclick: () => playWord(w.en) }, icon('play'), '単語を聞く'),
+                    w.ex ? h('button', { type: 'button', class: 'btn', onclick: () => playWord(w.ex) }, icon('play'), '例文を聞く') : null,
+                  ),
+                ),
+              ),
+            ),
+          )),
+        ),
+      ),
     );
   }
 
@@ -1237,7 +1447,6 @@
       ),
       promptBox(d),
       h('ol', { class: 'script' }, d.lines.map((_, i) => renderLine(d, i))),
-      renderWords(d),
     );
     renderDialogueBar();
   }
@@ -1294,7 +1503,6 @@
     dlg.phase = 'idle';
     dlg.current = -1;
     dlg.revealed.clear();
-    dlg.wordsShown.clear();
     renderDialogues();
     window.scrollTo(0, 0);
   }
@@ -1362,12 +1570,14 @@
       if (t.dataset.view === view) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
     }
-    for (const name of ['dialogues', 'list', 'settings']) $(`#view-${name}`).hidden = name !== view;
+    for (const name of ['dialogues', 'review', 'list', 'words', 'settings']) $(`#view-${name}`).hidden = name !== view;
     stopPlayback();
     dlg.phase = 'idle';
     dlg.current = -1;
     if (view === 'dialogues') renderDialogues();
     if (view === 'list') renderList();
+    if (view === 'review') { rv.active = false; rv.done = 0; renderReview(); }
+    if (view === 'words') renderWords();
     if (view === 'settings') renderSettings();
     window.scrollTo(0, 0);
   }
@@ -1505,7 +1715,7 @@
     await ensureUnlocked();
     checkStorage();
     settings = cleanSettings(loadJSON(KEYS.settings, null));
-    loadKnownWords();
+    loadSrs();
 
     bindUI();
     initSpeech();
@@ -1517,6 +1727,8 @@
       dialogueError = result.error;
       dialogueManifest = m;
       if (state.view === 'dialogues') renderDialogues();
+      if (state.view === 'words') renderWords();
+      if (state.view === 'review' && !rv.active) renderReview();
     });
 
     try {
@@ -1532,6 +1744,7 @@
     }
 
     if (state.view === 'list') renderList();
+    if (state.view === 'review' && !rv.active) renderReview();
   }
 
   init();

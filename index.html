@@ -27,7 +27,9 @@
   <header class="appbar">
     <nav class="tabs" aria-label="画面の切り替え">
       <button type="button" class="tab" data-view="dialogues" aria-current="page">会話</button>
+      <button type="button" class="tab" data-view="review">復習</button>
       <button type="button" class="tab" data-view="list">フレーズ</button>
+      <button type="button" class="tab" data-view="words">単語</button>
       <button type="button" class="tab" data-view="settings">設定</button>
     </nav>
   </header>
@@ -51,6 +53,14 @@
         <input type="search" id="search" placeholder="日本語・英語で検索" aria-label="フレーズを検索" autocomplete="off" enterkeyhint="search">
       </div>
       <div id="list-body"></div>
+    </section>
+
+    <section id="view-review" class="view" aria-label="復習" hidden>
+      <div id="review-body"></div>
+    </section>
+
+    <section id="view-words" class="view" aria-label="単語" hidden>
+      <div id="words-body"></div>
     </section>
 
     <section id="view-settings" class="view" aria-label="設定" hidden>

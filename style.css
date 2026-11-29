@@ -842,24 +842,28 @@ legend {
   }
 }
 
-/* 単語：日本語を見て英語を思い出し、押して確かめる */
-.words { margin-top: 20px; }
-.words h3 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 4px; font-size: 1.05rem; }
-.words h3 small { color: var(--muted); font-weight: normal; font-variant-numeric: tabular-nums; }
-.word-list { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
-.word {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 10px;
-  padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-}
-.word.is-known { opacity: 0.6; }
-.word-face {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: var(--target);
-  padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
-}
-.word-ja { font-size: 0.95rem; }
-.word-en { font-family: var(--font-en); font-size: 1.15rem; color: var(--accent); }
-.word-tap { font-size: 0.8rem; color: var(--muted); }
-.word-ex { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: 0.9rem; }
-.word-ex [lang="en"] { font-family: var(--font-en); }
-.word-ex-ja { display: block; color: var(--muted); font-size: 0.8rem; }
-.word-known { grid-column: 2; grid-row: 1; }
+/* 復習：Anki のように、日本語を見て英語を言い、答えを見て4段階で選ぶ */
+.badge-word { background: var(--unsure-soft); color: var(--unsure); }
+.btn-big { width: 100%; min-height: var(--big-target); font-size: 1.05rem; }
+.review-counts { display: flex; gap: 20px; margin: 4px 0 14px; }
+.review-counts strong { font-size: 1.6rem; font-variant-numeric: tabular-nums; margin: 0 2px; }
+.review-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.review-left { color: var(--muted); font-variant-numeric: tabular-nums; }
+.review-card { min-height: 220px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.review-front { width: 100%; }
+.review-ja { margin: 8px 0 0; font-size: 1.3rem; line-height: 1.5; }
+.review-ask { margin: 6px 0 0; font-size: 0.85rem; color: var(--muted); }
+.review-back { width: 100%; padding-top: 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+.review-en { margin: 0; font-family: var(--font-en); font-size: 1.35rem; line-height: 1.4; color: var(--accent); }
+.review-ja-sub { margin: 0; color: var(--muted); }
+.review-ex { margin: 0; }
+.review-ex [lang="en"] { font-family: var(--font-en); }
+.review-ex-ja { display: block; color: var(--muted); font-size: 0.85rem; }
+.review-note { margin: 0; font-size: 0.85rem; color: var(--muted); }
+.grade-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.grade { flex-direction: column; min-height: var(--big-target); padding: 4px 2px; gap: 0; line-height: 1.2; }
+.grade small { font-size: 0.75rem; font-weight: normal; opacity: 0.8; }
+.grade-again { background: var(--again-soft); color: var(--again); }
+.grade-hard { background: var(--unsure-soft); color: var(--unsure); }
+.grade-good { background: var(--accent-soft); color: var(--accent); }
+.grade-easy { background: var(--accent); color: var(--accent-text); }
