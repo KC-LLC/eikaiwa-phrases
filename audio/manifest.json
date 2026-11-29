@@ -1,129 +1,6 @@
 {
-  "closing-20261128-01": {
-    "hash": "82562bcfbb9f5f78"
-  },
-  "closing-20261128-02": {
-    "hash": "e4a5353c10e9906f"
-  },
-  "closing-20261128-03": {
-    "hash": "a06f6c9b60a5324b"
-  },
-  "closing-20261128-04": {
-    "hash": "1fb8259343f820c4"
-  },
-  "closing-20261128-04.s1": {
-    "hash": "1fc26c14318bcf2b"
-  },
-  "closing-20261128-04.s2": {
-    "hash": "f549590db3c016fc"
-  },
-  "closing-20261128-05": {
-    "hash": "3c62732f5f668b54"
-  },
-  "closing-20261128-06": {
-    "hash": "d397931ec059bed2"
-  },
-  "closing-20261128-07": {
-    "hash": "3c4c0247b8c07c09"
-  },
-  "costs-20261128-01": {
-    "hash": "4355e9e7b49ebf39"
-  },
-  "costs-20261128-02": {
-    "hash": "99dac2b14b035b6a"
-  },
-  "flow-20261128-01": {
-    "hash": "c08365a7d2ed3d68"
-  },
-  "flow-20261128-01.s1": {
-    "hash": "78b106daeb742814"
-  },
-  "flow-20261128-01.s2": {
-    "hash": "74fc42adcfcf117a"
-  },
-  "flow-20261128-02": {
-    "hash": "a32fa1810c32b06d"
-  },
-  "flow-20261128-03": {
-    "hash": "363bf9407cdd4764"
-  },
-  "flow-20261128-04": {
-    "hash": "5b3a7567f5b33d7e"
-  },
-  "flow-20261128-05": {
-    "hash": "281919d4e49f99c9"
-  },
-  "flow-20261128-06": {
-    "hash": "64f8f00ebb984513"
-  },
-  "hearing-20261128-01": {
-    "hash": "c0319fe2d9ac55f2"
-  },
-  "hearing-20261128-02": {
-    "hash": "c757eb1e41e12d6c"
-  },
-  "hearing-20261128-03": {
-    "hash": "c0d323b71efc8761"
-  },
-  "hearing-20261128-04": {
-    "hash": "017dc50a563c6d1e"
-  },
-  "hearing-20261128-05": {
-    "hash": "c6ea203f34eade68"
-  },
-  "hearing-20261128-06": {
-    "hash": "d827f8d481f298d8"
-  },
-  "hearing-20261128-07": {
-    "hash": "746262f6eb5e191f"
-  },
-  "hearing-20261128-08": {
-    "hash": "d96c7098e3bed56c"
-  },
-  "intro-20261128-01": {
-    "hash": "ba349ca5e17a2146"
-  },
-  "intro-20261128-01.s1": {
-    "hash": "fdd3e2aeedff515b"
-  },
-  "intro-20261128-01.s2": {
-    "hash": "6e68490822406ce7"
-  },
-  "intro-20261128-02": {
-    "hash": "36bd6a6091966305"
-  },
-  "intro-20261128-02.s1": {
-    "hash": "409852ef9e58e857"
-  },
-  "intro-20261128-02.s2": {
-    "hash": "11e456df0d69a77c"
-  },
-  "repair-20261128-01": {
-    "hash": "42bc7374bf7e4bef"
-  },
-  "repair-20261128-02": {
-    "hash": "8dcef873ef79e09c"
-  },
   "repair-20261128-03": {
     "hash": "13c4abe36952b2bc"
-  },
-  "repair-20261128-04": {
-    "hash": "8f3bb50feb49fc8d"
-  },
-  "repair-20261128-05": {
-    "hash": "3d4f191e21edb5d8"
-  },
-  "repair-20261128-06": {
-    "hash": "a92b8a1366952557"
-  },
-  "repair-20261129-01": {
-    "hash": "a4e4a0a654d28f2a"
-  },
-  "repair-20261129-02": {
-    "hash": "f60b98a6268708f1"
-  },
-  "repair-20261129-03": {
-    "hash": "0aac3c81cf0f96b2"
   },
   "repair-20261129-04": {
     "hash": "47413aefcba1e485"
@@ -137,27 +14,6 @@
   "repair-20261129-05": {
     "hash": "b41926558f0ca157"
   },
-  "risks-20261128-01": {
-    "hash": "ca58f854f5404499"
-  },
-  "risks-20261128-02": {
-    "hash": "e42cf3dd1d867634"
-  },
-  "smalltalk-20261128-01": {
-    "hash": "b080ab9e21ca03ec"
-  },
-  "smalltalk-20261128-01.s1": {
-    "hash": "5d2c56ed7ac7e416"
-  },
-  "smalltalk-20261128-01.s2": {
-    "hash": "249b4bfa4bda310a"
-  },
-  "smalltalk-20261128-02": {
-    "hash": "66003bac0e6fe37d"
-  },
-  "smalltalk-20261128-03": {
-    "hash": "20789d12998b2c56"
-  },
   "smalltalk-20261129-01": {
     "hash": "25796bb9c38990d4"
   },
@@ -169,24 +25,6 @@
   },
   "smalltalk-20261129-04": {
     "hash": "af8e1f2f83e7caee"
-  },
-  "stuck-20261129-01": {
-    "hash": "3ff7af40b5acee23"
-  },
-  "stuck-20261129-02": {
-    "hash": "f3ad87bff1a39f97"
-  },
-  "stuck-20261129-03": {
-    "hash": "d073580a501a6416"
-  },
-  "stuck-20261129-04": {
-    "hash": "ca30a419239dd3e9"
-  },
-  "stuck-20261129-05": {
-    "hash": "0ad6860f1b312594"
-  },
-  "stuck-20261129-06": {
-    "hash": "61c47b7e4bd74016"
   },
   "stuck-20261129-07": {
     "hash": "c7cb66b01f097e72"
