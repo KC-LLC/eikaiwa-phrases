@@ -792,15 +792,33 @@
       h('details', { class: 'card-row' },
         h('summary', null,
           h('span', { class: 'row-ja' }, card.ja),
-          h('span', { class: 'row-badges' }, h('span', { class: `badge badge-type-${card.type}` }, TYPE_LABEL[card.type])),
+          h('span', { class: 'row-badges' },
+            h('span', { class: `badge badge-type-${card.type}` }, TYPE_LABEL[card.type]),
+            isAdded(card) ? h('span', { class: 'badge badge-review' }, '復習中') : null,
+          ),
           h('span', { class: 'row-en', lang: 'en' }, card.en),
         ),
         h('div', { class: 'row-detail' },
           dlOf(items),
-          h('button', { type: 'button', class: 'btn', onclick: () => playCardModel(card) }, icon('play'), 'お手本を聞く'),
+          h('div', { class: 'row' },
+            h('button', { type: 'button', class: 'btn', onclick: () => playCardModel(card) }, icon('play'), 'お手本を聞く'),
+            reviewToggle(card),
+          ),
         ),
       ),
     );
+  }
+
+  function reviewToggle(card) {
+    const on = isAdded(card);
+    return h('button', { type: 'button', class: `btn${on ? '' : ' btn-primary'}`, 'aria-pressed': String(on), onclick: (e) => {
+      setAdded(card, !on);
+      toast(on ? '復習から外しました。' : '復習に追加しました。「復習」タブに出ます。');
+      const li = e.currentTarget.closest('li');
+      const fresh = listItem(card);
+      fresh.querySelector('details').open = true;
+      li.replaceWith(fresh);
+    } }, on ? '復習から外す' : '＋ 復習に追加');
   }
 
   // ---------- Dialogues (reading aloud / role-play) ----------
@@ -991,12 +1009,25 @@
     return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / DAY_MS);
   }
 
-  // Kept on this device only: { items: { key: { ivl, ease, reps, lapses, due } }, newDay, newCount }.
-  let srs = { items: {}, newDay: 0, newCount: 0 };
+  // Kept on this device only: { items: { key: { ivl, ease, reps, lapses, due } }, newDay, newCount, added: [phrase keys] }.
+  // Words are always reviewed; a phrase only after "復習に追加" is pressed on it.
+  let srs = { items: {}, newDay: 0, newCount: 0, added: [] };
 
   function loadSrs() {
     const s = loadJSON(KEYS.srs, null);
-    if (isPlainObject(s) && isPlainObject(s.items)) srs = { items: s.items, newDay: Number(s.newDay) || 0, newCount: Number(s.newCount) || 0 };
+    if (!isPlainObject(s) || !isPlainObject(s.items)) return;
+    // Before the button existed every phrase was reviewed: keep the ones already studied.
+    const added = Array.isArray(s.added) ? s.added.filter((k) => typeof k === 'string') : Object.keys(s.items).filter((k) => k.startsWith('c:'));
+    srs = { items: s.items, newDay: Number(s.newDay) || 0, newCount: Number(s.newCount) || 0, added };
+  }
+
+  const isAdded = (card) => srs.added.includes(`c:${card.id}`);
+
+  function setAdded(card, on) {
+    const key = `c:${card.id}`;
+    srs.added = srs.added.filter((k) => k !== key);
+    if (on) srs.added.push(key);
+    saveSrs();
   }
 
   function saveSrs() {
@@ -1006,7 +1037,7 @@
   // Everything that can be reviewed: the phrases, and the words of every dialogue (a word in two dialogues counts once).
   function reviewItems() {
     const out = [];
-    for (const c of cards) out.push({ key: `c:${c.id}`, kind: 'phrase', card: c, ja: c.ja, en: c.en, listen: c.type === 'listen' });
+    for (const c of cards.filter(isAdded)) out.push({ key: `c:${c.id}`, kind: 'phrase', card: c, ja: c.ja, en: c.en, listen: c.type === 'listen' });
     const seen = new Set();
     for (const d of dialogues) {
       for (const w of d.words) {
