@@ -22,7 +22,7 @@
     settings: 'eikaiwa.settings',
     unlock: 'eikaiwa.unlock',
   };
-  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true };
+  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false, dlgShowSounds: true, dlgShowGrammar: true };
 
   // Same rule as scripts/generate-audio.mjs: the id becomes a file name.
   const ID_RE = /^[A-Za-z0-9][A-Za-z0-9_-]*$/;
@@ -171,6 +171,7 @@
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
     if (typeof s.dlgShowSounds === 'boolean') out.dlgShowSounds = s.dlgShowSounds;
+    if (typeof s.dlgShowGrammar === 'boolean') out.dlgShowGrammar = s.dlgShowGrammar;
     return out;
   }
 
@@ -378,7 +379,8 @@
         if (sounds.bad) badSounds.push(j + 1);
         else if (!sounds.list.length) noSounds.push(j + 1);
         // The key follows the line's position in the file, the same as scripts/generate-audio.mjs.
-        lines.push({ speaker, en, ja: str(l.ja), sounds: sounds.list, key: `${id}-${j + 1}` });
+        // grammar (notes on grammar and wording) is optional: a line without it just shows none.
+        lines.push({ speaker, en, ja: str(l.ja), grammar: cleanSounds(l.grammar).list, sounds: sounds.list, key: `${id}-${j + 1}` });
       });
       if (badSounds.length) warnings.push(`${where}（${id}）の${badSounds.join('・')}行目：sounds は文字列の配列（[ "…", "…" ]）にしてください。`);
       if (noSounds.length) warnings.push(`${where}（${id}）の${noSounds.join('・')}行目：英音法の説明（sounds）がありません。`);
@@ -945,7 +947,10 @@
       ),
       en,
       settings.dlgShowJa && line.ja ? h('p', { class: 'line-ja' }, line.ja) : null,
-      // Hidden lines keep their sound notes hidden too: the notes give the English away.
+      // Hidden lines keep their notes hidden too: the notes give the English away.
+      settings.dlgShowGrammar && !hidden && line.grammar.length
+        ? h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '文法・言い回し'), soundList(line.grammar))
+        : null,
       settings.dlgShowSounds && !hidden && line.sounds.length
         ? h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '英音法'), soundList(line.sounds))
         : null,
@@ -1138,6 +1143,7 @@
       ),
       h('div', { class: 'dialogue-options' },
         toggleOption('日本語を表示', 'dlgShowJa'),
+        toggleOption('文法を表示', 'dlgShowGrammar'),
         toggleOption('英音法を表示', 'dlgShowSounds'),
         toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
