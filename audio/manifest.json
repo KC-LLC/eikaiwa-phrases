@@ -26,6 +26,63 @@
   "repair-20261129-05.c1": {
     "hash": "91186f69f21f3cc2"
   },
+  "risks-20261130-01": {
+    "hash": "7bb47f794d2c94d2"
+  },
+  "risks-20261130-01.c1": {
+    "hash": "78a663ac83741f14"
+  },
+  "risks-20261130-01.s1": {
+    "hash": "d9ae9c29b6cc19bb"
+  },
+  "risks-20261130-01.s2": {
+    "hash": "76e352a15b24249c"
+  },
+  "risks-20261130-02": {
+    "hash": "bdec487df6dbb1bb"
+  },
+  "risks-20261130-02.c1": {
+    "hash": "2c244ca9a3a2d503"
+  },
+  "risks-20261130-02.s1": {
+    "hash": "771081d1daf77741"
+  },
+  "risks-20261130-02.s2": {
+    "hash": "22fbb4094c08c959"
+  },
+  "risks-20261130-03": {
+    "hash": "d45eb62b9bbd2d94"
+  },
+  "risks-20261130-03.c1": {
+    "hash": "237d02896a6115e5"
+  },
+  "risks-20261130-03.s1": {
+    "hash": "745c6ec62d1f9871"
+  },
+  "risks-20261130-03.s2": {
+    "hash": "f8b5ea8d53658182"
+  },
+  "risks-20261130-04": {
+    "hash": "7eb15421f2a148c3"
+  },
+  "risks-20261130-04.c1": {
+    "hash": "162aea3117aaf431"
+  },
+  "risks-20261130-05": {
+    "hash": "ba6a9ac41f50e4b7"
+  },
+  "risks-20261130-05.c1": {
+    "hash": "b88eb6cfa946b23d"
+  },
+  "risks-20261130-05.s1": {
+    "hash": "dbf0cc07af38fa3f"
+  },
+  "risks-20261130-05.s2": {
+    "hash": "e6d2b88cd9f8a0f1"
+  },
+  "risks-20261130-05.s3": {
+    "hash": "0e21fd9f86a56f5c"
+  },
   "smalltalk-20261129-01": {
     "hash": "25796bb9c38990d4"
   },
