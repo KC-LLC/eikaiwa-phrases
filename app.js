@@ -23,7 +23,7 @@
     unlock: 'eikaiwa.unlock',
     srs: 'eikaiwa.srs',
   };
-  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false };
+  const DEFAULT_SETTINGS = { speed: 1, voiceURI: '', dlgShowJa: true, dlgHideMine: false, monoHide: false };
   // Playback speeds offered for the model audio.
   const SPEEDS = [0.75, 1, 1.25, 1.5, 1.75];
 
@@ -173,6 +173,7 @@
     current: -1,
     revealed: new Set(),
     closedGroups: new Set(), // names of groups folded in the list, for this visit only
+    openIds: { dialogue: null, monologue: null }, // the script left open on each of the two tabs
   };
 
   const state = {
@@ -187,6 +188,7 @@
     if (typeof s.voiceURI === 'string') out.voiceURI = s.voiceURI;
     if (typeof s.dlgShowJa === 'boolean') out.dlgShowJa = s.dlgShowJa;
     if (typeof s.dlgHideMine === 'boolean') out.dlgHideMine = s.dlgHideMine;
+    if (typeof s.monoHide === 'boolean') out.monoHide = s.monoHide;
     return out;
   }
 
@@ -421,7 +423,9 @@
         words.push({ en: wen, ja: wja, ex: str(w.ex), exJa: str(w.exJa), key: `w:${norm(wen)}`, enKey: extraKey(id, 'w', k + 1), exKey: extraKey(id, 'x', k + 1) });
       });
       seen.add(id);
-      list.push({ id, group: str(raw.group), title: str(raw.title) || id, me, lines, words });
+      // kind "monologue": a script I recite alone (独り言). It is listed on its own tab; everything else is a dialogue.
+      const kind = str(raw.kind) === 'monologue' ? 'monologue' : 'dialogue';
+      list.push({ id, kind, group: str(raw.group), title: str(raw.title) || id, me, lines, words });
     });
     return { list, warnings, error: '' };
   }
@@ -854,7 +858,24 @@
 
   // ---------- Dialogues (reading aloud / role-play) ----------
 
-  const currentDialogue = () => dialogues.find((d) => d.id === dlg.id) || null;
+  // The 会話 tab and the 独り言 tab share this view. 独り言 lists the scripts with kind "monologue":
+  // a passage of about a minute on one topic (お題), which I recite from memory. Every line is mine, and a line is one paragraph.
+  const isScriptView = (view) => view === 'dialogues' || view === 'monologues';
+  const kindOfView = (view) => (view === 'monologues' ? 'monologue' : 'dialogue');
+  const isMono = () => state.view === 'monologues';
+  const shownDialogues = () => dialogues.filter((d) => d.kind === kindOfView(state.view));
+  // The setting that hides my lines: each tab has its own.
+  const hideKey = () => (isMono() ? 'monoHide' : 'dlgHideMine');
+  // How long a passage is, for the list: the number of words, and the minutes it takes to say at a learner's pace.
+  const WORDS_PER_MINUTE = 120;
+  function passageLength(d) {
+    const words = d.lines.reduce((n, l) => n + l.en.split(/\s+/).filter(Boolean).length, 0);
+    const half = Math.max(1, Math.round((words / WORDS_PER_MINUTE) * 2));
+    const time = half === 1 ? '30秒' : half % 2 ? `${(half - 1) / 2 ? `${(half - 1) / 2}分` : ''}30秒` : `${half / 2}分`;
+    return `${words}語・読むと約${time}`;
+  }
+
+  const currentDialogue = () => shownDialogues().find((d) => d.id === dlg.id) || null;
   // "group title" for places that show one dialogue on its own (the header and the AI prompt).
   const fullTitle = (d) => (d.group ? `${d.group} ${d.title}` : d.title);
 
@@ -863,7 +884,7 @@
   function dialogueGroups() {
     const out = [];
     const byName = new Map();
-    for (const d of dialogues) {
+    for (const d of shownDialogues()) {
       if (!d.group) {
         out.push({ name: '', items: [d] });
       } else if (byName.has(d.group)) {
@@ -877,7 +898,7 @@
     return out;
   }
   const isMine = (d, i) => d.lines[i].speaker === d.me;
-  const isHiddenMine = (d, i) => settings.dlgHideMine && isMine(d, i) && !dlg.revealed.has(i);
+  const isHiddenMine = (d, i) => settings[hideKey()] && isMine(d, i) && !dlg.revealed.has(i);
 
   // Must be called synchronously from a tap for the first line: play() happens before any await.
   async function playDialogueLine(d, i) {
@@ -994,6 +1015,24 @@
     let en;
     if (hidden) {
       en = h('button', { type: 'button', class: 'line-hidden', onclick: () => { dlg.revealed.add(i); replaceLine(d, i); } }, '英語を見る');
+    } else if (sentences.length && d.kind === 'monologue') {
+      // 独り言 is a passage: the sentences run on as one paragraph, and a press on a sentence plays just that one.
+      en = h('p', { class: 'line-en passage', lang: 'en' },
+        sentences.flatMap((text, n) => [
+          n ? ' ' : null,
+          h('span', {
+            class: 'passage-sentence',
+            role: 'button',
+            tabindex: '0',
+            onclick: () => playSingleSentence(i, n),
+            onkeydown: (e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              playSingleSentence(i, n);
+            },
+          }, text),
+        ]),
+      );
     } else if (sentences.length) {
       // Two or more sentences: one row each, with a button that plays just that sentence.
       en = h('div', { class: 'line-en line-sentences' },
@@ -1007,9 +1046,11 @@
     } else {
       en = h('p', { class: 'line-en', lang: 'en' }, line.en);
     }
-    return h('li', { class: `line ${mine ? 'line-me' : 'line-partner'}${i === dlg.current ? ' is-current' : ''}`, 'data-index': i },
+    // 独り言: every line is a paragraph of mine, so it runs the full width and shows its place instead of the speaker.
+    const side = d.kind === 'monologue' ? 'line-mono' : mine ? 'line-me' : 'line-partner';
+    return h('li', { class: `line ${side}${i === dlg.current ? ' is-current' : ''}`, 'data-index': i },
       h('div', { class: 'line-head' },
-        h('span', { class: 'line-speaker' }, line.speaker),
+        h('span', { class: 'line-speaker' }, d.kind === 'monologue' ? `${i + 1} / ${d.lines.length}` : line.speaker),
         h('button', { type: 'button', class: 'line-play', 'aria-label': `${i + 1}行目を聞く`, onclick: () => playSingleLine(i) }, icon('play')),
       ),
       en,
@@ -1285,7 +1326,7 @@
     }
     const total = new Set(groups.flatMap((d) => d.words.map((w) => w.key))).size;
     body.replaceChildren(
-      h('p', { class: 'hint' }, `会話に出てきた単語 ${total}語。「復習」タブで、フレーズと一緒に覚えられます。`),
+      h('p', { class: 'hint' }, `会話と独り言に出てきた単語 ${total}語。「復習」タブで、フレーズと一緒に覚えられます。`),
       ...groups.map((d) =>
         h('section', { class: 'scene-group' },
           h('h2', null, fullTitle(d), h('small', null, `${d.words.length}語`)),
@@ -1324,7 +1365,7 @@
     input.addEventListener('change', () => {
       settings[key] = invert ? !input.checked : input.checked;
       saveSettings();
-      if (key === 'dlgHideMine') dlg.revealed.clear();
+      if (key === 'dlgHideMine' || key === 'monoHide') dlg.revealed.clear();
       stopDialogue();
       renderDialogues();
     });
@@ -1453,18 +1494,23 @@
     const d = currentDialogue();
     if (!d) {
       dlg.id = null;
-      const panel = h('section', { class: 'panel' }, h('h2', null, '会話の台本'));
-      if (!dialogues.length) {
-        panel.append(h('p', null, '台本がありません。dialogues.json に会話を足してください。'));
+      const mono = isMono();
+      const panel = h('section', { class: 'panel' }, h('h2', null, mono ? '独り言のお題' : '会話の台本'));
+      if (!shownDialogues().length) {
+        panel.append(h('p', null, mono
+          ? 'お題がありません。dialogues.json に "kind": "monologue" の台本を足してください。'
+          : '台本がありません。dialogues.json に会話を足してください。'));
       } else {
-        panel.append(h('p', { class: 'hint' }, '選ぶと、1行ずつ聞いたり、通して聞きながら音読したりできます。'));
+        panel.append(h('p', { class: 'hint' }, mono
+          ? 'お題ごとに、1分くらいの英語の文章を暗誦します。聞いて音読し、言えるようになったら「英語を隠す」で何も見ずに言います。'
+          : '選ぶと、1行ずつ聞いたり、通して聞きながら音読したりできます。'));
         const itemList = (items) =>
           h('ul', { class: 'dialogue-list' },
             items.map((item) =>
               h('li', null,
                 h('button', { type: 'button', class: 'dialogue-item', onclick: () => openDialogue(item.id) },
                   h('span', { class: 'dialogue-title' }, item.title),
-                  h('span', { class: 'dialogue-meta' }, `${item.lines.length}行・自分：${item.me || '未設定'}`),
+                  h('span', { class: 'dialogue-meta' }, mono ? passageLength(item) : `${item.lines.length}行・自分：${item.me || '未設定'}`),
                 ),
               ),
             ),
@@ -1492,24 +1538,29 @@
         h('p', { class: 'goal-ja' }, GOAL.ja),
         h('p', { class: 'goal-en', lang: 'en' }, GOAL.en),
       );
-      body.replaceChildren(goal, panel);
+      // The goal sits above the conversations only.
+      body.replaceChildren(...(mono ? [panel] : [goal, panel]));
       renderDialogueBar();
       return;
     }
 
-    body.replaceChildren(
+    const mono = d.kind === 'monologue';
+
+    const parts = [
       h('div', { class: 'dialogue-head' },
         h('button', { type: 'button', class: 'btn btn-back', onclick: closeDialogue }, '← 一覧'),
-        h('h2', null, d.group ? h('small', { class: 'dialogue-head-group' }, d.group) : null, d.title),
+        h('h2', null, d.group || mono ? h('small', { class: 'dialogue-head-group' }, d.group || 'お題') : null, d.title),
       ),
       h('div', { class: 'dialogue-options' },
         toggleOption('英語だけ', 'dlgShowJa', true),
-        toggleOption('自分のセリフを隠す', 'dlgHideMine'),
+        mono ? toggleOption('英語を隠す', 'monoHide') : toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
       ),
-      promptBox(d),
-      h('ol', { class: 'script' }, d.lines.map((_, i) => renderLine(d, i))),
-    );
+      // The AI role-play prompt needs a partner, so 独り言 has none.
+      mono ? h('p', { class: 'hint' }, '文を押すとその文だけ、▶ で段落ごとに聞けます。') : promptBox(d),
+      h('ol', { class: mono ? 'script script-mono' : 'script' }, d.lines.map((_, i) => renderLine(d, i))),
+    ];
+    body.replaceChildren(...parts.filter(Boolean));
     renderDialogueBar();
   }
 
@@ -1523,7 +1574,9 @@
     const items = [];
     if (dlg.phase === 'waiting') {
       items.push(
-        h('p', { class: 'status-line' }, 'あなたの番です。英語で言ってから「答えを見る」を押してください'),
+        h('p', { class: 'status-line' }, d.kind === 'monologue'
+          ? 'この段落を英語で言ってから「答えを見る」'
+          : 'あなたの番です。英語で言ってから「答えを見る」を押してください'),
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: stopDialogue }, '止める'),
           h('button', { type: 'button', class: 'btn btn-primary', onclick: revealMyLine }, '答えを見る'),
@@ -1542,12 +1595,13 @@
       );
     } else if (dlg.phase === 'playing' || dlg.phase === 'single') {
       items.push(h('button', { type: 'button', class: 'btn btn-primary', onclick: stopDialogue }, icon('stop'), '止める'));
-    } else if (settings.dlgHideMine) {
+    } else if (settings[hideKey()]) {
       // My lines are hidden: listen to the whole dialogue without a stop, or practise with a stop at each of my turns.
+      // In 独り言 every line is mine, so it stops at every paragraph: say it from memory, then check it.
       items.push(
         h('div', { class: 'row' },
           h('button', { type: 'button', class: 'btn', onclick: () => runDialogue(0, true) }, icon('play'), '通して聞く'),
-          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, '自分の番で止まる'),
+          h('button', { type: 'button', class: 'btn btn-primary', onclick: () => runDialogue(0) }, d.kind === 'monologue' ? '段落ごとに暗誦する' : '自分の番で止まる'),
         ),
       );
     } else {
@@ -1620,7 +1674,8 @@
     const speechText = !('speechSynthesis' in window) ? '使えません' : voice ? voice.name : '既定の英語の声';
     const items = [
       ['フレーズ', loaded ? `${cards.length}個` : '–'],
-      ['会話', `${dialogues.length}本`],
+      ['会話', `${dialogues.filter((d) => d.kind === 'dialogue').length}本`],
+      ['独り言', `${dialogues.filter((d) => d.kind === 'monologue').length}本`],
       ['音声ファイル', loaded ? `${withAudio}個（ないものは読み上げ機能で再生）` : '–'],
       ['読み上げの声', speechText],
       ['設定の保存', storageOk ? 'このブラウザに保存しています' : '保存できません'],
@@ -1632,16 +1687,27 @@
 
   function showView(view) {
     if (view === state.view) return;
+    // 会話 and 独り言 share one view: remember which script was open on the tab being left.
+    if (isScriptView(state.view)) dlg.openIds[kindOfView(state.view)] = dlg.id;
     state.view = view;
     for (const t of document.querySelectorAll('.tab')) {
       if (t.dataset.view === view) t.setAttribute('aria-current', 'page');
       else t.removeAttribute('aria-current');
     }
-    for (const name of ['dialogues', 'review', 'list', 'words', 'settings']) $(`#view-${name}`).hidden = name !== view;
+    const shown = isScriptView(view) ? 'dialogues' : view;
+    for (const name of ['dialogues', 'review', 'list', 'words', 'settings']) $(`#view-${name}`).hidden = name !== shown;
     stopPlayback();
     dlg.phase = 'idle';
     dlg.current = -1;
-    if (view === 'dialogues') renderDialogues();
+    if (isScriptView(view)) {
+      const id = dlg.openIds[kindOfView(view)];
+      if (id !== dlg.id) {
+        dlg.id = id;
+        dlg.revealed.clear();
+      }
+      $('#view-dialogues').setAttribute('aria-label', view === 'monologues' ? '独り言' : '会話');
+      renderDialogues();
+    }
     if (view === 'list') renderList();
     if (view === 'review') { rv.active = false; rv.done = 0; renderReview(); }
     if (view === 'words') renderWords();
@@ -1772,7 +1838,7 @@
         if (dlg.phase === 'playing' || dlg.phase === 'single') {
           dlg.phase = 'idle';
           dlg.current = -1;
-          if (state.view === 'dialogues') renderDialogues();
+          if (isScriptView(state.view)) renderDialogues();
         }
       }
     });
@@ -1793,7 +1859,7 @@
       dialogueWarnings = result.warnings;
       dialogueError = result.error;
       dialogueManifest = m;
-      if (state.view === 'dialogues') renderDialogues();
+      if (isScriptView(state.view)) renderDialogues();
       if (state.view === 'words') renderWords();
       if (state.view === 'review' && !rv.active) renderReview();
     });

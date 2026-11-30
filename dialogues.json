@@ -717,5 +717,262 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mono-self-intro-20261130",
+    "kind": "monologue",
+    "title": "自己紹介",
+    "me": "吉本さん",
+    "words": [
+      {
+        "en": "work with ~",
+        "ja": "〜を扱う、〜を相手に仕事をする",
+        "ex": "We mainly work with first-time buyers.",
+        "exJa": "私たちはおもに、初めて家を買う人を相手にしています。"
+      },
+      {
+        "en": "go on the market",
+        "ja": "売りに出る",
+        "ex": "The house went on the market last week.",
+        "exJa": "その家は先週、売りに出ました。"
+      },
+      {
+        "en": "let me know",
+        "ja": "知らせてください、言ってください",
+        "ex": "Let me know if you'd like to see the house.",
+        "exJa": "その家を見たくなったら言ってください。"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "吉本さん",
+        "en": "Hi, I'm Yoshimoto. I'm a licensed real estate agent in Kagawa, Japan. I was born and raised here.",
+        "ja": "こんにちは、吉本です。日本の香川県で、資格を持って不動産エージェントをしています。生まれも育ちもここです。",
+        "grammar": [
+          "a licensed real estate agent：「資格を持った不動産エージェント」。licensed は「免許・資格のある」。宅建士のことは、こう言えば伝わる",
+          "in Kagawa, Japan：場所は小さいほうから先に言う",
+          "born and raised here：「ここで生まれ育った」。born and raised は決まった言い方"
+        ],
+        "sounds": [
+          "licensed real：licensed の最後の t の音は止めるだけ（脱落）",
+          "agent in → エイジェンティン：t と in がつながる（連結）",
+          "born and raised → ボーナンレイズド：n と and がつながり、and の d は言わない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I worked in Tokyo as a web developer for about ten years. Then I moved back to Kagawa and started working in real estate.",
+        "ja": "東京で10年ほど、ウェブ開発の仕事をしていました。その後、香川に戻って不動産の仕事を始めました。",
+        "grammar": [
+          "worked in Tokyo as a web developer：「東京でウェブ開発者として働いていた」。as ~ は「〜として」。英語では web engineer より web developer がふつう",
+          "for about ten years：「10年ほど」",
+          "moved back to ~：「〜に戻った」",
+          "started working in real estate：「不動産の仕事を始めた」。work in ~ は「〜の業界で働く」"
+        ],
+        "sounds": [
+          "worked in → ワークティン：t の音と in がつながる（連結）",
+          "as a → アザ：s と a がつながる（連結）",
+          "moved back：moved の d は止めるだけ（脱落）",
+          "started working → スターリッド：started の最初の t は軽いラ行の音になり、最後の d は止めるだけ（フラップT・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I mainly work with old and vacant houses. A lot of them are inherited, and the owners often live far away. So I visit the homes and contact the owners myself. That way, I sometimes hear about properties before they go on the market.",
+        "ja": "おもに古い家や空き家を扱っています。相続された家が多くて、所有者は遠くに住んでいることがよくあります。なので、私が家を訪ねて、自分で所有者に連絡を取っています。そうすると、売りに出る前の物件の話を聞けることがあるんです。",
+        "grammar": [
+          "I mainly work with ~：「おもに〜を扱っています」。work with は「〜を相手に仕事をする」",
+          "A lot of them are inherited：「その多くは相続されたものです」。話すときは many より a lot of をよく使う",
+          "contact the owners myself：「自分で所有者に連絡を取る」。contact のあとに to は付けない。myself は「人に任せず自分で」",
+          "That way, ~：「そうすると〜」。前に言ったやり方の結果を言う",
+          "before they go on the market：「売りに出る前に」"
+        ],
+        "sounds": [
+          "work with old and → ワークウィゾウルダン：with と old、old と and がつながり、and の d は言わない（連結・脱落）",
+          "A lot of them → アラロヴェム：t が軽いラ行の音になり、of は弱く短く言う（フラップT・弱形）",
+          "hear about → ヒアラバウト：r と about がつながる（連結）",
+          "on the market：the は弱く短く言う。market の最後の t は止めるだけ（弱形・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Basically, my job is to connect people with land and homes here. My goal is to help overseas buyers find property around the Seto Inland Sea. So if you have any questions about buying property in Japan, just let me know.",
+        "ja": "ひとことで言うと、私の仕事は、ここの土地や家と人をつなぐことです。目標は、海外の買主が瀬戸内海のまわりで不動産を見つけるお手伝いをすることです。なので、日本で不動産を買うことについて質問があれば、いつでも言ってください。",
+        "grammar": [
+          "Basically, ~：「ひとことで言うと〜」。話をまとめるときの、話し言葉の前置き",
+          "connect people with ~：「人と〜をつなぐ」",
+          "help overseas buyers find property：「海外の買主が不動産を見つけるのを手伝う」。help 人 のあとは、動詞のもとの形",
+          "just let me know：「いつでも言ってください」。仕事でもよく使う、気軽でていねいな言い方"
+        ],
+        "sounds": [
+          "job is → ジョビズ：b と is がつながる（連結）",
+          "land and homes → ランダンホウムズ：d と and がつながり、and の d は言わない（連結・脱落）",
+          "find property：find の d は止めるだけ（脱落）",
+          "let me → レッミー：let の t は止めるだけ（脱落）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mono-kagawa-20261130",
+    "kind": "monologue",
+    "title": "香川を紹介する",
+    "me": "吉本さん",
+    "words": [
+      {
+        "en": "prefecture",
+        "ja": "県",
+        "ex": "Okayama is the prefecture just north of Kagawa, across the sea.",
+        "exJa": "岡山は、海をはさんで香川のすぐ北にある県です。"
+      },
+      {
+        "en": "be famous for ~",
+        "ja": "〜で有名だ",
+        "ex": "Okayama is famous for its peaches.",
+        "exJa": "岡山は桃で有名です。"
+      },
+      {
+        "en": "property prices",
+        "ja": "不動産の値段",
+        "ex": "Property prices are rising in this area.",
+        "exJa": "この地域では不動産の値段が上がっています。"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "吉本さん",
+        "en": "Kagawa is the smallest prefecture in Japan. It's on the island of Shikoku, and it faces the Seto Inland Sea. Takamatsu, the main city, is about an hour from Okayama by train.",
+        "ja": "香川は、日本でいちばん小さい県です。四国にあって、瀬戸内海に面しています。中心の街の高松は、岡山から電車で1時間ほどです。",
+        "grammar": [
+          "the smallest ~ in ...：「…でいちばん小さい〜」",
+          "on the island of Shikoku：「四国という島に」。島には on を使う",
+          "it faces ~：「〜に面している」。face は動詞で「〜の方を向く」",
+          "Takamatsu, the main city, ~：「中心の街である高松は」。コンマではさんで、前の名前に説明を足す",
+          "by train：「電車で」。by のあとに a や the は付けない"
+        ],
+        "sounds": [
+          "smallest prefecture：smallest の t は止めるだけ（脱落）",
+          "island of → アイランダヴ：d と of がつながり、of は弱く短く言う（連結・弱形）",
+          "is about an hour → イザバウタナワ：s と about、t と an、n と hour がつながる。hour の h は読まない（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "The weather is mild, and it doesn't rain much. Kagawa is famous for udon noodles, and there are good udon restaurants everywhere. You can also take a ferry to art islands like Naoshima. They attract visitors from all over the world.",
+        "ja": "気候は穏やかで、雨はあまり降りません。香川はうどんで有名で、おいしいうどん屋がどこにでもあります。直島のようなアートの島へは、フェリーで行けます。その島々には、世界中から人が訪れます。",
+        "grammar": [
+          "it doesn't rain much：「雨はあまり降らない」。天気のことは it で言う",
+          "is famous for ~：「〜で有名です」",
+          "udon restaurants：「うどん屋」。食べる店は shop ではなく restaurant と言う",
+          "take a ferry to ~：「フェリーで〜に行く」",
+          "attract visitors from all over the world：「世界中から人を集めている」。attract は「引きつける」"
+        ],
+        "sounds": [
+          "weather is → ウェザリズ：r と is がつながる（連結）",
+          "doesn't rain：doesn't の t は止めるだけ（脱落）",
+          "take a → テイカ：k と a がつながる（連結）",
+          "from all over → フロモーロウヴァ：m と all、l と over がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Property prices here are much lower than in Tokyo or Osaka. So you get more space for your money. That's why some overseas buyers want a second home or a vacation rental here.",
+        "ja": "ここの不動産の値段は、東京や大阪よりずっと安いです。そのため、同じお金でもっと広い物件が手に入ります。だから、ここでセカンドハウスや旅行者に貸す家を持ちたいという海外の買主もいます。",
+        "grammar": [
+          "Property prices：「不動産の値段」",
+          "much lower than in Tokyo：「東京よりずっと安い」。値段（price）には cheap ではなく low を使う。much は lower を強める",
+          "you get more space for your money：「同じお金でもっと広い物件が手に入る」。more ~ for your money はよく使う言い方",
+          "That's why ~：「だから〜」",
+          "a vacation rental：「旅行者に貸す家」。日本の民泊に近い"
+        ],
+        "sounds": [
+          "prices here are：here と are をなめらかにつなぐ（連結）",
+          "than in → ザニン：than は弱く短く言い、n と in がつながる（弱形・連結）",
+          "for your：for と your は弱く短く言う（弱形）",
+          "want a → ウォンタ：t と a がつながる（連結）",
+          "second home：second の d は止めるだけ（脱落）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mono-old-house-20261130",
+    "kind": "monologue",
+    "title": "古い家を紹介する",
+    "me": "吉本さん",
+    "words": [
+      {
+        "en": "lot",
+        "ja": "敷地、区画（家を建てる一区切りの土地）",
+        "ex": "The lot next door is for sale too.",
+        "exJa": "となりの土地も売りに出ています。"
+      },
+      {
+        "en": "as-is",
+        "ja": "現状のまま（直さずにそのまま）",
+        "ex": "The seller wants to sell the house as-is.",
+        "exJa": "売主は、家を現状のままで売りたいと考えています。"
+      },
+      {
+        "en": "home inspection",
+        "ja": "建物の検査（インスペクション）",
+        "ex": "We can arrange a home inspection before you decide.",
+        "exJa": "お決めになる前に、建物の検査を手配できます。"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "吉本さん",
+        "en": "This is a two-story wooden house built in 1980. It has four bedrooms and a small garden. It's been vacant for about five years.",
+        "ja": "これは1980年に建てられた、木造2階建ての家です。寝室が4つと、小さな庭があります。5年ほど空き家になっています。",
+        "grammar": [
+          "a two-story wooden house built in 1980：「1980年に建てられた木造2階建ての家」。two-story が house を前から、built in 1980 が後ろから説明する。1980 は nineteen eighty と読む",
+          "It has four bedrooms：間取りは、寝室の数で言うのがふつう",
+          "It's been vacant for ~：「〜の間ずっと空き家です」。It's は It has。前から今まで続いていることを言う形"
+        ],
+        "sounds": [
+          "This is a → ディスィザ：s と is、s と a がつながる（連結）",
+          "built in → ビルティン：t と in がつながる（連結）",
+          "vacant for：vacant の t は止めるだけ。for は弱く短く言う（脱落・弱形）",
+          "for about → フォラバウト：r と about がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "The structure looks solid, but the kitchen and bathroom need to be updated. It was built before the current earthquake standards. I'd recommend a home inspection before you decide.",
+        "ja": "構造はしっかりしているように見えますが、キッチンと浴室は新しくする必要があります。今の耐震基準ができる前に建てられています。お決めになる前に、建物の検査をおすすめします。",
+        "grammar": [
+          "looks solid：「しっかりしているように見える」。言い切らない言い方",
+          "need to be updated：「新しくする必要がある」",
+          "before the current earthquake standards：「今の耐震基準より前に」。日本では1981年6月に基準が厳しくなり、それより前に建築確認を受けた建物は「旧耐震」と呼ばれる",
+          "I'd recommend ~：「〜をおすすめします」。I'd は I would。I recommend より柔らかい",
+          "a home inspection：「建物の検査」。専門家に家の状態を見てもらうこと"
+        ],
+        "sounds": [
+          "but the：but の t は止めるだけ。the は弱く短く言う（脱落・弱形）",
+          "kitchen and → キッチナン：n と and がつながり、and の d は言わない（連結・脱落）",
+          "need to be：to は弱く短く言う（弱形）",
+          "recommend a → レコメンダ：d と a がつながる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "The lot is about 200 square meters. It has legal road access, so you can rebuild in the future. It's being sold as-is, so you'll need to budget for renovations. The price is low because the house is old, but the location is good.",
+        "ja": "土地は約200㎡です。法律上の道路にきちんと接しているので、将来建て替えることができます。現状のままでの引き渡しなので、リフォームの費用を見込んでおく必要があります。家が古いので値段は安いですが、場所はいいです。",
+        "grammar": [
+          "The lot：「敷地」",
+          "legal road access：「法律で認められた道路に接していること」。これがあるので建て替えができる。再建築不可の反対",
+          "sold as-is：「現状のままで売る」。売主が直さずに、そのままの状態で売ること",
+          "you'll need to ~：「〜する必要があります」",
+          "budget for ~：「〜の費用を見込む」。budget は動詞でも使う"
+        ],
+        "sounds": [
+          "lot is about → ラリザバウト：t が軽いラ行の音になり、is、about とつながる（フラップT・連結）",
+          "road access → ロウダクセス：d と access がつながる（連結）",
+          "sold as-is → ソウルダズィズ：d と as、s と is がつながる（連結）",
+          "need to：to は弱く短く言う（弱形）"
+        ]
+      }
+    ]
   }
 ]

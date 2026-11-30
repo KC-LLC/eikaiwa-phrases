@@ -170,9 +170,10 @@ body.locked main { display: none; }
 
 }
 
+/* タブが6つ並ぶので、いちばん狭い画面では字と間を少し詰める。 */
 @media (max-width: 340px) {
   .appbar { padding-left: 8px; padding-right: 8px; }
-  .tab { padding: 0 6px; }
+  .tab { padding: 0 5px; min-width: 40px; font-size: 0.875rem; }
 }
 
 /* ---------- Layout ---------- */
@@ -621,6 +622,25 @@ legend {
   border-color: transparent;
   background: var(--accent-soft);
 }
+
+/* 独り言は1分くらいの長文なので、段落をひと続きの紙のように並べる。 */
+.script-mono {
+  gap: 0;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.script-mono .line { max-width: none; border: 0; border-radius: 0; background: transparent; }
+.script-mono .line + .line { border-top: 1px solid var(--line); }
+.script-mono .line.is-current { outline-offset: -3px; }
+
+/* 文はつなげて段落にし、押した文だけ聞けるようにする。 */
+.line-en.passage { font-size: 1.125rem; font-weight: 400; line-height: 1.65; }
+.passage-sentence { border-radius: 4px; cursor: pointer; }
+.passage-sentence:hover, .passage-sentence:focus-visible { background: var(--accent-soft); }
+.passage-sentence:active { background: var(--accent-soft); }
 
 .line.is-current { outline: 3px solid var(--accent); outline-offset: 1px; }
 
