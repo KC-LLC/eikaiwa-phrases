@@ -62,6 +62,30 @@
         "ja": "人口減少",
         "ex": "Population decline is a big problem in rural Japan.",
         "exJa": "日本の地方では人口減少が大きな問題です。"
+      },
+      {
+        "en": "Nobody lives there.",
+        "ja": "（そこには）誰も住んでいません",
+        "ex": "A lot of them are inherited, and nobody lives there.",
+        "exJa": "多くは相続されたもので、誰も住んでいません。"
+      },
+      {
+        "en": "empty",
+        "ja": "（家が）空いている",
+        "ex": "Why are they empty?",
+        "exJa": "どうして空いているんですか？"
+      },
+      {
+        "en": "Have you worked with any overseas clients before?",
+        "ja": "これまでに海外のお客さんと仕事をしたことはありますか？",
+        "ex": "Have you been to Kagawa before?",
+        "exJa": "これまでに香川に来たことはありますか？"
+      },
+      {
+        "en": "not yet",
+        "ja": "まだです",
+        "ex": "No, not yet. But I'd like to.",
+        "exJa": "いいえ、まだです。でも、やってみたいです。"
       }
     ],
     "lines": [
