@@ -214,5 +214,136 @@
     ],
     "term": null,
     "notes": "言い間違えたと気づいたら、すぐこう言えばいい。"
+  },
+  {
+    "id": "risks-20261130-01",
+    "scene": "risks",
+    "type": "speak",
+    "ja": "日本では、土地は用途地域に分けられています。地域ごとに、住宅・店舗・工場など建てられる建物の種類が決まっています。",
+    "en": "In Japan, land is divided into zoning districts. Each zone sets what kinds of buildings are allowed, like homes, shops, or factories.",
+    "chunks": [
+      {
+        "en": "Each ... sets what kinds of ... are allowed.",
+        "ja": "…ごとに、どんな…が認められるかが決まっています",
+        "ex": "Each landlord sets what kinds of pets are allowed.",
+        "exJa": "大家さんごとに、飼えるペットの種類が決まっています。"
+      }
+    ],
+    "stress": "In jaPAN, LAND is diVIDed into ZONing DIStricts. EACH ZONE SETS what KINDS of BUILDings are alLOWED, like HOMES, SHOPS, or FACtories.",
+    "sounds": [
+      "divided into → ディヴァイディディントゥ：d と into がつながる（連結）",
+      "kinds of → カインゾヴ：s と of がつながり、of は弱く短く言う（連結・弱形）"
+    ],
+    "term": {
+      "ja": "用途地域",
+      "en": "zoning district"
+    },
+    "notes": "zone は「地域」。zoning は英語圏でもふつうに通じる言葉。住居系・商業系・工業系で建てられるものが変わる、と言い添えるとわかりやすい。"
+  },
+  {
+    "id": "risks-20261130-02",
+    "scene": "risks",
+    "type": "speak",
+    "ja": "建ぺい率は、敷地のうち建物で覆っていい割合です。たとえば60%なら、100㎡の土地に建物の床面積（建築面積）60㎡まで建てられます。",
+    "en": "The building coverage ratio is how much of the lot the building can cover. For example, at 60 percent, a 100-square-meter lot can have a building footprint of up to 60 square meters.",
+    "chunks": [
+      {
+        "en": "For example, at ..., ...",
+        "ja": "たとえば…なら、…",
+        "ex": "For example, at this price, you can get a three-bedroom house.",
+        "exJa": "たとえばこの値段なら、3LDKの家が買えます。"
+      }
+    ],
+    "stress": "The BUILDing coverage RAtio is HOW MUCH of the LOT the BUILDing can COVer. for exAMple, at SIXty perCENT, a HUNdred-square-meter LOT can have a BUILDing FOOTprint of up to SIXty square METers.",
+    "sounds": [
+      "much of the → マチョヴザ：ch と of がつながり、of と the は弱く短く言う（連結・弱形）",
+      "lot the：lot の t は止めるだけ（脱落）",
+      "up to → アップトゥ：to は弱く短く言う（弱形）"
+    ],
+    "term": {
+      "ja": "建ぺい率",
+      "en": "building coverage ratio"
+    },
+    "notes": "footprint は「建物が地面に占める面積」＝建築面積。lot は「敷地・区画」。"
+  },
+  {
+    "id": "risks-20261130-03",
+    "scene": "risks",
+    "type": "speak",
+    "ja": "容積率は、建物の延べ床面積の上限です。200%なら、100㎡の土地に合計200㎡まで建てられます。",
+    "en": "The floor area ratio limits the total floor area of the building. At 200 percent, a 100-square-meter lot can have up to 200 square meters of floor space in total.",
+    "chunks": [
+      {
+        "en": "... limits the total ... of ...",
+        "ja": "…は…の合計の上限を決めています",
+        "ex": "The bank limits the total amount of the loan.",
+        "exJa": "銀行が借入額の合計の上限を決めています。"
+      }
+    ],
+    "stress": "The FLOOR AREa RAtio LIMits the TOtal FLOOR AREa of the BUILDing. at TWO HUNdred perCENT, a HUNdred-square-meter LOT can have up to TWO HUNdred square METers of FLOOR SPACE in TOtal.",
+    "sounds": [
+      "limits the：s と the の間はなめらかにつなぐ（連結）",
+      "total → トウラル：母音にはさまれた t が軽いラ行の音になる（フラップT）",
+      "up to → アップトゥ：to は弱く短く言う（弱形）"
+    ],
+    "term": {
+      "ja": "容積率",
+      "en": "floor area ratio (FAR)"
+    },
+    "notes": "FAR（エフエーアール）と略して言う人も多い。2階建てなら1階と2階の床面積の合計で考える、と言い添えるとわかりやすい。"
+  },
+  {
+    "id": "risks-20261130-04",
+    "scene": "risks",
+    "type": "speak",
+    "ja": "家を建てるには、幅4m以上の道路に2m以上接している必要があります。",
+    "en": "To build a house, the lot needs at least two meters of frontage on a road that's at least four meters wide.",
+    "chunks": [
+      {
+        "en": "To ..., the lot needs ...",
+        "ja": "…するには、敷地に…が必要です",
+        "ex": "To get a loan, the lot needs proper road access.",
+        "exJa": "ローンを組むには、敷地にちゃんとした道路の接道が必要です。"
+      }
+    ],
+    "stress": "To BUILD a HOUSE, the LOT NEEDS at LEAST TWO METers of FRONTage on a ROAD that's at LEAST FOUR meters WIDE.",
+    "sounds": [
+      "build a → ビルダ：d と a がつながる（連結）",
+      "at least → アッリースト：at の t は止めるだけ（脱落）",
+      "road that's：road の d は止めるだけ（脱落）"
+    ],
+    "term": {
+      "ja": "接道義務",
+      "en": "road frontage requirement"
+    },
+    "notes": "frontage は「道路に面している長さ」。ここで言う道路は建築基準法上の道路のこと。相手に聞かれたら a legally recognized road と言い添える。"
+  },
+  {
+    "id": "risks-20261130-05",
+    "scene": "risks",
+    "type": "speak",
+    "ja": "この物件は道路の条件を満たしていません。なので、家を壊すと新しく建てられません。ただ、一定の範囲ならリフォームはできることが多いです。",
+    "en": "This property doesn't meet the road requirement. So if you tear down the house, you can't build a new one. But you can usually still renovate it, within certain limits.",
+    "alt": "Because it doesn't meet the road access requirement, the house can't be rebuilt once it's demolished.",
+    "chunks": [
+      {
+        "en": "If you ..., you can't ...",
+        "ja": "…すると、…できません",
+        "ex": "If you miss the deadline, you can't apply this year.",
+        "exJa": "締め切りを過ぎると、今年は申し込めません。"
+      }
+    ],
+    "stress": "THIS PROPerty DOESn't MEET the ROAD reQUIREment. SO if you TEAR DOWN the HOUSE, you CAN'T build a NEW one. but you can USually STILL RENovate it, within CERtain LIMits.",
+    "sounds": [
+      "doesn't meet：doesn't の t は止めるだけ（脱落）",
+      "tear down：tear と down の間をなめらかにつなぐ（連結）",
+      "can't build：can't の t は止めるだけ。can't は強く、はっきり言う（脱落）",
+      "renovate it → レノヴェイリッ：t と it がつながり、軽いラ行の音になる（フラップT）"
+    ],
+    "term": {
+      "ja": "再建築不可",
+      "en": "cannot be rebuilt"
+    },
+    "notes": "「価値がゼロ？」と心配されやすいので、リフォームはできることを添える。ただし2025年4月から、木造2階建てなどの大規模なリフォームには建築確認が必要になり、再建築不可の物件では難しくなった。どこまでできるかは案件ごとに確かめる。"
   }
 ]
