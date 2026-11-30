@@ -1013,8 +1013,9 @@
         h('button', { type: 'button', class: 'line-play', 'aria-label': `${i + 1}行目を聞く`, onclick: () => playSingleLine(i) }, icon('play')),
       ),
       en,
+      // "英語だけ": no translation and no notes, so the script is easy to read aloud.
       settings.dlgShowJa && line.ja ? h('p', { class: 'line-ja' }, line.ja) : null,
-      lineNotes(line, hidden),
+      settings.dlgShowJa ? lineNotes(line, hidden) : null,
     );
   }
 
@@ -1316,11 +1317,12 @@
     if (old) old.replaceWith(renderLine(d, i));
   }
 
-  function toggleOption(label, key) {
+  // With invert, the chip is on when the setting is false ("英語だけ" is on when dlgShowJa is off).
+  function toggleOption(label, key, invert = false) {
     const input = h('input', { type: 'checkbox' });
-    input.checked = settings[key];
+    input.checked = invert ? !settings[key] : settings[key];
     input.addEventListener('change', () => {
-      settings[key] = input.checked;
+      settings[key] = invert ? !input.checked : input.checked;
       saveSettings();
       if (key === 'dlgHideMine') dlg.revealed.clear();
       stopDialogue();
@@ -1501,7 +1503,7 @@
         h('h2', null, d.group ? h('small', { class: 'dialogue-head-group' }, d.group) : null, d.title),
       ),
       h('div', { class: 'dialogue-options' },
-        toggleOption('日本語を表示', 'dlgShowJa'),
+        toggleOption('英語だけ', 'dlgShowJa', true),
         toggleOption('自分のセリフを隠す', 'dlgHideMine'),
         speedToggle(),
       ),
