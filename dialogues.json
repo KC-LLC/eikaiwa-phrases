@@ -974,5 +974,103 @@
         ]
       }
     ]
+  },
+  {
+    "id": "mono-self-intro-2-20261201",
+    "kind": "monologue",
+    "title": "自己紹介2（香川・瀬戸内の魅力）",
+    "me": "吉本さん",
+    "words": [
+      {
+        "en": "have a lot to offer",
+        "ja": "魅力がたくさんある",
+        "ex": "This town is small, but it has a lot to offer.",
+        "exJa": "この町は小さいですが、魅力がたくさんあります。"
+      },
+      {
+        "en": "well connected",
+        "ja": "交通の便がいい",
+        "ex": "The house is in a quiet area, but it's well connected.",
+        "exJa": "その家は静かな場所にありますが、交通の便はいいです。"
+      },
+      {
+        "en": "show ~ around",
+        "ja": "〜を案内する",
+        "ex": "I'll show you around the neighborhood.",
+        "exJa": "このあたりをご案内します。"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "吉本さん",
+        "en": "Hi, I'm Yoshimoto. I'm a real estate agent in Kagawa, Japan. Let me tell you a little about this area.",
+        "ja": "こんにちは、吉本です。日本の香川県で不動産エージェントをしています。このエリアのことを少しお話ししますね。",
+        "grammar": [
+          "in Kagawa, Japan：場所は小さいほうから先に言う",
+          "Let me tell you ~：「〜をお話ししますね」。話を始めるときの、やわらかい言い方",
+          "a little about ~：「〜について少し」"
+        ],
+        "sounds": [
+          "agent in → エイジェンティン：t と in がつながる（連結）",
+          "Let me → レッミー：let の t は止めるだけ（脱落）",
+          "tell you a → テリューア：tell と you をなめらかにつなぐ（連結）",
+          "about this：about の t は止めるだけ（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Kagawa is on the island of Shikoku, and it faces the Seto Inland Sea. It's the smallest prefecture in Japan, but it has a lot to offer. The weather is mild, and the sea is calm and beautiful.",
+        "ja": "香川は四国にあって、瀬戸内海に面しています。日本でいちばん小さい県ですが、魅力がたくさんあります。気候は穏やかで、海も静かできれいです。",
+        "grammar": [
+          "on the island of Shikoku：「四国という島に」。島には on を使う",
+          "it faces ~：「〜に面している」",
+          "the smallest ~ in ...：「…でいちばん小さい〜」",
+          "has a lot to offer：「魅力がたくさんある」。場所をほめるときによく使う",
+          "mild：（気候が）穏やかな。calm：（海が）静かな"
+        ],
+        "sounds": [
+          "island of → アイランダヴ：d と of がつながり、of は弱く短く言う（連結・弱形）",
+          "has a lot to offer → ハザラットゥオファ：s と a がつながり、lot の t は軽く言う（連結）",
+          "weather is → ウェザリズ：r と is がつながる（連結）",
+          "calm：l は読まない。カームと言う"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "You can take a ferry to art islands like Naoshima and Teshima. And of course, the udon here is famous. Life is relaxed, but it's well connected. Okayama is about an hour away by train, and Takamatsu Airport has international flights.",
+        "ja": "直島や豊島のようなアートの島へは、フェリーで行けます。それにもちろん、ここのうどんは有名です。暮らしはのんびりしていますが、交通の便はいいです。岡山へは電車で1時間ほどで、高松空港には国際線もあります。",
+        "grammar": [
+          "take a ferry to ~：「フェリーで〜に行く」",
+          "And of course, ~：「それにもちろん〜」。話を足すときの言い方",
+          "relaxed：「のんびりした」",
+          "well connected：「交通の便がいい」",
+          "about an hour away：「1時間ほどの距離」。away で「離れている」"
+        ],
+        "sounds": [
+          "take a → テイカ：k と a がつながる（連結）",
+          "And of course → アンドヴコース：d と of がつながり、of は弱く短く言う（連結・弱形）",
+          "but it's → バリッツ：but の t が軽いラ行の音になる（フラップT）",
+          "about an hour → アバウタナワ：t と an、n と hour がつながる。hour の h は読まない（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Property prices here are much lower than in big cities. So it could be a good place for a second home or a vacation rental. If you're interested, I'd be happy to show you around.",
+        "ja": "ここの不動産の値段は、大都市よりずっと安いです。なので、セカンドハウスや旅行者に貸す家にはいい場所かもしれません。ご興味があれば、喜んでご案内しますよ。",
+        "grammar": [
+          "much lower than ~：「〜よりずっと安い」。値段には cheap ではなく low を使う",
+          "it could be ~：「〜かもしれません」。言い切らない、やわらかい言い方",
+          "a vacation rental：「旅行者に貸す家」。日本の民泊に近い",
+          "I'd be happy to ~：「喜んで〜します」。仕事でよく使うていねいな言い方",
+          "show you around：「あなたを案内する」"
+        ],
+        "sounds": [
+          "prices here are：here と are をなめらかにつなぐ（連結）",
+          "than in → ザニン：than は弱く短く言い、n と in がつながる（弱形・連結）",
+          "could be：could の d は止めるだけ（脱落）",
+          "show you around → ショウユアラウンド：you と around をなめらかにつなぐ（連結）"
+        ]
+      }
+    ]
   }
 ]

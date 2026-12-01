@@ -1065,8 +1065,11 @@
   function lineNotes(line, hidden) {
     if (hidden) return null;
     const blocks = [];
-    if (line.grammar.length) blocks.push(h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '文法・言い回し'), soundList(line.grammar)));
-    if (line.sounds.length) blocks.push(h('div', { class: 'line-sounds' }, h('span', { class: 'line-sounds-label' }, '英音法'), soundList(line.sounds)));
+    // 文法 and 英音法 can each be folded on their own, so I can keep just the one I am working on open.
+    const part = (label, list) => h('details', { class: 'line-sounds', open: true },
+      h('summary', { class: 'line-sounds-label' }, label), soundList(list));
+    if (line.grammar.length) blocks.push(part('文法・言い回し', line.grammar));
+    if (line.sounds.length) blocks.push(part('英音法', line.sounds));
     if (!blocks.length) return null;
     return h('details', { class: 'line-notes' }, h('summary', null, '解説'), blocks);
   }
