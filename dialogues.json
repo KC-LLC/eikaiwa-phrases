@@ -1072,5 +1072,959 @@
         ]
       }
     ]
+  },
+  {
+    "id": "first-meeting-45-s1-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "① あいさつと、探しているもの",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "Thanks for meeting me today, Yoshimoto.",
+        "sounds": [
+          "Thanks for → サンクス・ファ：for は弱く短く言う（弱形）",
+          "meeting me → ミーリン・ミー：meeting の t は、軽いラ行のように言う（フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Do you speak English?",
+        "sounds": [
+          "Do you → ドゥユ：Do・you は弱く短く言う。速いと「ジュ」（弱形）",
+          "speak English → スピーキングリッシュ：speak と English をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "A little. My English isn't perfect, so please stop me if anything is unclear.",
+        "sounds": [
+          "A little → ア・リロ：little の t は、軽いラ行のように言う（フラップT）",
+          "English isn't perfect → イングリッシズン・パーフェクト：English と isn't をつなげる。isn't の t は、止めるだけで出さない（連結・脱落）",
+          "stop me → ストッ・ミー：stop の p は、止めるだけで出さない（脱落）",
+          "if anything is unclear → イフェニスィンギザンクリア：if・anything・is・unclear をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "That's great. Honestly, your English is better than my Japanese! Anyway, I'm after a holiday house near the sea, mate.",
+        "sounds": [
+          "your English is → ヨァリングリッシズ：your・English・is をつなげる。your は弱く短く言う（連結・弱形）",
+          "better than → ベラー・ザン：better の t は、軽いラ行のように言う。than は弱く短く言う（フラップT・弱形）",
+          "I'm after a → アイマーフタラ：I'm・after・a をつなげる（連結）",
+          "mate → マイト：豪州では ei が「アイ」に近く聞こえる（today→トゥダイ）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sorry, could you say that again?",
+        "sounds": [
+          "could you → クッジュ：could と you の音が混ざる（同化）",
+          "that again → ザラゲン：that と again をつなげる。that の t は、軽いラ行のように言う（連結・フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Sure. I'd like a holiday house near the sea in Japan.",
+        "sounds": [
+          "I'd like a → アイ(ド)・ライカ：like と a をつなげる。I'd の d は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "What kinds of properties do you have?",
+        "sounds": [
+          "What kinds of → ワッ・カインザヴ：kinds と of をつなげる。What の t は、止めるだけで出さない。of は弱く短く言う（連結・脱落・弱形）",
+          "properties → プロパリーズ：properties の t は、軽いラ行のように言う（フラップT）",
+          "do you have → ドゥユ・ハヴ：do・you は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Let me think for a moment.",
+        "sounds": [
+          "Let me → レッミー：Let の t は、止めるだけで出さない（脱落）",
+          "for a → ファラ：for と a をつなげる。for は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Mostly old houses and land. Tell me what you're looking for, and I'll send you some listings.",
+        "sounds": [
+          "Mostly → モウスリー：Mostly の t は、止めるだけで出さない（脱落）",
+          "houses and land → ハウズィザン・ランド：houses と and をつなげる。and の d は言わない。and は弱く短く言う（連結・脱落・弱形）",
+          "what you're → ワッチュア：what と you're の音が混ざる（同化）",
+          "looking for → ルッキン・フォー：文末の for は弱くしない",
+          "and I'll → アナイル：and と I'll をつなげる。and の d は言わない。and は弱く短く言う（連結・脱落・弱形）",
+          "send you → センジュ：send と you の音が混ざる（同化）",
+          "some listings → スム・リスティングズ：some は弱く短く言う（弱形）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s2-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "② 買えるか・ルール",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "Can foreigners buy property in Japan?",
+        "sounds": [
+          "Can foreigners → カン・フォリナーズ：Can は弱く短く言う（弱形）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, you can. There are a few reporting requirements, but I'll walk you through them.",
+        "sounds": [
+          "you can → ユー・キャン：文末の can は強く",
+          "There are a few → ゼァラ・フュー：There・are・a をつなげる。There・are は弱く短く言う（連結・弱形）",
+          "reporting → リポーリング：reporting の t は、軽いラ行のように言う（フラップT）",
+          "but I'll → バライル：but と I'll をつなげる。but の t は、軽いラ行のように言う（連結・フラップT）",
+          "walk you → ウォーキュー：walk と you をつなげる（連結）",
+          "through them → スルー・ゼム：them は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Do I need to live in Japan to buy a house?",
+        "sounds": [
+          "Do I → ドゥアイ：Do は弱く短く言う（弱形）",
+          "need to → ニータ：need の d は、止めるだけで出さない。to は弱く短く言う（脱落・弱形）",
+          "live in → リヴィン：live と in をつなげる（連結）",
+          "to buy → タ・バイ：to は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "No, you don't. You can buy property even if you live overseas.",
+        "sounds": [
+          "you don't → ユー・ドウント：文末なので強く。最後の t は軽く止める",
+          "You can buy → ユ・カン・バイ：You・can は弱く短く言う（弱形）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）",
+          "even if you → イーヴニフュー：even・if・you をつなげる（連結）",
+          "live overseas → リヴォウヴァスィーズ：live と overseas をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Will I get a visa if I buy a house?",
+        "sounds": [
+          "Will I → ウィライ：Will と I をつなげる（連結）",
+          "get a → ゲラ：get と a をつなげる。get の t は、軽いラ行のように言う（連結・フラップT）",
+          "if I → イファイ：if と I をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "No, I'm afraid not. Owning property doesn't give you a visa.",
+        "sounds": [
+          "I'm afraid not → アイマフレイッ・ノット：I'm と afraid をつなげる。afraid の d は、止めるだけで出さない（連結・脱落）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）",
+          "doesn't give you → ダズン・ギヴュー：give と you をつなげる。doesn't の t は、止めるだけで出さない（連結・脱落）",
+          "visa → ヴィーザ：「ビザ」ではない"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s3-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "③ お金",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "How much should I expect to pay?",
+        "sounds": [
+          "should I → シュダイ：should と I をつなげる（連結）",
+          "expect to → イクスペクタ：expect の t は、止めるだけで出さない。to は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It depends on the area and the condition of the house. Do you have a budget in mind?",
+        "sounds": [
+          "It depends on → イッ・ディペンゾン：depends と on をつなげる。It の t は、止めるだけで出さない（連結・脱落）",
+          "the area → ジ・エァリア：母音の前の the は「ジ」",
+          "and the → アン・ザ：and の d は言わない。and は弱く短く言う（脱落・弱形）",
+          "condition of the → コンディショナヴ・ザ：condition と of をつなげる。of は弱く短く言う（連結・弱形）",
+          "Do you → ドゥユ：Do・you は弱く短く言う（弱形）",
+          "have a → ハヴァ：have と a をつなげる（連結）",
+          "budget in → バジェリン：budget と in をつなげる。budget の t は、軽いラ行のように言う。ゆっくりなら「バジェティン」（連結・フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Hmm, I don't have a number yet. Maybe around fifteen million yen?",
+        "sounds": [
+          "don't have a → ドウン・ハヴァ：have と a をつなげる。don't の t は、止めるだけで出さない（連結・脱落）",
+          "around fifteen → アラウン・フィフティーン：around の d は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "OK, I'll keep that in mind.",
+        "sounds": [
+          "keep that in → キー(プ)・ザリン：that と in をつなげる。that の t は、軽いラ行のように言う。keep の p は、止めるだけで出さない（連結・フラップT・脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Are there any extra costs?",
+        "sounds": [
+          "Are there any → ア・ゼアレニ：there と any をつなげる。Are は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes. There are taxes and fees, like the agent fee and registration costs. I'll give you a written estimate.",
+        "sounds": [
+          "There are taxes and fees → ゼァラ・タクスィザン・フィーズ：There と are をつなげる。taxes と and をつなげる。and の d は言わない。There・are・and は弱く短く言う（連結・脱落・弱形）",
+          "like the agent fee → ライ(ク)・ジ・エイジェン・フィー：like の k は、止めるだけで出さない。agent の t は、止めるだけで出さない。母音の前の the は「ジ」（脱落）",
+          "and registration → アン・レジストレイション：and の d は言わない。and は弱く短く言う（脱落・弱形）",
+          "give you → ギヴュー：give と you をつなげる（連結）",
+          "written estimate → リッネスティメット：written と estimate をつなげる。written の t はのどで止める。名詞の estimate は「メット」（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Can I get a loan from a Japanese bank?",
+        "sounds": [
+          "Can I → カナイ：Can と I をつなげる。Can は弱く短く言う（連結・弱形）",
+          "get a → ゲラ：get と a をつなげる。get の t は、軽いラ行のように言う（連結・フラップT）",
+          "from a → フラマ：from と a をつなげる。from は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It's difficult if you don't live in Japan. Most overseas buyers pay in cash.",
+        "sounds": [
+          "difficult if you → ディフィカルティフュー：difficult・if・you をつなげる（連結）",
+          "don't live in → ドウン・リヴィン：live と in をつなげる。don't の t は、止めるだけで出さない（連結・脱落）",
+          "Most overseas → モウストウヴァスィーズ：Most と overseas をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Do I have to pay tax every year?",
+        "sounds": [
+          "Do I → ドゥアイ：Do は弱く短く言う（弱形）",
+          "have to → ハフタ：have と to の音が混ざる。to は弱く短く言う（同化・弱形）",
+          "tax every → タクセヴリ：tax と every をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes. There's an annual property tax. I'll check the amount for you.",
+        "sounds": [
+          "There's an annual → ゼアザナニュアル：There's・an・annual をつなげる（連結）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）",
+          "check the amount for you → チェッ(ク)・ジ・アマウン・ファ・ユー：check の k は、止めるだけで出さない。amount の t は、止めるだけで出さない。for は弱く短く言う。母音の前の the は「ジ」（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "What's the agent fee?",
+        "sounds": [
+          "the agent fee → ジ・エイジェン・フィー：agent の t は、止めるだけで出さない。母音の前の the は「ジ」（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It's up to three percent of the price, plus 60,000 yen, plus tax.",
+        "sounds": [
+          "It's up to → イッツァッ(プ)・タ：It's と up をつなげる。up の p は、止めるだけで出さない。to は弱く短く言う（連結・脱落・弱形）",
+          "percent of the → パーセンタヴ・ザ：percent と of をつなげる。of は弱く短く言う。percent は cent を強く（連結・弱形）",
+          "sixty thousand yen → スィクスティ・サウザン・イェン：thousand の d は、止めるだけで出さない。60,000 yen の読み方（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "How big is the land?",
+        "sounds": [
+          "big is → ビギズ：big と is をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Let me check on that and get back to you.",
+        "sounds": [
+          "Let me → レッミー：Let の t は、止めるだけで出さない（脱落）",
+          "check on → チェコン：check と on をつなげる（連結）",
+          "and get back to you → アン・ゲッバッ(ク)・タ・ユー：and の d は言わない。get の t は、止めるだけで出さない。back の k は、止めるだけで出さない。and・to は弱く短く言う（脱落・弱形）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s4-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "④ エリアと家の状態",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "What's the area like?",
+        "sounds": [
+          "the area → ジ・エァリア：母音の前の the は「ジ」。つなぐ所はない"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It's quiet and close to the sea. The nearest supermarket is about five minutes by car.",
+        "sounds": [
+          "quiet and close to the → クワイエラン・クロウス・タ・ザ：quiet と and をつなげる。quiet の t は、軽いラ行のように言う。and の d は言わない。and・to は弱く短く言う。形容詞の close は「ズ」でなく「ス」（連結・フラップT・脱落・弱形）",
+          "nearest supermarket is → ニアレス・スーパーマーケリズ：supermarket と is をつなげる。supermarket の t は、軽いラ行のように言う。nearest の t は、止めるだけで出さない（連結・フラップT・脱落）",
+          "about five → アバウッ・ファイヴ：about の t は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Do I need a car?",
+        "sounds": [
+          "Do I → ドゥアイ：Do は弱く短く言う（弱形）",
+          "need a → ニーダ：need と a をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes. In most parts of Kagawa, a car is very useful.",
+        "sounds": [
+          "most parts of → モウス・パーツァヴ：parts と of をつなげる。most の t は、止めるだけで出さない。of は弱く短く言う（連結・脱落・弱形）",
+          "car is → カーリズ：car と is をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "I heard there are a lot of akiya in Japan.",
+        "sounds": [
+          "heard there are a → ハー(ド)・ゼァラ：there・are・a をつなげる。heard の d は、止めるだけで出さない。there・are は弱く短く言う（連結・脱落・弱形）",
+          "lot of akiya → ロラヴァキヤ：lot・of・akiya をつなげる。lot の t は、軽いラ行のように言う。of は弱く短く言う（連結・フラップT・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "How do you say \"akiya\" in English?",
+        "sounds": [
+          "How do you say → ハウ・ドゥユ・セイ：do・you は弱く短く言う。速いと「ハウジュ」（弱形）",
+          "akiya：日本語の音のままでよい",
+          "in English → イニングリッシュ：in と English をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Empty house, or vacant house. We usually say \"vacant\".",
+        "sounds": [
+          "or vacant house → オァ・ヴェイカン・ハウス：vacant の t は、止めるだけで出さない。or は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Why is the price so low?",
+        "sounds": [
+          "price so low → プライス・ソウ・ロウ：つなぐ所はない。price と low を強く"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Because the house is old and needs repairs. But the location is good.",
+        "sounds": [
+          "house is old → ハウスィゾウルド：house・is・old をつなげる（連結）",
+          "and needs → アン・ニーズ：and の d は言わない。and は弱く短く言う（脱落・弱形）",
+          "But the → バッ・ザ：But の t は、止めるだけで出さない（脱落）",
+          "location is → ロウケイショニズ：location と is をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "What condition are the houses in?",
+        "sounds": [
+          "What condition are the → ワッ・コンディショナ・ザ：condition と are をつなげる。What の t は、止めるだけで出さない。are は弱く短く言う（連結・脱落・弱形）",
+          "houses in → ハウズィズィン：houses と in をつなげる。文末の in は強く（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Many of them need repairs. I'd recommend a home inspection before you decide.",
+        "sounds": [
+          "Many of them → メニ・アヴ・ゼム：of・them は弱く短く言う。速いと「メニァヴム」（弱形）",
+          "need repairs → ニー(ド)・リペアズ：need の d は、止めるだけで出さない（脱落）",
+          "I'd recommend a → アイ(ド)・レコメンダ：recommend と a をつなげる。I'd の d は、止めるだけで出さない（連結・脱落）",
+          "home inspection → ホウミンスペクション：home と inspection をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is it sold as is?",
+        "sounds": [
+          "Is it sold as is → イズィッ・ソウルダズィズ：Is と it をつなげる。sold・as・is をつなげる。it の t は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes, it's sold as is. You'll need to budget for repairs.",
+        "sounds": [
+          "sold as is → ソウルダズィズ：sold・as・is をつなげる（連結）",
+          "need to → ニータ：need の d は、止めるだけで出さない。to は弱く短く言う（脱落・弱形）",
+          "budget for → バジェッ・ファ：budget の t は、止めるだけで出さない。for は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is the house safe in an earthquake?",
+        "sounds": [
+          "safe in an earthquake → セイフィナナースクウェイク：safe・in・an・earthquake をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "If it was built before 1981, it may not meet the current earthquake standards. I'd recommend an inspection.",
+        "sounds": [
+          "If it was built before → イフィッ・ワズ・ビル(ト)・ビフォー：If と it をつなげる。it の t は、止めるだけで出さない。built の t は、止めるだけで出さない。was は弱く短く言う（連結・脱落・弱形）",
+          "nineteen eighty-one → ナインティーネイリワン：nineteen と eighty-one をつなげる。eighty-one の t は、軽いラ行のように言う。1981 の読み方（連結・フラップT）",
+          "it may not meet the → イッ・メイ・ノッ・ミーッ・ザ：it の t は、止めるだけで出さない。not の t は、止めるだけで出さない。meet の t は、止めるだけで出さない。not を強く（脱落）",
+          "I'd recommend an inspection → アイ(ド)・レコメンダニンスペクション：recommend・an・inspection をつなげる。I'd の d は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "How much would it cost to renovate?",
+        "sounds": [
+          "would it cost to → ウディッ・コスタ：would と it をつなげる。it の t は、止めるだけで出さない。cost の t は、止めるだけで出さない。to は弱く短く言う（連結・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It depends on the house. I can introduce you to a local builder, and they can give you an estimate.",
+        "sounds": [
+          "It depends on → イッ・ディペンゾン：depends と on をつなげる。It の t は、止めるだけで出さない（連結・脱落）",
+          "I can introduce you → アイ・カニントロデューシュー：can と introduce をつなげる。introduce と you の音が混ざる。can は弱く短く言う（連結・同化・弱形）",
+          "and they can give you → アン・ゼイ・カン・ギヴュー：give と you をつなげる。and の d は言わない。and・can は弱く短く言う（連結・脱落・弱形）",
+          "an estimate → アネスティメット：an と estimate をつなげる。名詞なので「メット」（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is the land freehold?",
+        "sounds": [
+          "land freehold → ラン・フリーホウルド：land の d は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sorry, what does that word mean?",
+        "sounds": [
+          "what does that word mean → ワッ・ダズ・ザッ・ワー(ド)・ミーン：what の t は、止めるだけで出さない。that の t は、止めるだけで出さない。word の d は、止めるだけで出さない。does は弱く短く言う。word と mean を強く（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "It means I own the land outright, not just lease it.",
+        "sounds": [
+          "It means I → イッ・ミーンザイ：means と I をつなげる。It の t は、止めるだけで出さない（連結・脱落）",
+          "land outright → ランダウトライト：land と outright をつなげる（連結）",
+          "not just lease it → ノッ・ジャス・リースィット：lease と it をつなげる。not の t は、止めるだけで出さない。just の t は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "In most cases, yes. I'll check each property.",
+        "sounds": [
+          "most cases → モウス・ケイスィズ：most の t は、止めるだけで出さない（脱落）",
+          "check each → チェキーチ：check と each をつなげる（連結）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Look at this photo. I like this part at the front.",
+        "sounds": [
+          "Look at this → ルッカッ・ディス：Look と at をつなげる。at の t は、止めるだけで出さない（連結・脱落）",
+          "photo → フォウロウ：photo の t は、軽いラ行のように言う（フラップT）",
+          "like this → ライ(ク)・ディス：like の k は、止めるだけで出さない（脱落）",
+          "part at the → パーラッ・ザ：part と at をつなげる。part の t は、軽いラ行のように言う。at の t は、止めるだけで出さない。at は弱く短く言う（連結・フラップT・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "How do you say this in English?",
+        "sounds": [
+          "How do you say → ハウ・ドゥユ・セイ：do・you は弱く短く言う。速いと「ハウジュ」（弱形）",
+          "this in English → ディスィニングリッシュ：this・in・English をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "It's a veranda. In Australia, we also say \"porch\".",
+        "sounds": [
+          "It's a → イッツァ：It's と a をつなげる（連結）",
+          "In Australia → イノストレイリア：In と Australia をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "And there's a small building at the back.",
+        "sounds": [
+          "And there's a → アン・ゼアザ：there's と a をつなげる。and の d は言わない。And は弱く短く言う（連結・脱落・弱形）",
+          "building at the → ビルディンガッ・ザ：building と at をつなげる。at の t は、止めるだけで出さない。at は弱く短く言う（連結・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "What's the English word for this?",
+        "sounds": [
+          "the English → ジ・イングリッシュ：母音の前の the は「ジ」",
+          "word for this → ワー(ド)・ファ・ディス：word の d は、止めるだけで出さない。for は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "A shed. It's for tools and storage.",
+        "sounds": [
+          "It's for tools and storage → イッツ・ファ・トゥールザン・ストーリッジ：tools と and をつなげる。and の d は言わない。for・and は弱く短く言う（連結・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Can I tear it down and build a new house?",
+        "sounds": [
+          "Can I → カナイ：Can と I をつなげる。Can は弱く短く言う（連結・弱形）",
+          "tear it down and build a → テァリッ・ダウナン・ビルダ：tear と it をつなげる。down と and をつなげる。build と a をつなげる。it の t は、止めるだけで出さない。and の d は言わない。and は弱く短く言う（連結・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It depends on the road access. I'll check that first.",
+        "sounds": [
+          "It depends on → イッ・ディペンゾン：depends と on をつなげる。It の t は、止めるだけで出さない（連結・脱落）",
+          "road access → ロウダクセス：road と access をつなげる（連結）",
+          "check that first → チェッ(ク)・ザッ・ファースト：check の k は、止めるだけで出さない。that の t は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Are the water and electricity connected?",
+        "sounds": [
+          "Are the → ア・ザ：Are は弱く短く言う（弱形）",
+          "water and electricity → ウォーララニレクトリスィリ：water・and・electricity をつなげる。water の t は、軽いラ行のように言う。electricity の t は、軽いラ行のように言う。and の d は言わない。and は弱く短く言う（連結・フラップT・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I'll check that for each house before the visit.",
+        "sounds": [
+          "check that for each → チェッ(ク)・ザッ・ファリーチ：for と each をつなげる。check の k は、止めるだけで出さない。that の t は、止めるだけで出さない。for は弱く短く言う（連結・脱落・弱形）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s5-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "⑤ 使い方・管理・交渉",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "Can I use it as a vacation rental?",
+        "sounds": [
+          "Can I → カナイ：Can と I をつなげる。Can は弱く短く言う（連結・弱形）",
+          "use it as a → ユーズィラザ：use・it・as・a をつなげる。it の t は、軽いラ行のように言う。as は弱く短く言う（連結・フラップT・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "In many cases, yes. But the rules depend on the area, so I'll check each property.",
+        "sounds": [
+          "But the → バッ・ザ：But の t は、止めるだけで出さない（脱落）",
+          "depend on → ディペンドン：depend と on をつなげる（連結）",
+          "the area → ジ・エァリア：母音の前の the は「ジ」",
+          "check each → チェキーチ：check と each をつなげる（連結）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Who looks after the house while I'm away?",
+        "sounds": [
+          "looks after → ルクサフター：looks と after をつなげる（連結）",
+          "while I'm away → ワイライマウェイ：while・I'm・away をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I offer a property management service. I can check on the house regularly for you.",
+        "sounds": [
+          "offer a → オファラ：offer と a をつなげる（連結）",
+          "property → プロパリー：property の t は、軽いラ行のように言う（フラップT）",
+          "management service → マニジメン・サーヴィス：management の t は、止めるだけで出さない（脱落）",
+          "I can check on → アイ・カン・チェコン：check と on をつなげる。can は弱く短く言う（連結・弱形）",
+          "for you → ファ・ユー：for は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is the price negotiable?",
+        "sounds": [
+          "negotiable → ニゴウシャブル：つなぐ所はない。go を強く"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Sometimes. Let me ask the owner and get back to you.",
+        "sounds": [
+          "Let me → レッミー：Let の t は、止めるだけで出さない（脱落）",
+          "ask the owner → アス(ク)・ジ・オウナー：ask の k は、止めるだけで出さない。母音の前の the は「ジ」（脱落）",
+          "and get back to you → アン・ゲッバッ(ク)・タ・ユー：and の d は言わない。get の t は、止めるだけで出さない。back の k は、止めるだけで出さない。and・to は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is it a good investment?",
+        "sounds": [
+          "Is it a → イズィラ：Is・it・a をつなげる。it の t は、軽いラ行のように言う（連結・フラップT）",
+          "good investment → グディンヴェストメント：good と investment をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I can't promise that, but prices here are much lower than in big cities.",
+        "sounds": [
+          "can't promise → キャーン・プロミス：can't の t は、止めるだけで出さない。can't は強く長めに言う（弱い can と区別）（脱落）",
+          "but prices → バッ・プライスィズ：but の t は、止めるだけで出さない（脱落）",
+          "here are → ヒァラ：here と are をつなげる。are は弱く短く言う（連結・弱形）",
+          "than in → ザニン：than と in をつなげる。than は弱く短く言う（連結・弱形）",
+          "big cities → ビッ(グ)・スィリーズ：cities の t は、軽いラ行のように言う。big の g は、止めるだけで出さない（フラップT・脱落）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s6-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "⑥ 進め方と手続き",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "What's the next step?",
+        "sounds": [
+          "next step → ネクステップ：next の t は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "First, I'll send you some listings. Then we'll visit the ones you like. After that, you can make an offer.",
+        "sounds": [
+          "send you some → センジュ・スム：send と you の音が混ざる。some は弱く短く言う（同化・弱形）",
+          "visit the → ヴィズィッ・ザ：visit の t は、止めるだけで出さない（脱落）",
+          "ones you → ワンジュ：ones と you の音が混ざる（同化）",
+          "you can make an offer → ユ・カン・メイカノファー：make・an・offer をつなげる。can は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Can you send me some photos?",
+        "sounds": [
+          "Can you → カニュー：Can と you をつなげる。Can は弱く短く言う（連結・弱形）",
+          "send me some → セン・ミー・スム：send の d は、止めるだけで出さない。some は弱く短く言う（脱落・弱形）",
+          "photos → フォウロウズ：photos の t は、軽いラ行のように言う（フラップT）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Of course. I'll send you photos and a floor plan by email.",
+        "sounds": [
+          "Of course → オフコース：Of と course の音が混ざる。Of は弱く短く言う。Of の v が f に近くなる（同化・弱形）",
+          "send you → センジュ：send と you の音が混ざる（同化）",
+          "photos and a → フォウロウザナ：photos・and・a をつなげる。photos の t は、軽いラ行のように言う。and の d は言わない。and は弱く短く言う（連結・フラップT・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Can we see the house tomorrow?",
+        "sounds": [
+          "Can we → カン・ウィ：Can は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Of course. What time works for you?",
+        "sounds": [
+          "Of course → オフコース：Of と course の音が混ざる。Of は弱く短く言う。Of の v が f に近くなる（同化・弱形）",
+          "What time → ワッタイム：What の t は、止めるだけで出さない。t は1回だけ（脱落）",
+          "works for you → ワークス・ファ・ユー：for は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "I read about something called \"tetsukekin\" online. What is it?",
+        "sounds": [
+          "read about something → レダバウッ・サムスィン：read と about をつなげる。about の t は、止めるだけで出さない（連結・脱落）",
+          "called → コール(ド)：called の d は、止めるだけで出さない（脱落）",
+          "What is it → ワリズィット：What・is・it をつなげる。What の t は、軽いラ行のように言う（連結・フラップT）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "I don't know the English word, but it's like a deposit.",
+        "sounds": [
+          "don't know → ドウン・ノウ：don't の t は、止めるだけで出さない（脱落）",
+          "the English → ジ・イングリッシュ：母音の前の the は「ジ」",
+          "but it's like a → バリッツ・ライカ：but と it's をつなげる。like と a をつなげる。but の t は、軽いラ行のように言う（連結・フラップT）",
+          "deposit → ディパズィット：po を強く"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Oh, a deposit. So do I pay it when I sign the contract?",
+        "sounds": [
+          "do I → ドゥアイ：do は弱く短く言う（弱形）",
+          "pay it when I → ペイイッ・ウェナイ：when と I をつなげる。it の t は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Yes. You usually pay a deposit of 5 to 10 percent when you sign the contract.",
+        "sounds": [
+          "deposit → ディパズィット：po を強く",
+          "of 5 → アヴ・ファイヴ：of は弱く短く言う（弱形）",
+          "five to ten percent → ファイヴ・タ・テン・パーセント：percent の t は、止めるだけで出さない。to は弱く短く言う。5 to 10 percent の読み方。cent を強く（脱落・弱形）",
+          "when you → ウェニュー：when と you をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Who handles the registration?",
+        "sounds": [
+          "handles the registration → ハンドルズ・ザ・レジストレイション：つなぐ所はない"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "A judicial scrivener does it. I'll arrange that for you.",
+        "sounds": [
+          "judicial scrivener → ジュディシャル・スクリヴナー：di と scri を強く",
+          "does it → ダズィット：does と it をつなげる（連結）",
+          "arrange that for you → アレインジ・ザッ・ファ・ユー：that の t は、止めるだけで出さない。for は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "How do I pay?",
+        "sounds": [
+          "How do I → ハウ・ドゥアイ：do は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "By bank transfer. I'll explain the details before the closing.",
+        "sounds": [
+          "bank transfer → バン(ク)・トランスファー：bank の k は、止めるだけで出さない（脱落）",
+          "explain the details → イクスプレイン・ザ・ディーテイルズ：ここから先は、つなぐ所はない"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Is the contract in English?",
+        "sounds": [
+          "contract in English → コントラクティニングリッシュ：contract・in・English をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "No, it's in Japanese. But I'll explain the key points in English before you sign.",
+        "sounds": [
+          "it's in → イッツィン：it's と in をつなげる（連結）",
+          "Japanese → ジャパニーズ：最後の nese を強く",
+          "But I'll → バライル：But と I'll をつなげる。But の t は、軽いラ行のように言う（連結・フラップT）",
+          "points in English → ポインツィニングリッシュ：points・in・English をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "How long does it take to buy a house?",
+        "sounds": [
+          "does it take to → ダズィッ・テイクタ：does と it をつなげる。it の t は、止めるだけで出さない。does・to は弱く短く言う（連結・脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "It usually takes one to three months after you make an offer.",
+        "sounds": [
+          "It usually → イッチュージュアリ：It と usually の音が混ざる（同化）",
+          "one to three months → ワン・タ・スリー・マンツ：to は弱く短く言う。months は「マンツ」に近い（弱形）",
+          "make an offer → メイカノファー：make・an・offer をつなげる（連結）"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "first-meeting-45-s7-20261207",
+    "group": "初回面談（1本の会話・45項目）",
+    "title": "⑦ 連絡と、おわりのあいさつ",
+    "me": "吉本さん",
+    "voices": {
+      "吉本さん": "af_heart",
+      "お客さん": "am_michael"
+    },
+    "lines": [
+      {
+        "speaker": "お客さん",
+        "en": "Can I contact you by email?",
+        "sounds": [
+          "Can I → カナイ：Can と I をつなげる。Can は弱く短く言う（連結・弱形）",
+          "contact you → コンタクチュー：contact と you の音が混ざる（同化）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Of course. Email is fine. I'll reply as soon as I can.",
+        "sounds": [
+          "Of course → オフコース：Of と course の音が混ざる。Of は弱く短く言う。Of の v が f に近くなる（同化・弱形）",
+          "Email is → イーメイリズ：Email と is をつなげる（連結）",
+          "as soon as I can → アズスーナザイ・キャン：soon・as・I をつなげる。as は弱く短く言う。文末の can は強く（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Great. My email is daniel dot smith at example dot com.",
+        "sounds": [
+          "email is → イーメイリズ：email と is をつなげる（連結）",
+          "dot smith at example dot com → ドッ・スミサッティグザンプル・ドッ・コム：smith・at・example をつなげる。dot の t は、止めるだけで出さない。dot の t は、止めるだけで出さない（連結・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Could you write that down for me?",
+        "sounds": [
+          "Could you → クッジュ：Could と you の音が混ざる（同化）",
+          "write that down → ライッ・ザッ・ダウン：write の t は、止めるだけで出さない。that の t は、止めるだけで出さない（脱落）",
+          "for me → ファ・ミー：for は弱く短く言う（弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Sure. Here you go. And here's where I live.",
+        "sounds": [
+          "And here's → アン・ヒアズ：and の d は言わない。And は弱く短く言う（脱落・弱形）",
+          "where I → ウェァライ：where と I をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "How do you pronounce this word?",
+        "sounds": [
+          "How do you → ハウ・ドゥユ：do・you は弱く短く言う。速いと「ハウジュ」（弱形）",
+          "pronounce → プラナウンス：nounce を強く"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Melbourne. It sounds like \"Mel-bin\".",
+        "sounds": [
+          "Melbourne → メルバン：現地の言い方。「メルボルン」とは言わない",
+          "It sounds like → イッ・サウンズ・ライク：It の t は、止めるだけで出さない（脱落）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "I'll get back to you once I've sorted out the finances with my accountant.",
+        "sounds": [
+          "get back to you → ゲッバッ(ク)・タ・ユー：get の t は、止めるだけで出さない。back の k は、止めるだけで出さない。to は弱く短く言う（脱落・弱形）",
+          "once I've → ワンサイヴ：once と I've をつなげる（連結）",
+          "sorted out the → ソーリダウッ・ザ：sorted と out をつなげる。sorted の t は、軽いラ行のように言う。out の t は、止めるだけで出さない（連結・フラップT・脱落）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Could you say that in a simpler way?",
+        "sounds": [
+          "Could you → クッジュ：Could と you の音が混ざる（同化）",
+          "that in a → ザリナ：that・in・a をつなげる。that の t は、軽いラ行のように言う（連結・フラップT）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Sure. I'll tell you after I talk to my accountant.",
+        "sounds": [
+          "tell you → テリュー：tell と you をつなげる（連結）",
+          "after I → アフタライ：after と I をつなげる（連結）",
+          "talk to → トー(ク)・タ：talk の k は、止めるだけで出さない。to は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "By the way, you said \"budget for repairs\" earlier.",
+        "sounds": [
+          "said → セッ(ド)：said の d は、止めるだけで出さない（脱落）",
+          "budget for repairs → バジェッ・ファ・リペアズ：budget の t は、止めるだけで出さない。for は弱く短く言う（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Does that sound natural?",
+        "sounds": [
+          "Does that sound natural → ダズ・ザッ・サウン・ナチュラル：that の t は、止めるだけで出さない。sound の d は、止めるだけで出さない。Does は弱く短く言う。sound と natural を強く（脱落・弱形）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Yes, it's natural. Your English is really good.",
+        "sounds": [
+          "Your English is → ヨァリングリッシズ：Your・English・is をつなげる。Your は弱く短く言う（連結・弱形）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Thank you. I'm still learning.",
+        "sounds": [
+          "Thank you → サンキュー：Thank と you をつなげる（連結）"
+        ]
+      },
+      {
+        "speaker": "吉本さん",
+        "en": "Thank you for your time today. I'll send you the listings by email this week.",
+        "sounds": [
+          "Thank you for your → サンキュー・ファ・ヨァ：Thank と you をつなげる。for・your は弱く短く言う（連結・弱形）",
+          "send you → センジュ：send と you の音が混ざる（同化）"
+        ]
+      },
+      {
+        "speaker": "お客さん",
+        "en": "Thanks, Yoshimoto. I'm looking forward to it.",
+        "sounds": [
+          "forward to it → フォーワッ・トゥーイット：forward の d は、止めるだけで出さない（脱落）"
+        ]
+      }
+    ]
   }
 ]
